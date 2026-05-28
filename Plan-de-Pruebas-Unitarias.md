@@ -142,4 +142,25 @@ Cuando un desarrollador empuje código y la CI registre una falla en pruebas uni
 *   El desarrollador autor del PR asume la responsabilidad inmediata de aislar el defecto
 *   Debe corregir el código o actualizar el caso de prueba en un nuevo commit (_Fix commit_).
 
+## 5\. Registro de Riesgos Técnicos
+
+Basándonos en la arquitectura Django empleada en el proyecto BABYBUDDY, desplegar una variedad de pruebas unitarias sobre un proyecto de tipo greenfield/legacy  presenta diferentes riesgos tecnicos.
+El impacto y la probabilidad se determinan entre 1 y 5, donde 1 es el más bajo y 5 el más alto, donde:
+* P = Probabilidad 1 - 5
+* I = Impacto 1 - 5
+* S = Severidad 1 - 25
+* Fórmula de la Severidad : P × I = S
+
+### 5.1 Matriz de Riesgo
+
+| Riesgo | P | I | S | Plan de Mitigación |
+| --- | --- | --- | --- | --- |
+| Flakiness por Manejo de Zonas Horarias (Timezones)Múltiples validaciones como validate_time usan timezone.localtime() que muta de forma caótica según el entorno local del desarrollador versus el servidor CI/CD. | 5 | 4 | 20 | Aplicar estandarización férrea. Integrar el fixture global de freezegun en conftest.py. Fijar invariablemente la variable de entorno TIME_ZONE='UTC' en la suite específica de pytest. |
+| Acoplamiento y Fat ModelsEl archivo core/models.py (casi 900 líneas) incluye lógica pesada, hooks clean() personalizados, properties de negocio, validaciones externas y limpieza de caché nativo, violando principios SRP. | 4 | 4 | 16 | Segmentar las pruebas de Modelos. A medio plazo, utilizar las pruebas unitarias generadas como red de seguridad para extraer iterativamente la lógica pesada hacia un patrón services/. |
+| Fuga de Estado Compartido (Cache Leakage)Métodos core como Child.save() invocan silenciosamente a la instancia Singleton de cache.set(). Si una prueba no limpia la caché en el teardown, puede afectar aserciones asíncronas de otros tests. | 3 | 5 | 15 | A nivel de variables de entorno de tests, sobrescribir CACHES para que utilice el django.core.cache.backends.dummy.DummyCache nativo, deshabilitando la persistencia temporal en memoria. |
+| Rotura Silenciosa por Mocks de ORM ComplexosSi un desarrollador abusa de unittest.mock en querysets (ej. mockear la respuesta de .filter(start__lt=...).exclude()), si la DB real cambia o el query cambia, el test seguirá pasando en verde (falso positivo mortal). | 3 | 4 | 12 | Prohibido realizar "mocks profundos" de querysets encadenados. Utilizar siempre el marcador @pytest.mark.django_db junto con una base local Sqlite en memoria a través de fábricas de FactoryBoy. |
+| Degradación de Tiempo de Respuesta TDD (Lentitud DB)El engine por defecto recrea la DB y corre migraciones completas al iniciar pytest, añadiendo segundos que destruyen la filosofía de retroalimentación inmediata. | 4 | 3 | 12 | Configurar los flags --reuse-db y --nomigrations en pytest.ini para acelerar el inicio en entornos locales. |
+| Dificultad probando Unique ConstraintsEl constraint UniqueConstraint(fields=["age_in_days", "sex"]... a nivel base de datos en HeightPercentile no puede probarse sin la validación del DB driver real. | 2 | 4 | 8 | Testear mediante pruebas de flujo de excepción. Insertar dos registros idénticos envueltos obligatoriamente en transaction.atomic() y hacer assert que el sistema lance un IntegrityError. |
+| Acoplamiento "Invisible" de TaggableManagerModelos core (Sleep, Pumping, Note) usan Taggit por debajo. Múltiples pruebas podrían fallar silenciosamente por la necesidad de invocar persistencia cruzada. | 2 | 3 | 6 | Configurar FactoryBoy para ignorar o crear tags básicos y aislados en las pruebas que solo evalúen entidades, sin sobreprobar Taggit. |
+| Fragilidad de Expresiones Regulares (Regex)Si el Regex validador en Tag.color (^#[0-9a-fA-F]{6}$) es modificado o admite rgba en el futuro, los tests de form romperán en cascada. | 1 | 2 | 2 | Diseñar las aserciones sobre Tag.color en un módulo de test aislado y proveer cadenas paramétricas límite usando @pytest.mark.parametrize. |
 
