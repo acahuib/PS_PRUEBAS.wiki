@@ -114,12 +114,32 @@ Teniendo en cuenta el entorno de Python 3 y Django actual de BabyBuddy (visible 
 | freezegun | Herramienta indispensable que reemplaza el reloj interno del sistema operativo. Facilita las pruebas de core.models.validate_time() y Timer.duration() garantizando que los milisegundos no arruinen los assert de igualdad. |
 | pytest-cov (Coverage.py) | Agente de instrumentación de métricas. Cuantifica exactamente cuántas ramas (branch coverage) e iteraciones lógicas hemos cubierto, generando reportes matemáticos confiables de deuda técnica. |
 
-### 3.4 Automatización y CI/CD Pipeline
+## 4\. Criterios de Aceptación y Métricas
 
-La integración deberá orquestarse aprovechando el ecosistema de repositorios moderno (como GitHub Actions). El flujo definido:
+### 4.1 Criterios de Éxito
 
-1.  __Trigger:__ Se levanta el workflow automáticamente en cada `push` y creación de `Pull Request`.
-2.  __Preparación de Entorno Virtual:__ Se instala `python` especificado en `.tool-versions`, se cachean los paquetes del `Pipfile.lock` o `requirements.txt`.
-3.  __Linter & Formatters (Fast-Fail):__ Previo a los tests, el sistema pasa `flake8` y `black` (o las herramientas de lint correspondientes de BabyBuddy) para fallar en segundos si el estilo es incorrecto.
-4.  __Test & Cover (El Core del Pipeline):__ Se ejecuta el comando de validación absoluto: `pytest --cov=babybuddy --cov=core --cov=api --cov=dashboard --cov-report=xml --cov-fail-under=85`.
-5.  __Gatekeeper:__ Si cualquier test falla o la cobertura global baja del 85%, el PR se etiqueta como "Failed" y se bloquea el bot de merge.
+Todo el código futuro y los Pull Requests deberán obedecer de forma imperativa los siguientes Quality Gates antes de considerarse "Done" (terminados):
+
+*   El 100% de la suite de pruebas unitarias debe ejecutarse exitosamente, con cero fallos y cero errores de runtime.
+*   Cero tests "Flaky" tolerados. Una prueba no puede fallar una vez y pasar la segunda. Si esto ocurre, se clasifica inmediatamente como Defecto Crítico de Arquitectura.
+
+### 4.2 Métricas de Cobertura de Código
+
+Utilizando `pytest-cov`, evaluaremos matemáticamente el grado de adopción mediante la fórmula:
+
+`% Cobertura de Sentencias = (Σ Líneas de código ejecutadas por las pruebas / Σ Total de líneas en la base de código) * 100`
+
+Se ha fijado el umbral condicional (Threshold):
+
+*   __Mínimo Global del Proyecto: 85%__. Se considera aceptable.
+*   __Mínimo de Core de Negocio (`core/models.py` y `core/timeline.py`): 95%__. Obligatorio. En estos archivos habitan algoritmos biológicos y validaciones temporales críticos de BabyBuddy.
+
+### 4.3 Flujo de Gestión de Defectos
+
+Cuando un desarrollador empuje código y la CI registre una falla en pruebas unitarias:
+
+*   El Pipeline cambiará su estado a _Red Build / Failed Status_.
+*   El desarrollador autor del PR asume la responsabilidad inmediata de aislar el defecto
+*   Debe corregir el código o actualizar el caso de prueba en un nuevo commit (_Fix commit_).
+
+
