@@ -82,3 +82,44 @@ Para asegurar que nos mantenemos en las __Pruebas Unitarias_ quedan explícitame
 *   __Independencia Absoluta:__ Ninguna prueba dependerá del resultado, caché o persistencia de otra prueba. El entorno debe sufrir un 'teardown' automático reseteando el estado global.
 *   __Timezones Estrictos y Fijos:__ Por la naturaleza internacional de la app, el entorno de pruebas deberá forzar la ejecución localizando fechas y horas (`TIME_ZONE='UTC'`) para garantizar determinismo y evitar el infame "funciona en mi máquina local pero falla en GitHub Actions".
 
+## 3\. Estrategia de Pruebas
+
+### 3.1 Enfoque de Diseño de Casos
+
+Las pruebas se diseñarán aplicando metodologías de _Caja Blanca_ (analizando la estructura) y _Caja Negra_ (analizando el contrato de la función):
+
+*   __Análisis de Valores Límite:__ Aplicado intensamente a `validate_duration()`. Se crearán tests enviando variables de duración con: 0 segundos, 23 horas y 59 minutos (límite inferior válido), exactamente 24 horas (límite máximo permitido), y 24 horas más un milisegundo (límite exterior inválido que debe invocar la excepción `max_duration`).
+*   __Particiones de Equivalencia:__ Para funciones como `validate_time()` (fechas válidas en el pasado vs. fechas no válidas en el futuro inmediato).
+*   __Tablas de Decisión:__ Utilizadas sobre el cálculo `complementary_color()` de la clase `Tag`, verificando la toma de decisiones basada en los bits RGB (calculando la frontera YIQ en `128`).
+*   __Pruebas de Transición de Estado:__ Para los modelos de temporización como `Timer` (Start -> Active -> Restart -> Stop).
+
+### 3.2 Aislamiento de Dependencias (Mocking Strategy)
+
+Las dependencias que acoplan la lógica del dominio serán sustituidas:
+
+*   __Congelación del Tiempo:__ La dependencia de `django.utils.timezone.now` será falseada mediante stubs usando _freezegun_, simulando que cada prueba ocurre en el instante exacto deseado. Si no congelamos el tiempo, los tests de `validate_date` que usan fechas del mañana empezarían a fallar intermitentemente conforme pase el tiempo biológico.
+*   __Spying de la Caché:__ Al probar `Child.save()`, nos interesa confirmar el disparo de la invalidación. El módulo `django.core.cache` será interceptado usando un _Spy_ de Mockito o Pytest-Mock. El test pasará si `cache.set()` fue invocado al menos una vez con la llave `"core.child.count"`, sin depender del motor Memcached/Redis real.
+*   __Base de Datos y Querysets:__ Para probar `validate_unique_period` (que ejecuta sentencias como `queryset.filter(start__lt=model.end)`), implementaremos _Mock Querysets_ o delegaremos la simulación usando _FactoryBoy_ para crear objetos temporalmente sin recurrir al engine real de PostgreSQL.
+
+### 3.3 Herramientas y Frameworks
+
+Teniendo en cuenta el entorno de Python 3 y Django actual de BabyBuddy (visible en `Pipfile` y `requirements.txt`), la arquitectura del framework de test será la siguiente:
+
+| Herramienta Principal | Función y Justificación Específica para BabyBuddy |
+| --- | --- |
+| pytest | Framework orquestador base. Provee aserciones nativas limpias (assert var == True), recolección de pruebas optimizada, reportes detallados de stacktraces y ejecución paralela vía `xdist`. |
+| pytest-django | Conector que integra fixtures para aislar transacciones de base de datos de Django (@pytest.mark.django_db), facilita el acceso a Client() para las views de la API y controla los settings. |
+| pytest-mock | Wrapper robusto sobre unittest.mock. Permite inyectar Spies y Mocks directamente mediante el fixture mocker.patch(...), evitando bloques excesivos de context managers o decoradores difíciles de leer. |
+| factory_boy | Sustituye la dependencia a "fixtures" JSON/YAML frágiles. factory_boy permite crear instancias efímeras en memoria o la BD de pruebas de objetos como Child, Sleep, o Feeding con datos seudo-aleatorios. |
+| freezegun | Herramienta indispensable que reemplaza el reloj interno del sistema operativo. Facilita las pruebas de core.models.validate_time() y Timer.duration() garantizando que los milisegundos no arruinen los assert de igualdad. |
+| pytest-cov (Coverage.py) | Agente de instrumentación de métricas. Cuantifica exactamente cuántas ramas (branch coverage) e iteraciones lógicas hemos cubierto, generando reportes matemáticos confiables de deuda técnica. |
+
+### 3.4 Automatización y CI/CD Pipeline
+
+La integración deberá orquestarse aprovechando el ecosistema de repositorios moderno (como GitHub Actions). El flujo definido:
+
+1.  __Trigger:__ Se levanta el workflow automáticamente en cada `push` y creación de `Pull Request`.
+2.  __Preparación de Entorno Virtual:__ Se instala `python` especificado en `.tool-versions`, se cachean los paquetes del `Pipfile.lock` o `requirements.txt`.
+3.  __Linter & Formatters (Fast-Fail):__ Previo a los tests, el sistema pasa `flake8` y `black` (o las herramientas de lint correspondientes de BabyBuddy) para fallar en segundos si el estilo es incorrecto.
+4.  __Test & Cover (El Core del Pipeline):__ Se ejecuta el comando de validación absoluto: `pytest --cov=babybuddy --cov=core --cov=api --cov=dashboard --cov-report=xml --cov-fail-under=85`.
+5.  __Gatekeeper:__ Si cualquier test falla o la cobertura global baja del 85%, el PR se etiqueta como "Failed" y se bloquea el bot de merge.
