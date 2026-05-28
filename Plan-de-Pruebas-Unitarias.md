@@ -164,3 +164,12 @@ El impacto y la probabilidad se determinan entre 1 y 5, donde 1 es el más bajo 
 | Acoplamiento "Invisible" de TaggableManagerModelos core (Sleep, Pumping, Note) usan Taggit por debajo. Múltiples pruebas podrían fallar silenciosamente por la necesidad de invocar persistencia cruzada. | 2 | 3 | 6 | Configurar FactoryBoy para ignorar o crear tags básicos y aislados en las pruebas que solo evalúen entidades, sin sobreprobar Taggit. |
 | Fragilidad de Expresiones Regulares (Regex)Si el Regex validador en Tag.color (^#[0-9a-fA-F]{6}$) es modificado o admite rgba en el futuro, los tests de form romperán en cascada. | 1 | 2 | 2 | Diseñar las aserciones sobre Tag.color en un módulo de test aislado y proveer cadenas paramétricas límite usando @pytest.mark.parametrize. |
 
+## 6\. Entregables Esperados
+
+Para la ejecución exitosa de este plan, el equipo de control de calidad proveerá los siguientes artefactos al finalizar el sprint de pruebas:
+
+*   __Reestructuración de Directorios de Tests:__ Cada app fundamental (`core/`, `api/`, `dashboard/`) tendrá su propio sub-paquete `tests/` (con su respectivo `__init__.py`) erradicando la práctica de un solo archivo gigante `tests.py`.
+*   __Convención y Nomenclatura del Código de Prueba:__
+    *   __Archivos:__ Seguirán el formato de auto-discovery de Pytest: `test_*.py` (ej. `test_models_core.py`, `test_validators.py`, `test_serializers_api.py`).
+    *   __Organización Funcional:__ Las clases llevarán el prefijo `Test*` y agruparán el contexto, mientras que los métodos usarán el prefijo `test_*` (ej. `class TestChildModel: def test_birth_datetime_with_timezone(self):`).
+*   __Reporte de Cobertura Interactivo (HTML):__ Un artefacto generado por el comando `pytest --cov-report html`. Esto crea un portal estático `htmlcov/index.html` (ignorado en `.gitignore`) navegable línea por línea para que el equipo investigue de un vistazo qué ramas condicionales de su código fuente en `core/models.py` no se han probado.
