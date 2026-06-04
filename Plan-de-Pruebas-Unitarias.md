@@ -1,175 +1,133 @@
-# Plan de Pruebas Unitarias
+# BABYBUDDY - PLAN DE PRUEBAS V1.5
 
-Proyecto BabyBuddy
+## Control de Versiones
 
-## Tabla de Control de Versiones
+| Versión | Autor(es) | Descripción | Fecha |
+|---|---|---|---|
+| 1.0 | Anthony L. Chaisa Fernandez | Versión inicial del documento | 27/05/2026 |
+| 1.5 | Anthony L. Chaisa Fernandez | Versión mejorada del documento, aplicando ISO/IEC/IЕЕЕ 29119 | 02/06/2026 |
 
-| Versión | Autor | Descripción de los Cambios | Fecha |
-| --- | --- | --- | --- |
-| 1.0 | Anthony L. Chaisa Fernandez | Creación inicial del Plan de Pruebas Unitarias para BabyBuddy | 27 Mayo 2026 |
+## 1. Introducción
 
-### Índice del Documento
+### 1.1. Alcance
+El propósito de este documento es proporcionar la información y el marco requerido para planificar y desarrollar las actividades del proceso de pruebas unitarias del sistema "BabyBuddy".
 
-*   [1\. Introducción](#intro)
-*   [2\. Contexto y Alcance](#contexto)
-*   [3\. Estrategia de Pruebas](#estrategia)
-*   [4\. Criterios de Aceptación y Métricas](#criterios)
-*   [5\. Registro de Riesgos Técnicos](#riesgos)
-*   [6\. Entregables](#entregables)
+### 1.2. Referencias
+* ISO/IEC/IEEE 29119
+* Documentación oficial de BABYBUDDY
+* Repositorio de BABYBUDDY
 
-## 1\. Introducción
+### 1.3. Glosario
+En este documento se utilizan los siguientes términos abreviados:
+* **UT**: Unit Testing (Pruebas Unitarias)
+* **API**: Application Programming Interface (Interfaz de Programación de Aplicaciones).
+* **TDD**: Test-Driven Development, donde las pruebas se escriben antes del código.
 
-### 1.1 Alcance
+## 2. Contexto de las Pruebas
 
-El propósito de este documento es definir una estrategia estandarizada, robusta y escalable para validar el comportamiento de los componentes individuales del proyecto BABYBUDDY. El objetivo es garantizar que cada módulo lógico opere exactamente según lo esperado bajo diversas condiciones.
+### 2.1. Proyecto / Subprocesos de Prueba
+El Sistema BabyBuddy consta de los siguientes módulos:
+* API
+* Babybuddy
+* Core
+* Dashboard
+* Reportes
 
-### 1.2 Referencias
+A continuación se muestran como estos módulos interactúan.
 
-*   Documentación oficial de BABYBUDDY
-*   Repositorio de BABYBUDDY
-    * Arquitectura Base
-    * Lenguaje y Framework
-    * Dependencias
-    * Frontend
-    * Backend
+### 2.2. Elementos de Prueba
+Se realizarán pruebas unitarias a los siguientes módulos:
+* API
+* BabyBuddy
+* Core
+* Dashboard
+* Reportes
 
-### 1.3 Glosario
+### 2.3. Alcance de la Prueba
+El sistema compuesto por los módulos mencionados en el acápite 2.2.
+Las pruebas se limitan exclusivamente a la lógica de backend donde se encuentran los archivos en python. Los factores de la calidad no funcionales como el rendimiento, la seguridad informática y la usabilidad no se probarán para este proyecto.
 
-*   __Unit Testing (Pruebas Unitarias):__ Nivel de prueba de software donde componentes individuales son probados aisladamente del resto del sistema.
-*   __TDD (Test-Driven Development):__ Práctica de ingeniería donde las pruebas se escriben antes del código de implementación, guiándose del diseño.
-*   __API:__ Application Programming Interface (Interfaz de Programación de Aplicaciones).
-*   __Mocks:__ Objetos simulados pre-programados con expectativas de las llamadas que se espera recibir. Cruciales para evitar que las pruebas de modelos interactúen con la base de datos real.
-*   __Stubs:__ Objetos simulados que proveen respuestas predefinidas a las llamadas durante la prueba.
-*   __Spies (Espías):__ Mocks parciales que envuelven funciones reales para registrar cómo fueron llamadas.
-*   __Fixtures:__ El estado inicial conocido del entorno antes de ejecutar una prueba.
-*   __CI/CD (Integración Continua / Despliegue Continuo):__ Práctica de automatización para asegurar que cada commit que altere la API o la lógica de negocio se valide automáticamente con nuestra suite.
-*   __E2E__ (End to End):  Pruebas que verifican flujos completos de la aplicación desde la perspectiva del usuario, validando que frontend, backend, bases de datos y servicios externos.
+### 2.4. Suposiciones y Restricciones
 
-## 2\. Contexto de las Pruebas
+#### 2.4.1. Suposiciones
+El ambiente de pruebas es un clon del repositorio original de forma que al probar, crear y/o refactorizar las pruebas unitarias este no afecte al proyecto original.
 
-En BabyBuddy la lógica de negocio está fuertemente arraigada en los modelos de Django y en funciones de validación puras de `core/models.py`. Este alcance se centrará en aislar la lógica compleja de persistencia y UI.
+#### 2.4.2. Restricciones
+Las reuniones que requieran la participación completa del equipo se realizarán de forma presencial los días jueves de 12:20-12:40 pm.
 
-### 2.1 Elementos de Prueba
+### 2.5. Partes Interesadas
 
-A Través de una revisión del código se  han identificado los siguientes componentes críticos y módulos como alcance central para estas pruebas unitarias. 	
+| Rol | Responsabilidades |
+|---|---|
+| Docente | Revisión del Plan de Pruebas Unitarias<br>Aprobación del Plan de Pruebas Unitarias<br>Revision del Cronograma<br>Aprobación de Cronograma |
 
-*   __Modelos, _Properties_ y Validadores (`core/models.py`):__
-    *   __Entidad `Child`:__ Probar la lógica de generación automática del `slug`, el método `birth_datetime()` (que combina `birth_date` y `birth_time` de manera _timezone-aware_) y la invalidación de caché (`cache.set(self.cache_key_count...)`) en los overrides de los métodos `save()` y `delete()`.
-    *   __Entidades de Eventos Biológicos/Rastreo (`Sleep`, `Feeding`, `TummyTime`, `Pumping`):__ Probar la lógica de cálculo automático del campo `duration` (vía `timezone_aware_duration`) desencadenada al ejecutar `save()`, sin requerir persistencia en base de datos (validando el objeto en memoria).
-    *   __Funciones de Validación Globales (Validators):__
-        *   `validate_date()` y `validate_time()`: Probar que rechacen estricta y correctamente fechas u horas que proyecten un momento en el futuro.
-        *   `validate_duration()`: Asegurar que levante una `ValidationError` explícita con códigos `"end_before_start"` o `"max_duration"` si la duración excede el límite predeterminado (24 horas).
-        *   `validate_unique_period()`: Algoritmo crítico de cruce temporal y prevención de superposiciones. Se debe probar que el queryset simulado evalúe y rechace la inserción de periodos concurrentes de actividades (por ejemplo, evitar insertar un registro de `Sleep` para un `Child` que colisione de 10:00 a 11:00 con un evento ya planificado de 10:30 a 11:30).
-    *   __Entidad `Timer`:__ Probar métodos transaccionales en memoria como `duration()`, `restart()`, `stop()` y el property dinámico complejo `title_with_child()`.
-    *   __Entidad `Tag`:__ Someter a pruebas rigurosas el regex validador del campo `color` y el cálculo matemático de luminosidad YIQ que reside en el property `complementary_color()`.
-*   __Controladores de API REST (`api/views.py` & `api/serializers.py`):__
-    *   Aislar los ModelViewSets de `api/views.py` y probar los Serializers para garantizar validación correcta de esquemas JSON entrantes y que los ViewSets apliquen los filtros preconfigurados por `django-filters` a los mock querysets, retornando códigos HTTP 201 y 400.
-*   __Formularios y Vistas Clásicas (`core/forms.py` & `core/views.py`):__
-    *   Probar la función `clean()` de los formularios para validar transformaciones front-to-back independientes del modelo, y falsear el contexto retornado por `get_context_data()` en las vistas basadas en clases (CBVs) de Dashboard y Core.
-*   __Funciones Utilitarias (`core/utils.py` & `core/timeline.py`):__
-    *   Ejecución masiva sobre funciones deterministas como `random_color()` y validación de las lógicas complejas de agrupamiento cronológico expuestas por `timeline.py`.
+## 3. Comunicación de las Pruebas
 
-### 2.2 Exclusiones del Alcance
+| Punto de Comunicación | Proposito | Frecuencia | Medios | Responsable | Audiencia |
+|---|---|---|---|---|---|
+| Reunion de Inicio | Iniciar el proyecto | Una vez | Reunion | Test Lead | Equipo |
+| Reuniones Internas | Estado del proyecto | Semanal | Reunion | Test Lead | Equipo |
+| Reporte de Estado | Estado | 2 a 3 veces por Semana | GitHub Projects | Test Lead | Equipo |
+| Reporte de Hitos | Alcance | Como sea apropiado | GitHub Projects | Test Lead | Equipo |
 
-Para asegurar que nos mantenemos en las __Pruebas Unitarias_ quedan explícitamente excluidos:
-
-*   __Interfaz de Usuario (UI) y Generación de Frontend:__ No se ejecutarán scripts de `gulpfile.js`, ni se validará el renderizado de los templates HTML en los navegadores, ni la lógica de JavaScript estática (ubicada en `static/`). Debido a que esta capa corresponderá a pruebas E2E.
-*   __Integridad de Base de Datos Real:__ Las pruebas unitarias JAMÁS interactuarán con PostgreSQL u otra DB en vivo. El ORM de Django será rigurosamente mockeado, o en su defecto de extrema necesidad (por las constraints únicas de Django), se operará con una base de datos `sqlite3` puramente en memoria configurada exclusivamente para transacciones desechables.
-*   __Comunicaciones Externas o Red:__ Servicios de terceros, descarga de librerías, correos, o APIs externas.
-
-### 2.3 Suposiciones y Restricciones
-
-*   __Independencia Absoluta:__ Ninguna prueba dependerá del resultado, caché o persistencia de otra prueba. El entorno debe sufrir un 'teardown' automático reseteando el estado global.
-*   __Timezones Estrictos y Fijos:__ Por la naturaleza internacional de la app, el entorno de pruebas deberá forzar la ejecución localizando fechas y horas (`TIME_ZONE='UTC'`) para garantizar determinismo y evitar el infame "funciona en mi máquina local pero falla en GitHub Actions".
-
-## 3\. Estrategia de Pruebas
-
-### 3.1 Enfoque de Diseño de Casos
-
-Las pruebas se diseñarán aplicando metodologías de _Caja Blanca_ (analizando la estructura) y _Caja Negra_ (analizando el contrato de la función):
-
-*   __Análisis de Valores Límite:__ Aplicado intensamente a `validate_duration()`. Se crearán tests enviando variables de duración con: 0 segundos, 23 horas y 59 minutos (límite inferior válido), exactamente 24 horas (límite máximo permitido), y 24 horas más un milisegundo (límite exterior inválido que debe invocar la excepción `max_duration`).
-*   __Particiones de Equivalencia:__ Para funciones como `validate_time()` (fechas válidas en el pasado vs. fechas no válidas en el futuro inmediato).
-*   __Tablas de Decisión:__ Utilizadas sobre el cálculo `complementary_color()` de la clase `Tag`, verificando la toma de decisiones basada en los bits RGB (calculando la frontera YIQ en `128`).
-*   __Pruebas de Transición de Estado:__ Para los modelos de temporización como `Timer` (Start -> Active -> Restart -> Stop).
-
-### 3.2 Aislamiento de Dependencias (Mocking Strategy)
-
-Las dependencias que acoplan la lógica del dominio serán sustituidas:
-
-*   __Congelación del Tiempo:__ La dependencia de `django.utils.timezone.now` será falseada mediante stubs usando _freezegun_, simulando que cada prueba ocurre en el instante exacto deseado. Si no congelamos el tiempo, los tests de `validate_date` que usan fechas del mañana empezarían a fallar intermitentemente conforme pase el tiempo biológico.
-*   __Spying de la Caché:__ Al probar `Child.save()`, nos interesa confirmar el disparo de la invalidación. El módulo `django.core.cache` será interceptado usando un _Spy_ de Mockito o Pytest-Mock. El test pasará si `cache.set()` fue invocado al menos una vez con la llave `"core.child.count"`, sin depender del motor Memcached/Redis real.
-*   __Base de Datos y Querysets:__ Para probar `validate_unique_period` (que ejecuta sentencias como `queryset.filter(start__lt=model.end)`), implementaremos _Mock Querysets_ o delegaremos la simulación usando _FactoryBoy_ para crear objetos temporalmente sin recurrir al engine real de PostgreSQL.
-
-### 3.3 Herramientas y Frameworks
-
-Teniendo en cuenta el entorno de Python 3 y Django actual de BabyBuddy (visible en `Pipfile` y `requirements.txt`), la arquitectura del framework de test será la siguiente:
-
-| Herramienta Principal | Función y Justificación Específica para BabyBuddy |
-| --- | --- |
-| pytest | Framework orquestador base. Provee aserciones nativas limpias (assert var == True), recolección de pruebas optimizada, reportes detallados de stacktraces y ejecución paralela vía `xdist`. |
-| pytest-django | Conector que integra fixtures para aislar transacciones de base de datos de Django (@pytest.mark.django_db), facilita el acceso a Client() para las views de la API y controla los settings. |
-| pytest-mock | Wrapper robusto sobre unittest.mock. Permite inyectar Spies y Mocks directamente mediante el fixture mocker.patch(...), evitando bloques excesivos de context managers o decoradores difíciles de leer. |
-| factory_boy | Sustituye la dependencia a "fixtures" JSON/YAML frágiles. factory_boy permite crear instancias efímeras en memoria o la BD de pruebas de objetos como Child, Sleep, o Feeding con datos seudo-aleatorios. |
-| freezegun | Herramienta indispensable que reemplaza el reloj interno del sistema operativo. Facilita las pruebas de core.models.validate_time() y Timer.duration() garantizando que los milisegundos no arruinen los assert de igualdad. |
-| pytest-cov (Coverage.py) | Agente de instrumentación de métricas. Cuantifica exactamente cuántas ramas (branch coverage) e iteraciones lógicas hemos cubierto, generando reportes matemáticos confiables de deuda técnica. |
-
-## 4\. Criterios de Aceptación y Métricas
-
-### 4.1 Criterios de Éxito
-
-Todo el código futuro y los Pull Requests deberán obedecer de forma imperativa los siguientes Quality Gates antes de considerarse "Done" (terminados):
-
-*   El 100% de la suite de pruebas unitarias debe ejecutarse exitosamente, con cero fallos y cero errores de runtime.
-*   Cero tests "Flaky" tolerados. Una prueba no puede fallar una vez y pasar la segunda. Si esto ocurre, se clasifica inmediatamente como Defecto Crítico de Arquitectura.
-
-### 4.2 Métricas de Cobertura de Código
-
-Utilizando `pytest-cov`, evaluaremos matemáticamente el grado de adopción mediante la fórmula:
-
-`% Cobertura de Sentencias = (Σ Líneas de código ejecutadas por las pruebas / Σ Total de líneas en la base de código) * 100`
-
-Se ha fijado el umbral condicional (Threshold):
-
-*   __Mínimo Global del Proyecto: 85%__. Se considera aceptable.
-*   __Mínimo de Core de Negocio (`core/models.py` y `core/timeline.py`): 95%__. Obligatorio. En estos archivos habitan algoritmos biológicos y validaciones temporales críticos de BabyBuddy.
-
-### 4.3 Flujo de Gestión de Defectos
-
-Cuando un desarrollador empuje código y la CI registre una falla en pruebas unitarias:
-
-*   El Pipeline cambiará su estado a _Red Build / Failed Status_.
-*   El desarrollador autor del PR asume la responsabilidad inmediata de aislar el defecto
-*   Debe corregir el código o actualizar el caso de prueba en un nuevo commit (_Fix commit_).
-
-## 5\. Registro de Riesgos Técnicos
-
-Basándonos en la arquitectura Django empleada en el proyecto BABYBUDDY, desplegar una variedad de pruebas unitarias sobre un proyecto de tipo greenfield/legacy  presenta diferentes riesgos tecnicos.
+## 4. Registro de Riesgos
+En la siguiente tabla se identifican los riesgos del proyecto, así como se determina la severidad de cada uno de los riesgos.
 El impacto y la probabilidad se determinan entre 1 y 5, donde 1 es el más bajo y 5 el más alto, donde:
-* P = Probabilidad 1 - 5
-* I = Impacto 1 - 5
-* S = Severidad 1 - 25
-* Fórmula de la Severidad : P × I = S
 
-### 5.1 Matriz de Riesgo
+| Símbolo | Significado | Rango |
+|:---:|---|:---:|
+| **P** | Probabilidad | 1-5 |
+| **I** | Impacto | 1-5 |
+| **S** | Severidad | 1-25 |
 
-| Riesgo | P | I | S | Plan de Mitigación |
-| --- | --- | --- | --- | --- |
-| Flakiness por Manejo de Zonas Horarias (Timezones)Múltiples validaciones como validate_time usan timezone.localtime() que muta de forma caótica según el entorno local del desarrollador versus el servidor CI/CD. | 5 | 4 | 20 | Aplicar estandarización férrea. Integrar el fixture global de freezegun en conftest.py. Fijar invariablemente la variable de entorno TIME_ZONE='UTC' en la suite específica de pytest. |
-| Acoplamiento y Fat ModelsEl archivo core/models.py (casi 900 líneas) incluye lógica pesada, hooks clean() personalizados, properties de negocio, validaciones externas y limpieza de caché nativo, violando principios SRP. | 4 | 4 | 16 | Segmentar las pruebas de Modelos. A medio plazo, utilizar las pruebas unitarias generadas como red de seguridad para extraer iterativamente la lógica pesada hacia un patrón services/. |
-| Fuga de Estado Compartido (Cache Leakage)Métodos core como Child.save() invocan silenciosamente a la instancia Singleton de cache.set(). Si una prueba no limpia la caché en el teardown, puede afectar aserciones asíncronas de otros tests. | 3 | 5 | 15 | A nivel de variables de entorno de tests, sobrescribir CACHES para que utilice el django.core.cache.backends.dummy.DummyCache nativo, deshabilitando la persistencia temporal en memoria. |
-| Rotura Silenciosa por Mocks de ORM ComplexosSi un desarrollador abusa de unittest.mock en querysets (ej. mockear la respuesta de .filter(start__lt=...).exclude()), si la DB real cambia o el query cambia, el test seguirá pasando en verde (falso positivo mortal). | 3 | 4 | 12 | Prohibido realizar "mocks profundos" de querysets encadenados. Utilizar siempre el marcador @pytest.mark.django_db junto con una base local Sqlite en memoria a través de fábricas de FactoryBoy. |
-| Degradación de Tiempo de Respuesta TDD (Lentitud DB)El engine por defecto recrea la DB y corre migraciones completas al iniciar pytest, añadiendo segundos que destruyen la filosofía de retroalimentación inmediata. | 4 | 3 | 12 | Configurar los flags --reuse-db y --nomigrations en pytest.ini para acelerar el inicio en entornos locales. |
-| Dificultad probando Unique ConstraintsEl constraint UniqueConstraint(fields=["age_in_days", "sex"]... a nivel base de datos en HeightPercentile no puede probarse sin la validación del DB driver real. | 2 | 4 | 8 | Testear mediante pruebas de flujo de excepción. Insertar dos registros idénticos envueltos obligatoriamente en transaction.atomic() y hacer assert que el sistema lance un IntegrityError. |
-| Acoplamiento "Invisible" de TaggableManagerModelos core (Sleep, Pumping, Note) usan Taggit por debajo. Múltiples pruebas podrían fallar silenciosamente por la necesidad de invocar persistencia cruzada. | 2 | 3 | 6 | Configurar FactoryBoy para ignorar o crear tags básicos y aislados en las pruebas que solo evalúen entidades, sin sobreprobar Taggit. |
-| Fragilidad de Expresiones Regulares (Regex)Si el Regex validador en Tag.color (^#[0-9a-fA-F]{6}$) es modificado o admite rgba en el futuro, los tests de form romperán en cascada. | 1 | 2 | 2 | Diseñar las aserciones sobre Tag.color en un módulo de test aislado y proveer cadenas paramétricas límite usando @pytest.mark.parametrize. |
+### 4.1. Matriz de Riesgos
+**Fórmula de la Severidad:** P x I = S
 
-## 6\. Entregables Esperados
+| N° | Riesgos | P | I | S | Plan de Mitigacion |
+|:---:|---|:---:|:---:|:---:|---|
+| 1 | Retrasos en la implementación de nuevas pruebas unitarias. | 2 | 5 | 10 | Evaluar el avance del desarrollo de las pruebas y re-planificar acorde al avance de ser necesario. |
+| 2 | Retrasos en la elaboración del informe de pruebas unitarias. | 3 | 5 | 15 | Evaluar el progreso del informe, re-planificar acorde al avance. |
+| 3 | Retraso en la elaboración del registro de las pruebas unitarias actuales. | 2 | 4 | 8 | Evaluar el avance del registro, asignar más personal o agregar más tiempo de ser necesario. |
 
-Para la ejecución exitosa de este plan, el equipo de control de calidad proveerá los siguientes artefactos al finalizar el sprint de pruebas:
+## 5. Estrategia de Prueba
 
-*   __Reestructuración de Directorios de Tests:__ Cada app fundamental (`core/`, `api/`, `dashboard/`) tendrá su propio sub-paquete `tests/` (con su respectivo `__init__.py`) erradicando la práctica de un solo archivo gigante `tests.py`.
-*   __Convención y Nomenclatura del Código de Prueba:__
-    *   __Archivos:__ Seguirán el formato de auto-discovery de Pytest: `test_*.py` (ej. `test_models_core.py`, `test_validators.py`, `test_serializers_api.py`).
-    *   __Organización Funcional:__ Las clases llevarán el prefijo `Test*` y agruparán el contexto, mientras que los métodos usarán el prefijo `test_*` (ej. `class TestChildModel: def test_birth_datetime_with_timezone(self):`).
-*   __Reporte de Cobertura Interactivo (HTML):__ Un artefacto generado por el comando `pytest --cov-report html`. Esto crea un portal estático `htmlcov/index.html` (ignorado en `.gitignore`) navegable línea por línea para que el equipo investigue de un vistazo qué ramas condicionales de su código fuente en `core/models.py` no se han probado.
+### 5.1. Subproceso de Prueba
+Las pruebas para el Sistema "BabyBuddy" incluyen los siguientes subprocesos de prueba:
+* Pruebas Unitarias
+
+### 5.2. Entregables de Prueba
+Para cada subproceso de prueba se debe entregar la siguiente información/documentación:
+* Progreso en GitHub Actions
+* Informe/Reporte de Pruebas Unitarias
+
+### 5.3. Técnicas de diseños de Pruebas
+Se estima el uso de
+
+### 5.4. Criterio de Finalización de Prueba
+
+### 5.5. Metricas
+
+### 5.6. Requisitos del entorno de Prueba
+#### 5.6.1. Ambiente de pruebas
+#### 5.6.2. Herramientas de pruebas
+
+### 5.7. Re-testing y regresión de las Pruebas
+
+### 5.8. Criterios de Suspensión y Reanudación
+#### 5.8.1. Criterios de suspensión
+#### 5.8.2. Criterio de reanudación
+
+### 5.9. Desviaciones de la Estrategia de Prueba Organizacional
+
+## 6. Actividades y Estimados de Prueba
+
+## 7. Personal
+
+### 7.1. Roles, Actividades y Responsabilidades
+
+### 7.2. Necesidades de Contratación
+
+### 7.3. Necesidades de Entrenamiento
+
+## 8. Cronograma
+El cronograma de actividades está ubicado dentro de la herramienta "GitHub Projects" del proyecto.
