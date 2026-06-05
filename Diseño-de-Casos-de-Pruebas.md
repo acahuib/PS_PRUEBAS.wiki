@@ -28,7 +28,6 @@ Para garantizar una cobertura eficaz de las funcionalidades críticas de Beaby B
 ### 4.2 Desarrollo de los Casos de Prueba
 #### 4.2.1. ...
 
-<img width="687" height="332" alt="image" src="https://github.com/user-attachments/assets/d155be40-24d3-4fa5-a5ad-e5ede24d1dd5" />
 
 
 ## 5. Matriz de Trazabilidad
