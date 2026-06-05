@@ -4,7 +4,7 @@
 
 | Versión | Autor(es) | Descripción | Fecha |
 |---|---|---|---|
-| 1.0 | Manuel M. Champi Snachez | Versión inicial del documento | 04/06/2026 |
+| 1.0 | Manuel M. Champi Sanchez | Versión inicial del documento | 04/06/2026 |
 
 ## 1. Introducción
 ### 1.1 Proposito
