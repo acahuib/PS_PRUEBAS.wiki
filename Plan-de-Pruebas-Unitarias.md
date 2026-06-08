@@ -169,8 +169,10 @@ Para cada subproceso de prueba se debe entregar la siguiente información/docume
 
 ### 5.3. Técnicas de diseños de Pruebas
 Se estima el uso de pruebas de caja negra como:
-* Particion de Equivalencia (PE)
-* Analisis de Valores Limite (AVL)
+* Partición de Equivalencia (PE)
+* Análisis de Valores Limite (AVL)
+* Tabla de Decisión
+* Transición de estados
 
 ### 5.4. Criterio de Finalización de Prueba
 Las pruebas deben alcanzar una cobertura de requisitos del 85% y todos los procedimientos de pruebas deben ejecutarse sin fallas de gravedad.
