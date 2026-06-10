@@ -277,7 +277,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN2.1-CP-016 | FN2.1-PE-006 | correo invalido:<br>juandotcom | Error alertando que no tiene formato de email. | f- |
 | FN2.1-CP-017 |  | recuperación:<br>correo que NO existe | Envía mensaje de recuperación para prevenir enumeración. | f- |
 
-#### 4.2.4. Creación y autenticación de usuarios
+#### 4.2.4. Configuración de preferencias regionales
 
 | Campo | Valor |
 |---------|---------|
