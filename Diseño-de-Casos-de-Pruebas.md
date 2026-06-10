@@ -5,6 +5,46 @@
 | Versión | Autor(es) | Descripción | Fecha |
 |---|---|---|---|
 | 1.0 | Manuel M. Champi Sanchez | Versión inicial del documento | 04/06/2026 |
+| 2.0 | Manuel M. Champi Sanchez | Documento Completo | 09/06/2026 |
+
+---
+
+## Índice
+1. [Introducción](#1-introducción)
+   - 1.1. [Proposito](#11-proposito)
+   - 1.2. [Alcance](#12-alcance)
+   - 1.3. [Referencias](#13-refernencias)
+2. [Requisitos funcionales a cubrir](#2-requisitos-funcionales-a-cubrir)
+3. [Metodologia de diseño](#3-metodologia-de-diseño)
+   - 3.1. [Tecnicas de Caja Negra utilizadas](#31-tecnicas-de-caja-negra-utilizadas)
+   - - 3.1.1. [Particion de Equivalencia](#311-particion-de-equivalencia)
+
+4. [Registro de Riesgos](#4-registro-de-riesgos)
+   - 4.1. [Matriz de Riesgos](#41-matriz-de-riesgos)
+5. [Estrategia de Prueba](#5-estrategia-de-prueba)
+   - 5.1. [Subproceso de Prueba](#51-subproceso-de-prueba)
+   - 5.2. [Entregables de Prueba](#52-entregables-de-prueba)
+   - 5.3. [Técnicas de diseños de Pruebas](#53-técnicas-de-diseños-de-pruebas)
+   - 5.4. [Criterio de Finalización de Prueba](#54-criterio-de-finalización-de-prueba)
+   - 5.5. [Metricas](#55-metricas)
+   - 5.6. [Requisitos del entorno de Prueba](#56-requisitos-del-entorno-de-prueba)
+   - 5.7. [Re-Testing y regresión de las Pruebas](#57-re-testing-y-regresión-de-las-pruebas)
+   - 5.8. [Criterios de Suspensión y Reanudación](#58-criterios-de-suspensión-y-reanudación)
+6. [Actividades y Estimados de Prueba](#6-actividades-y-estimados-de-prueba)
+   - 6.1. [Definición de la Estructura General de Pruebas](#61-definición-de-la-estructura-general-de-pruebas)
+   - 6.2. [Diseño de los casos de prueba](#62-diseño-de-los-casos-de-prueba)
+   - 6.3. [Preparación del entorno](#63-preparación-del-entorno)
+   - 6.4. [Primer ciclo de ejecución de pruebas](#64-primer-ciclo-de-ejecución-de-pruebas)
+   - 6.5. [Segundo ciclo de ejecución de pruebas](#65-segundo-ciclo-de-ejecución-de-pruebas)
+   - 6.6. [Tercer ciclo de ejecución de pruebas](#66-tercer-ciclo-de-ejecución-de-pruebas)
+   - 6.7. [Informe de Reporte de Estados y Finalización](#67-informe-de-reporte-de-estados-y-finalización)
+7. [Personal](#7-personal)
+   - 7.1. [Roles, Actividades y Responsabilidades](#71-roles-actividades-y-responsabilidades)
+   - 7.2. [Necesidades de Contratación](#72-necesidades-de-contratación)
+   - 7.3. [Necesidades de Entrenamiento](#73-necesidades-de-entrenamiento)
+8. [Cronograma](#8-cronograma)
+
+---
 
 ## 1. Introducción
 ### 1.1 Proposito
