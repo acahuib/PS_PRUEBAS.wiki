@@ -84,7 +84,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | **Técnicas de Prueba** | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión y Transición de Estados. |
 | **Prioridad** | Alta |
 
-##### Partición de equivalencia
+**Partición de equivalencia**
 
 | Cod. | Campo | Clase valida | Clase no valida |
 |-------|--------|--------------|-----------------|
@@ -93,7 +93,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN1.1-PE-003 | Registro de panal | Existe al menos un registro de cambio de pañal para el bebe seleccionado. | No existe registro de panal o pertenece a otro bebe. |
 | FN1.1-PE-004 | Temporizador | Existe una actividad en curso con temporizador activo. | No existe temporizador activo. |
 
-##### Analisis de valores limite
+**Analisis de valores limite**
 
 | Cod. | Campo | Limite valido | Limite no valido | Observacion |
 |-------|--------|---------------|------------------|-------------|
@@ -101,7 +101,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN1.1-VL-002 | Cantidad de registros para resumen | 1 registro disponible | 0 registros disponibles | Con 1 registro debe mostrarse la última actividad; con 0 debe mostrarse estado vacío. |
 | FN1.1-VL-003 | Actualización al recargar | Recarga inmediata con datos actualizados | Recarga sin datos disponibles | El dashboard debe reflejar el estado actual tras recargar. |
 
-##### Tabla de decisión
+**Tabla de decisión**
 
 | Cod. | Sueño | Alimentacion | Panal | Temporizador activo | Accion del sistema |
 |-------|-------|--------------|-------|---------------------|--------------------|
@@ -111,7 +111,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN1.1-TD-004 | No | No | No | No | Muestra estado vacío o mensaje de sin registros. |
 | FN1.1-TD-005 | No | No | No | Si | Muestra actividad en curso aunque no existan registros finalizados. |
 
-##### Transición de estados
+**Transición de estados**
 
 | Cod. | Estado inicial | Evento | Estado final | Resultado esperado |
 |-------|----------------|---------|--------------|-------------------|
@@ -120,7 +120,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN1.1-TS-003 | Actividad en curso | Se detiene temporizador y se guarda registro | Con resumen actualizado | El dashboard actualiza el último registro. |
 | FN1.1-TS-004 | Con resumen disponible | Se recarga la página | Con resumen actualizado | El dashboard conserva y actualiza la información. |
 
-##### Catálogo de pruebas
+**Catálogo de pruebas**
 
 | #CP | Codigos de regla | Datos de entrada | Resultado esperado | Obs. |
 |------|------------------|------------------|-------------------|------|
@@ -145,7 +145,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | **Tecnicas de prueba** | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión y Transición de Estados. |
 | **Prioridad** | Media |
 
-##### Partición de equivalencia
+**Partición de equivalencia**
 
 | Cod. | Campo | Clase valida | Clase no valida |
 |-------|--------|--------------|-----------------|
@@ -154,7 +154,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN1.2-PE-003 | Botón registrar panal | Botón visible y habilitado con bebe seleccionado. | Boton no disponible o sin bebe seleccionado. |
 | FN1.2-PE-004 | Boton iniciar temporizador | El temporizador inicia correctamente con un clic. | Temporizador no inicia o inicia sin asociarse al bebe. |
 
-##### Analisis de valores limite
+**Analisis de valores limite**
 
 | Cod. | Campo | Limite valido | Limite no valido | Observacion |
 |-------|--------|---------------|------------------|-------------|
@@ -162,7 +162,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN1.2-VL-002 | Bebe seleccionado | 1 bebe seleccionado | 0 bebés seleccionados | Sin bebe seleccionado no debe crearse registro asociado. |
 | FN1.2-VL-003 | Temporizadores activos | 1 temporizador iniciado | 0 temporizadores iniciados tras clic válido | Tras el clic válido debe existir temporizador activo. |
 
-##### Tabla de decisión
+**Tabla de decisión**
 
 | Cod. | Bebe seleccionado | Boton habilitado | Tipo de acceso | Accion del sistema |
 |-------|-------------------|------------------|----------------|--------------------|
@@ -172,7 +172,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN1.2-TD-004 | Si | No | Formulario | No ejecuta acción porque el acceso no está disponible. |
 | FN1.2-TD-005 | No | No | Temporizador | No inicia temporizador. |
 
-##### Transición de estados
+**Transición de estados**
 
 | Cod. | Estado inicial | Evento | Estado final | Resultado esperado |
 |-------|----------------|---------|--------------|-------------------|
@@ -181,7 +181,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN1.2-TS-003 | Temporizador activo | Clic en detener/guardar | Registro generado | El temporizador se convierte en registro de actividad. |
 | FN1.2-TS-004 | Formulario abierto | Cancelar o volver | Dashboard initial | El usuario retorna al dashboard sin crear registro. |
 
-##### Catálogo de pruebas
+**Catálogo de pruebas**
 
 | #CP | Codigos de regla | Datos de entrada | Resultado esperado | Obs. |
 |------|------------------|------------------|-------------------|------|
@@ -207,7 +207,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | **Técnicas de Pruebas** | Partición de Equivalencia, Valores Limite |
 | **Prioridad** | Alta |
 
-##### Partición de equivalencia
+**Partición de equivalencia**
 
 | Cod. | Campo | Clase Válida | Clases No Válidas |
 |-------|--------|--------------|-------------------|
@@ -218,7 +218,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN2.1-PE-005 | Reset:<br>-password antiguo | coincide con BBDD | No coincide con BBDD |
 | FN2.1-PE-006 | Recuperación:<br>- correo | contiene “@” | no contiene “@” |
 
-##### Valores Limite
+**Valores Limite**
 
 | Cod. | Campo | Límite Inferior No Válido | Límite Inferior Válido | Límite Superior Válido | Límite Superior No Válido |
 |-------|--------|--------------------------|------------------------|------------------------|---------------------------|
