@@ -13,11 +13,11 @@
 1. [Introducción](#1-introducción)
    - 1.1. [Proposito](#11-proposito)
    - 1.2. [Alcance](#12-alcance)
-   - 1.3. [Referencias](#13-refernencias)
+   - 1.3. [Referencias](#13-referencias)
 2. [Requisitos funcionales a cubrir](#2-requisitos-funcionales-a-cubrir)
 3. [Metodologia de diseño](#3-metodologia-de-diseño)
    - 3.1. [Tecnicas de Caja Negra utilizadas](#31-tecnicas-de-caja-negra-utilizadas)
-   - - 3.1.1. [Particion de Equivalencia](#311-particion-de-equivalencia)
+     - 3.1.1. [Particion de Equivalencia](#311-particion-de-equivalencia)
 
 4. [Registro de Riesgos](#4-registro-de-riesgos)
    - 4.1. [Matriz de Riesgos](#41-matriz-de-riesgos)
