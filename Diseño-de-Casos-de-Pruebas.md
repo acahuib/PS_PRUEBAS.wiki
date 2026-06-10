@@ -88,48 +88,48 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 
 | Cod. | Campo | Clase valida | Clase no valida |
 |-------|--------|--------------|-----------------|
-| FN1-PE-001 | Registro de sueño | Existe al menos un registro de sueño para el bebe seleccionado. | No existe registro de sueño o pertenece a otro bebe. |
-| FN1-PE-002 | Registro de alimentación | Existe al menos un registro de alimentación para el bebe seleccionado. | No existe registro de alimentación o pertenece a otro bebe. |
-| FN1-PE-003 | Registro de panal | Existe al menos un registro de cambio de pañal para el bebe seleccionado. | No existe registro de panal o pertenece a otro bebe. |
-| FN1-PE-004 | Temporizador | Existe una actividad en curso con temporizador activo. | No existe temporizador activo. |
+| FN1.1-PE-001 | Registro de sueño | Existe al menos un registro de sueño para el bebe seleccionado. | No existe registro de sueño o pertenece a otro bebe. |
+| FN1.1-PE-002 | Registro de alimentación | Existe al menos un registro de alimentación para el bebe seleccionado. | No existe registro de alimentación o pertenece a otro bebe. |
+| FN1.1-PE-003 | Registro de panal | Existe al menos un registro de cambio de pañal para el bebe seleccionado. | No existe registro de panal o pertenece a otro bebe. |
+| FN1.1-PE-004 | Temporizador | Existe una actividad en curso con temporizador activo. | No existe temporizador activo. |
 
 ##### Analisis de valores limite
 
 | Cod. | Campo | Limite valido | Limite no valido | Observacion |
 |-------|--------|---------------|------------------|-------------|
-| FN1-VL-001 | Tiempo desde última actividad | 0 minutos transcurridos | Tiempo negativo | El sistema no debe mostrar tiempos negativos. |
-| FN1-VL-002 | Cantidad de registros para resumen | 1 registro disponible | 0 registros disponibles | Con 1 registro debe mostrarse la última actividad; con 0 debe mostrarse estado vacío. |
-| FN1-VL-003 | Actualización al recargar | Recarga inmediata con datos actualizados | Recarga sin datos disponibles | El dashboard debe reflejar el estado actual tras recargar. |
+| FN1.1-VL-001 | Tiempo desde última actividad | 0 minutos transcurridos | Tiempo negativo | El sistema no debe mostrar tiempos negativos. |
+| FN1.1-VL-002 | Cantidad de registros para resumen | 1 registro disponible | 0 registros disponibles | Con 1 registro debe mostrarse la última actividad; con 0 debe mostrarse estado vacío. |
+| FN1.1-VL-003 | Actualización al recargar | Recarga inmediata con datos actualizados | Recarga sin datos disponibles | El dashboard debe reflejar el estado actual tras recargar. |
 
 ##### Tabla de decisión
 
 | Cod. | Sueño | Alimentacion | Panal | Temporizador activo | Accion del sistema |
 |-------|-------|--------------|-------|---------------------|--------------------|
-| FN1-TD-001 | Si | Si | Si | No | Muestra las tres últimas actividades y no muestra actividad en curso. |
-| FN1-TD-002 | Si | Si | Si | Si | Muestra las tres últimas actividades e indica actividad en curso. |
-| FN1-TD-003 | Si | No | Si | No | Muestra sueño y panal; alimentación queda como vacía/no registrada. |
-| FN1-TD-004 | No | No | No | No | Muestra estado vacío o mensaje de sin registros. |
-| FN1-TD-005 | No | No | No | Si | Muestra actividad en curso aunque no existan registros finalizados. |
+| FN1.1-TD-001 | Si | Si | Si | No | Muestra las tres últimas actividades y no muestra actividad en curso. |
+| FN1.1-TD-002 | Si | Si | Si | Si | Muestra las tres últimas actividades e indica actividad en curso. |
+| FN1.1-TD-003 | Si | No | Si | No | Muestra sueño y panal; alimentación queda como vacía/no registrada. |
+| FN1.1-TD-004 | No | No | No | No | Muestra estado vacío o mensaje de sin registros. |
+| FN1.1-TD-005 | No | No | No | Si | Muestra actividad en curso aunque no existan registros finalizados. |
 
 ##### Transición de estados
 
 | Cod. | Estado inicial | Evento | Estado final | Resultado esperado |
 |-------|----------------|---------|--------------|-------------------|
-| FN1-TS-001 | Sin registros | Se registra una actividad | Con resumen disponible | El dashboard muestra la última actividad registrada. |
-| FN1-TS-002 | Con resumen disponible | Se inicia temporizador | Actividad en curso | El dashboard indica temporizador activo. |
-| FN1-TS-003 | Actividad en curso | Se detiene temporizador y se guarda registro | Con resumen actualizado | El dashboard actualiza el último registro. |
-| FN1-TS-004 | Con resumen disponible | Se recarga la página | Con resumen actualizado | El dashboard conserva y actualiza la información. |
+| FN1.1-TS-001 | Sin registros | Se registra una actividad | Con resumen disponible | El dashboard muestra la última actividad registrada. |
+| FN1.1-TS-002 | Con resumen disponible | Se inicia temporizador | Actividad en curso | El dashboard indica temporizador activo. |
+| FN1.1-TS-003 | Actividad en curso | Se detiene temporizador y se guarda registro | Con resumen actualizado | El dashboard actualiza el último registro. |
+| FN1.1-TS-004 | Con resumen disponible | Se recarga la página | Con resumen actualizado | El dashboard conserva y actualiza la información. |
 
 ##### Catálogo de pruebas
 
 | #CP | Codigos de regla | Datos de entrada | Resultado esperado | Obs. |
 |------|------------------|------------------|-------------------|------|
-| FN1-CP-001 | FN1-PE-001, FN1-PE-002, FN1-PE-003, FN1-TD-001, FN1-VL-002 | Sueño: 08:00-09:00; Alimentación: 10:00; Panal: 11:00; Temporizador: inactivo | El dashboard muestra las últimas actividades y el tiempo transcurrido. | f+ |
-| FN1-CP-002 | FN1-PE-004, FN1-TD-002, FN1-TS-002 | Actividades registradas y temporizador de sueño activo | El dashboard muestra resumen e indica actividad en curso. | f+ |
-| FN1-CP-003 | FN1-TD-004, FN1-VL-002 | Sin registros de sueño, alimentación ni panal | El dashboard muestra estado vacío o mensaje de sin registros. | f- |
-| FN1-CP-004 | FN1-TD-003 | Sueño y panal registrados; alimentación sin registro | El dashboard muestra sueño y panal, y alimentación como no registrada. | f+ |
-| FN1-CP-005 | FN1-VL-001 | Última actividad con hora igual a la actual | El dashboard muestra 0 minutos o recién registrado, nunca tiempo negativo. | f+ |
-| FN1-CP-006 | FN1-TS-004, FN1-VL-003 | Resumen visible; luego recargar página | El dashboard mantiene la información actualizada después de recargar. | f+ |
+| FN1.1-CP-001 | FN1-PE-001, FN1-PE-002, FN1-PE-003, FN1-TD-001, FN1-VL-002 | Sueño: 08:00-09:00; Alimentación: 10:00; Panal: 11:00; Temporizador: inactivo | El dashboard muestra las últimas actividades y el tiempo transcurrido. | f+ |
+| FN1.1-CP-002 | FN1-PE-004, FN1-TD-002, FN1-TS-002 | Actividades registradas y temporizador de sueño activo | El dashboard muestra resumen e indica actividad en curso. | f+ |
+| FN1.1-CP-003 | FN1-TD-004, FN1-VL-002 | Sin registros de sueño, alimentación ni panal | El dashboard muestra estado vacío o mensaje de sin registros. | f- |
+| FN1.1-CP-004 | FN1-TD-003 | Sueño y panal registrados; alimentación sin registro | El dashboard muestra sueño y panal, y alimentación como no registrada. | f+ |
+| FN1.1-CP-005 | FN1-VL-001 | Última actividad con hora igual a la actual | El dashboard muestra 0 minutos o recién registrado, nunca tiempo negativo. | f+ |
+| FN1.1-CP-006 | FN1-TS-004, FN1-VL-003 | Resumen visible; luego recargar página | El dashboard mantiene la información actualizada después de recargar. | f+ |
 
 #### 4.2.2. Gestion de accesos rapidos
 
@@ -149,50 +149,108 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 
 | Cod. | Campo | Clase valida | Clase no valida |
 |-------|--------|--------------|-----------------|
-| FN2-PE-001 | Botón registrar sueño | Botón visible y habilitado con bebe seleccionado. | Boton no disponible o sin bebe seleccionado. |
-| FN2-PE-002 | Botón registrar alimentación | Botón visible y habilitado con bebe seleccionado. | Boton no disponible o sin bebe seleccionado. |
-| FN2-PE-003 | Botón registrar panal | Botón visible y habilitado con bebe seleccionado. | Boton no disponible o sin bebe seleccionado. |
-| FN2-PE-004 | Boton iniciar temporizador | El temporizador inicia correctamente con un clic. | Temporizador no inicia o inicia sin asociarse al bebe. |
+| FN1.2-PE-001 | Botón registrar sueño | Botón visible y habilitado con bebe seleccionado. | Boton no disponible o sin bebe seleccionado. |
+| FN1.2-PE-002 | Botón registrar alimentación | Botón visible y habilitado con bebe seleccionado. | Boton no disponible o sin bebe seleccionado. |
+| FN1.2-PE-003 | Botón registrar panal | Botón visible y habilitado con bebe seleccionado. | Boton no disponible o sin bebe seleccionado. |
+| FN1.2-PE-004 | Boton iniciar temporizador | El temporizador inicia correctamente con un clic. | Temporizador no inicia o inicia sin asociarse al bebe. |
 
 ##### Analisis de valores limite
 
 | Cod. | Campo | Limite valido | Limite no valido | Observacion |
 |-------|--------|---------------|------------------|-------------|
-| FN2-VL-001 | Cantidad de clics | 1 click | 0 clicks | El acceso rápido debe ejecutarse con un solo clic. |
-| FN2-VL-002 | Bebe seleccionado | 1 bebe seleccionado | 0 bebés seleccionados | Sin bebe seleccionado no debe crearse registro asociado. |
-| FN2-VL-003 | Temporizadores activos | 1 temporizador iniciado | 0 temporizadores iniciados tras clic válido | Tras el clic válido debe existir temporizador activo. |
+| FN1.2-VL-001 | Cantidad de clics | 1 click | 0 clicks | El acceso rápido debe ejecutarse con un solo clic. |
+| FN1.2-VL-002 | Bebe seleccionado | 1 bebe seleccionado | 0 bebés seleccionados | Sin bebe seleccionado no debe crearse registro asociado. |
+| FN1.2-VL-003 | Temporizadores activos | 1 temporizador iniciado | 0 temporizadores iniciados tras clic válido | Tras el clic válido debe existir temporizador activo. |
 
 ##### Tabla de decisión
 
 | Cod. | Bebe seleccionado | Boton habilitado | Tipo de acceso | Accion del sistema |
 |-------|-------------------|------------------|----------------|--------------------|
-| FN2-TD-001 | Si | Si | Formulario | Abre el formulario correspondiente. |
-| FN2-TD-002 | Si | Si | Temporizador | Inicia el temporizador correspondiente. |
-| FN2-TD-003 | No | Si | Formulario | No abre formulario y solicita seleccionar bebe o muestra restricción. |
-| FN2-TD-004 | Si | No | Formulario | No ejecuta acción porque el acceso no está disponible. |
-| FN2-TD-005 | No | No | Temporizador | No inicia temporizador. |
+| FN1.2-TD-001 | Si | Si | Formulario | Abre el formulario correspondiente. |
+| FN1.2-TD-002 | Si | Si | Temporizador | Inicia el temporizador correspondiente. |
+| FN1.2-TD-003 | No | Si | Formulario | No abre formulario y solicita seleccionar bebe o muestra restricción. |
+| FN1.2-TD-004 | Si | No | Formulario | No ejecuta acción porque el acceso no está disponible. |
+| FN1.2-TD-005 | No | No | Temporizador | No inicia temporizador. |
 
 ##### Transición de estados
 
 | Cod. | Estado inicial | Evento | Estado final | Resultado esperado |
 |-------|----------------|---------|--------------|-------------------|
-| FN2-TS-001 | Dashboard initial | Clic en registrar actividad | Formulario abierto | Se muestra el formulario correspondiente. |
-| FN2-TS-002 | Dashboard initial | Clic en iniciar temporizador | Temporizador activo | Se inicia el conteo en pantalla. |
-| FN2-TS-003 | Temporizador activo | Clic en detener/guardar | Registro generado | El temporizador se convierte en registro de actividad. |
-| FN2-TS-004 | Formulario abierto | Cancelar o volver | Dashboard initial | El usuario retorna al dashboard sin crear registro. |
+| FN1.2-TS-001 | Dashboard initial | Clic en registrar actividad | Formulario abierto | Se muestra el formulario correspondiente. |
+| FN1.2-TS-002 | Dashboard initial | Clic en iniciar temporizador | Temporizador activo | Se inicia el conteo en pantalla. |
+| FN1.2-TS-003 | Temporizador activo | Clic en detener/guardar | Registro generado | El temporizador se convierte en registro de actividad. |
+| FN1.2-TS-004 | Formulario abierto | Cancelar o volver | Dashboard initial | El usuario retorna al dashboard sin crear registro. |
 
 ##### Catálogo de pruebas
 
 | #CP | Codigos de regla | Datos de entrada | Resultado esperado | Obs. |
 |------|------------------|------------------|-------------------|------|
-| FN2-CP-001 | FN2-PE-001, FN2-TD-001, FN2-VL-001, FN2-TS-001 | Bebe seleccionado; clic en acceso rápido de sueño | Se abre el formulario para registrar sueño. | f+ |
-| FN2-CP-002 | FN2-PE-002, FN2-TD-001, FN2-VL-001 | Bebe seleccionado; clic en acceso rápido de alimentación | Se abre el formulario para registrar alimentación. | f+ |
-| FN2-CP-003 | FN2-PE-003, FN2-TD-001, FN2-VL-001 | Bebe seleccionado; clic en acceso rápido de panal | Se abre el formulario para registrar cambio de pañal. | f+ |
-| FN2-CP-004 | FN2-PE-004, FN2-TD-002, FN2-VL-003, FN2-TS-002 | Bebe seleccionado; clic en iniciar temporizador de sueño | El temporizador inicia y muestra conteo en vivo. | f+ |
-| FN2-CP-005 | FN2-TD-003, FN2-VL-002 | Sin bebe seleccionado; clic en registrar alimentación | No se crea registro y se solicita seleccionar un bebe. | f- |
-| FN2-CP-006 | FN2-TD-004 | Bebe seleccionado; botón deshabilitado | No se ejecuta acción hasta que el botón esté habilitado. | f- |
-| FN2-CP-007 | FN2-TS-003 | Temporizador activo; detener y guardar | Se genera el registro asociado al bebe seleccionado. | f+ |
+| FN1.2-CP-001 | FN2-PE-001, FN2-TD-001, FN2-VL-001, FN2-TS-001 | Bebe seleccionado; clic en acceso rápido de sueño | Se abre el formulario para registrar sueño. | f+ |
+| FN1.2-CP-002 | FN2-PE-002, FN2-TD-001, FN2-VL-001 | Bebe seleccionado; clic en acceso rápido de alimentación | Se abre el formulario para registrar alimentación. | f+ |
+| FN1.2-CP-003 | FN2-PE-003, FN2-TD-001, FN2-VL-001 | Bebe seleccionado; clic en acceso rápido de panal | Se abre el formulario para registrar cambio de pañal. | f+ |
+| FN1.2-CP-004 | FN2-PE-004, FN2-TD-002, FN2-VL-003, FN2-TS-002 | Bebe seleccionado; clic en iniciar temporizador de sueño | El temporizador inicia y muestra conteo en vivo. | f+ |
+| FN1.2-CP-005 | FN2-TD-003, FN2-VL-002 | Sin bebe seleccionado; clic en registrar alimentación | No se crea registro y se solicita seleccionar un bebe. | f- |
+| FN1.2-CP-006 | FN2-TD-004 | Bebe seleccionado; botón deshabilitado | No se ejecuta acción hasta que el botón esté habilitado. | f- |
+| FN1.2-CP-007 | FN2-TS-003 | Temporizador activo; detener y guardar | Se genera el registro asociado al bebe seleccionado. | f+ |
 
+#### 4.2.3. Creación y autenticación de usuarios
+
+| Campo | Valor |
+|---------|---------|
+| **ID** | CPF-003 |
+| **Funcionalidad** | Creación y autenticación de usuarios |
+| **Descripción** | Permite a los administradores registrar nuevas cuentas y a los usuarios cambiar su contraseña o recuperar su acceso. |
+| **Requisito Asociado** | RF-002 |
+| **Precondiciones** | Para creación, requiere acceso de Administrador. Para login y reset, base de datos activa. |
+| **Datos de Entrada** | Username<br>correo<br>apellido<br>contraseña<br>Staff (1\|0)<br>Activo (1\|0)<br>Lectura (1\|0) |
+| **Pasos de Ejecución** | 1. Navegar a la pantalla correspondiente.<br><br>**User Add**<br>2. Como administrador, dar clic en admin.<br>3. Sección “Users”.<br><br>**Login**<br>4. Si no está dentro del sistema, Login será la primera página mostrada.<br>5. Si está dentro del sistema seleccionar “Admin”.<br>6. Seleccionar “Logout”.<br><br>**Change Password**<br>7. Como usuario seleccionar su panel de usuario.<br>8. Dar clic en “Password”.<br><br>**Recuperación**<br>9. En el menú de Login seleccionar “olvido su contraseña?”.<br>10. Completar los campos requeridos respetando las restricciones de seguridad.<br>11. Hacer clic en el botón de envío (Submit / Iniciar Sesión / Reset).<br>12. Verificar si el sistema otorga acceso, crea el recurso, o alerta de un error. |
+| **Técnicas de Pruebas** | Partición de Equivalencia, Valores Limite |
+| **Prioridad** | Alta |
+
+##### Partición de equivalencia
+
+| Cod. | Campo | Clase Válida | Clases No Válidas |
+|-------|--------|--------------|-------------------|
+| FN2.1-PE-001 | username | Credenciales correctas y cuenta activa | Usuario inexistente, Clave incorrecta, Cuenta inactiva |
+| FN2.1-PE-002 | login:<br>username<br>password | Usuario existente con clave correcta | Usuario no existe y/o clave incorrecta |
+| FN2.1-PE-003 | Crear/Reset:<br>password | alfanumérica | totalmente numérica, común (username incluido) |
+| FN2.1-PE-004 | Reset/Crear:<br>password | primer password igual al colocado en la confirmación | Ambos no coinciden, tanto el primero y/o el segundo |
+| FN2.1-PE-005 | Reset:<br>-password antiguo | coincide con BBDD | No coincide con BBDD |
+| FN2.1-PE-006 | Recuperación:<br>- correo | contiene “@” | no contiene “@” |
+
+##### Valores Limite
+
+| Cod. | Campo | Límite Inferior No Válido | Límite Inferior Válido | Límite Superior Válido | Límite Superior No Válido |
+|-------|--------|--------------------------|------------------------|------------------------|---------------------------|
+| FN2.1-VL-001 | username | 0 caracteres | 1 carácter | 150 caracteres | 151 caracteres |
+| FN2.1-VL-002 | password | 7 caracteres | 8 caracteres | 8 caracteres | - |
+| FN2.1-VL-003 | nombre | - | 0 caracteres | 150 caracteres | 151 caracteres |
+| FN2.1-VL-004 | apellido | - | 0 caracteres | 150 caracteres | 151 caracteres |
+| FN2.1-VL-005 | email | - | 0 caracteres | 254 caracteres | 255 caracteres |
+
+**Catálogo de pruebas**
+
+| #CP | Códigos de regla | Datos de Entrada | Resultado Esperado | Obs |
+|------|------------------|------------------|-------------------|-----|
+| FN2.1-CP-001 | FN2.1-VL-001 | creación:<br>username: 151 caracteres | error: debe tener máximo 150 caracteres | f- |
+| FN2.1-CP-002 | FN2.1-VL-001 | creación:<br>username: 1 caracteres | exito: creación de usuario exitosa | f+ |
+| FN2.1-CP-003 | FN2.1-VL-003 | creación:<br>nombre : 151 caracteres | error: debe tener máximo 150 caracteres | f- |
+| FN2.1-CP-004 | FN2.1-VL-003 | creación:<br>nombre : 0 caracteres | exito: creación de usuario exitosa | f+ |
+| FN2.1-CP-005 | FN2.1-VL-004 | creación:<br>apellido: 151 caracteres | error: debe tener máximo 150 caracteres | f- |
+| FN2.1-CP-006 | FN2.1-VL-004 | creación:<br>apellido : 0 caracteres | exito: creación de usuario exitosa | f+ |
+| FN2.1-CP-007 | FN2.1-VL-005 | creación:<br>email : 255 caracteres | error: debe tener máximo 150 caracteres | f- |
+| FN2.1-CP-008 | FN2.1-VL-005 | creación:<br>email : 0 caracteres | exito: creación de usuario exitosa | f+ |
+| FN2.1-CP-009 | FN2.1-PE-001 | creación:<br>username: con espacios “juan perez” | error: introduzca un username válido | f- |
+| FN2.1-CP-010 | FN2.1-PE-002 | login:<br>credenciales correctas | exito: inicio de sesion exitoso | f+ |
+| FN2.1-CP-011 | FN2.1-PE-002 | login:<br>username: válido<br>password : invalido | error: muestra mensaje de credenciales no válidas | f- |
+| FN2.1-CP-012 | FN2.1-VL-002 | cambiar password:<br>password : Claved7 | Error: el número mínimo de longitud de la clave es 8. | f- |
+| FN2.1-CP-013 | FN2.1-PE-003 | cambiar password:<br>password: 12345678 | Error el numero no debe ser totalmente numérico | f- |
+| FN2.1-CP-014 | FN2.1-PE-004 | cambiar password:<br>password 1 : Abc12345<br>password 2: Abc1234 | Error: las contraseñas no coinciden. | f- |
+| FN2.1-CP-015 | FN2.1-PE-005 | cambiar password:<br>clave antigua falsa | Error: la contraseña original no coincide. | f- |
+| FN2.1-CP-016 | FN2.1-PE-006 | correo invalido:<br>juandotcom | Error alertando que no tiene formato de email. | f- |
+| FN2.1-CP-017 |  | recuperación:<br>correo que NO existe | Envía mensaje de recuperación para prevenir enumeración. | f- |
+
+#### 4.2.3. Creación y autenticación de usuarios
 
 ## 5. Matriz de Trazabilidad
 ## 6. Conclusiones
