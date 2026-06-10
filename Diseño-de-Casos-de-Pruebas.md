@@ -18,8 +18,10 @@
 3. [Metodologia de diseño](#3-metodologia-de-diseño)
    - 3.1. [Tecnicas de Caja Negra utilizadas](#31-tecnicas-de-caja-negra-utilizadas)
      - 3.1.1. [Particion de Equivalencia](#311-particion-de-equivalencia)
-
-4. [Registro de Riesgos](#4-registro-de-riesgos)
+     - 3.1.2. [Análisis de Valores Límite](#312-Análisis-de-Valores-Límite)
+     - 3.1.3. [Tabla de Decisión](#313-Tabla-de-Decisión)
+     - 3.1.4. [Transición de Estados](#314-Transición -e-Estados)
+4. [Casos de Prueba](#4-Casos-de-Prueba)
    - 4.1. [Matriz de Riesgos](#41-matriz-de-riesgos)
 5. [Estrategia de Prueba](#5-estrategia-de-prueba)
    - 5.1. [Subproceso de Prueba](#51-subproceso-de-prueba)
