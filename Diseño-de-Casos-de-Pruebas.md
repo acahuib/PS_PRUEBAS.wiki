@@ -124,12 +124,12 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 
 | #CP | Codigos de regla | Datos de entrada | Resultado esperado | Obs. |
 |------|------------------|------------------|-------------------|------|
-| FN1.1-CP-001 | FN1-PE-001, FN1-PE-002, FN1-PE-003, FN1-TD-001, FN1-VL-002 | Sueño: 08:00-09:00; Alimentación: 10:00; Panal: 11:00; Temporizador: inactivo | El dashboard muestra las últimas actividades y el tiempo transcurrido. | f+ |
-| FN1.1-CP-002 | FN1-PE-004, FN1-TD-002, FN1-TS-002 | Actividades registradas y temporizador de sueño activo | El dashboard muestra resumen e indica actividad en curso. | f+ |
-| FN1.1-CP-003 | FN1-TD-004, FN1-VL-002 | Sin registros de sueño, alimentación ni panal | El dashboard muestra estado vacío o mensaje de sin registros. | f- |
-| FN1.1-CP-004 | FN1-TD-003 | Sueño y panal registrados; alimentación sin registro | El dashboard muestra sueño y panal, y alimentación como no registrada. | f+ |
-| FN1.1-CP-005 | FN1-VL-001 | Última actividad con hora igual a la actual | El dashboard muestra 0 minutos o recién registrado, nunca tiempo negativo. | f+ |
-| FN1.1-CP-006 | FN1-TS-004, FN1-VL-003 | Resumen visible; luego recargar página | El dashboard mantiene la información actualizada después de recargar. | f+ |
+| FN1.1-CP-001 | FN1.1-PE-001, FN1.1-PE-002, FN1.1-PE-003, FN1.1-TD-001, FN1.1-VL-002 | Sueño: 08:00-09:00; Alimentación: 10:00; Panal: 11:00; Temporizador: inactivo | El dashboard muestra las últimas actividades y el tiempo transcurrido. | f+ |
+| FN1.1-CP-002 | FN1.1-PE-004, FN1.1-TD-002, FN1.1-TS-002 | Actividades registradas y temporizador de sueño activo | El dashboard muestra resumen e indica actividad en curso. | f+ |
+| FN1.1-CP-003 | FN1.1-TD-004, FN1.1-VL-002 | Sin registros de sueño, alimentación ni panal | El dashboard muestra estado vacío o mensaje de sin registros. | f- |
+| FN1.1-CP-004 | FN1.1-TD-003 | Sueño y panal registrados; alimentación sin registro | El dashboard muestra sueño y panal, y alimentación como no registrada. | f+ |
+| FN1.1-CP-005 | FN1.1-VL-001 | Última actividad con hora igual a la actual | El dashboard muestra 0 minutos o recién registrado, nunca tiempo negativo. | f+ |
+| FN1.1-CP-006 | FN1.1-TS-004, FN1.1-VL-003 | Resumen visible; luego recargar página | El dashboard mantiene la información actualizada después de recargar. | f+ |
 
 #### 4.2.2. Gestion de accesos rapidos
 
@@ -185,13 +185,13 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 
 | #CP | Codigos de regla | Datos de entrada | Resultado esperado | Obs. |
 |------|------------------|------------------|-------------------|------|
-| FN1.2-CP-001 | FN2-PE-001, FN2-TD-001, FN2-VL-001, FN2-TS-001 | Bebe seleccionado; clic en acceso rápido de sueño | Se abre el formulario para registrar sueño. | f+ |
-| FN1.2-CP-002 | FN2-PE-002, FN2-TD-001, FN2-VL-001 | Bebe seleccionado; clic en acceso rápido de alimentación | Se abre el formulario para registrar alimentación. | f+ |
-| FN1.2-CP-003 | FN2-PE-003, FN2-TD-001, FN2-VL-001 | Bebe seleccionado; clic en acceso rápido de panal | Se abre el formulario para registrar cambio de pañal. | f+ |
-| FN1.2-CP-004 | FN2-PE-004, FN2-TD-002, FN2-VL-003, FN2-TS-002 | Bebe seleccionado; clic en iniciar temporizador de sueño | El temporizador inicia y muestra conteo en vivo. | f+ |
-| FN1.2-CP-005 | FN2-TD-003, FN2-VL-002 | Sin bebe seleccionado; clic en registrar alimentación | No se crea registro y se solicita seleccionar un bebe. | f- |
-| FN1.2-CP-006 | FN2-TD-004 | Bebe seleccionado; botón deshabilitado | No se ejecuta acción hasta que el botón esté habilitado. | f- |
-| FN1.2-CP-007 | FN2-TS-003 | Temporizador activo; detener y guardar | Se genera el registro asociado al bebe seleccionado. | f+ |
+| FN1.2-CP-001 | FN1.2-PE-001, FN1.2-TD-001, FN1.2-VL-001, FN1.2-TS-001 | Bebe seleccionado; clic en acceso rápido de sueño | Se abre el formulario para registrar sueño. | f+ |
+| FN1.2-CP-002 | FN1.2-PE-002, FN2-TD-001, FN1.2-VL-001 | Bebe seleccionado; clic en acceso rápido de alimentación | Se abre el formulario para registrar alimentación. | f+ |
+| FN1.2-CP-003 | FN1.2-PE-003, FN1.2-TD-001, FN1.2-VL-001 | Bebe seleccionado; clic en acceso rápido de panal | Se abre el formulario para registrar cambio de pañal. | f+ |
+| FN1.2-CP-004 | FN1.2-PE-004, FN1.2-TD-002, FN1.2-VL-003, FN1.2-TS-002 | Bebe seleccionado; clic en iniciar temporizador de sueño | El temporizador inicia y muestra conteo en vivo. | f+ |
+| FN1.2-CP-005 | FN1.2-TD-003, FN1.2-VL-002 | Sin bebe seleccionado; clic en registrar alimentación | No se crea registro y se solicita seleccionar un bebe. | f- |
+| FN1.2-CP-006 | FN1.2-TD-004 | Bebe seleccionado; botón deshabilitado | No se ejecuta acción hasta que el botón esté habilitado. | f- |
+| FN1.2-CP-007 | FN1.2-TS-003 | Temporizador activo; detener y guardar | Se genera el registro asociado al bebe seleccionado. | f+ |
 
 #### 4.2.3. Creación y autenticación de usuarios
 
@@ -951,7 +951,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | Técnicas de prueba | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión, Prueba de Cálculo/Fórmula. |
 | Prioridad | Media |
 
-## Partición de Equivalencia
+**Partición de Equivalencia**
 
 | Cod. | Campo | Clase válida | Clase no válida |
 |-------|--------|--------------|-----------------|
@@ -963,7 +963,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN4.8-PE-006 | Bebé seleccionado | Un bebé válido con fecha de nacimiento registrada | Sin bebé seleccionado o bebé sin fecha de nacimiento |
 | FN4.8-PE-007 | Campos de medición opcionales | Al menos peso O altura ingresados | Todos los campos de medición vacíos |
 
-## Análisis de Valores Límite
+**Análisis de Valores Límite**
 
 | Cod. | Campo | Límite válido | Límite no válido | Observación |
 |-------|--------|---------------|------------------|-------------|
@@ -977,7 +977,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN4.8-VL-008 | Longitud observaciones | 0–500 caracteres | 501 caracteres | Limitar para no afectar base de datos |
 | FN4.8-VL-009 | Precisión peso | 2 decimales (ej. 7.35 kg) | 3 o más decimales | Redondeo o rechazo esperado |
 
-## Tabla de Decisión
+**Tabla de Decisión**
 
 | Cod. | Peso válido | Altura válida | PC válido | Bebé sel. | Acción del sistema |
 |-------|------------|---------------|------------|-----------|-------------------|
@@ -990,7 +990,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN4.8-TD-007 | Sí (fuera de rango) | — | — | Sí | Muestra error de validación "Peso fuera del rango válido" |
 | FN4.8-TD-008 | — | Sí (fuera de rango) | — | Sí | Muestra error de validación "Altura fuera del rango válido" |
 
-## Catálogo de Pruebas
+**Catálogo de Pruebas**
 
 | #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
 |------|------------------|------------------|-------------------|------|
@@ -1013,11 +1013,327 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN4.8-CP-017 | FN4.8-VL-009, FN4.8-PE-001 | Peso: 7.123 kg (3 decimales) | Sistema redondea a 2 decimales o muestra mensaje de precisión | f- |
 | FN4.8-CP-018 | FN4.8-PE-001, FN4.8-PE-002, FN4.8-PE-004, FN4.8-TD-001 | Dos bebés; registra medidas en bebé A | Registro se asocia solo al bebé A, no afecta bebé B | f+ |
 
-#### 4.2.19. 
-#### 4.2.20. 
+#### 4.2.19. Administración de medicamentos
 
+| Campo | Valor |
+|--------|--------|
+| ID | CPF-019 |
+| Funcionalidad | Administración de medicamentos |
+| Descripción | Verifica que el sistema permita registrar correctamente la administración de medicamentos a un bebé, incluyendo nombre del medicamento, dosis administrada, fecha/hora de administración y configuración opcional de repetición. |
+| Requisito asociado | RF-004.9 |
+| Precondiciones | El usuario debe estar autenticado, debe existir un bebé seleccionado y el usuario debe encontrarse en la sección de registro de medicamentos. |
+| Datos de entrada | Nombre del medicamento, dosis administrada, fecha/hora de administración y configuración de repetición (opcional). |
+| Pasos de ejecución | 1. Ingresar al sistema.<br>2. Autenticarse con un usuario válido.<br>3. Seleccionar un bebé.<br>4. Acceder al módulo de medicamentos.<br>5. Registrar el nombre del medicamento.<br>6. Registrar la dosis.<br>7. Registrar la fecha y hora de administración.<br>8. Configurar la repetición si corresponde.<br>9. Guardar el registro. |
+| Técnicas de prueba | Partición de Equivalencia, Análisis de Valores Límite y Tabla de Decisión. |
+| Prioridad | Alta |
 
+**Partición de Equivalencia**
 
+| Cod. | Campo | Clase válida | Clase no válida |
+|-------|--------|--------------|-----------------|
+| FN4.9-PE-001 | Medicamento | Nombre de medicamento registrado y no vacío | Campo vacío |
+| FN4.9-PE-002 | Dosis | Valor numérico mayor a 0 | Valor vacío, cero o negativo |
+| FN4.9-PE-003 | Fecha/Hora | Fecha y hora válidas | Fecha u hora inexistente |
+| FN4.9-PE-004 | Repetición | Frecuencia válida seleccionada | Frecuencia inválida |
+
+**Análisis de Valores Límite**
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|-------|--------|---------------|------------------|-------------|
+| FN4.9-VL-001 | Nombre del medicamento | 1 carácter | 0 caracteres | El nombre no debe estar vacío |
+| FN4.9-VL-002 | Dosis | 1 unidad | 0 unidades | La dosis debe ser mayor a cero |
+| FN4.9-VL-003 | Fecha/Hora | Fecha actual válida | Fecha inexistente | Debe registrarse una fecha válida |
+| FN4.9-VL-004 | Repetición | 1 intervalo válido | 0 intervalos válidos | La repetición es opcional, pero si existe debe ser válida |
+
+**Tabla de Decisión**
+
+| Cod. | Medicamento | Dosis | Fecha/Hora | Repetición | Acción del sistema |
+|-------|------------|--------|------------|------------|-------------------|
+| FN4.9-TD-001 | Válido | Válida | Válida | No configurada | Guarda correctamente el registro |
+| FN4.9-TD-002 | Válido | Válida | Válida | Configurada | Guarda el registro y programa repetición |
+| FN4.9-TD-003 | Vacío | Válida | Válida | No configurada | No guarda el registro |
+| FN4.9-TD-004 | Válido | Inválida | Válida | No configurada | No guarda el registro |
+| FN4.9-TD-005 | Válido | Válida | Inválida | No configurada | No guarda el registro |
+| FN4.9-TD-006 | Vacío | Inválida | Inválida | Configurada | No guarda el registro |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN4.9-CP-001 | FN4.9-PE-001, FN4.9-PE-002, FN4.9-PE-003, FN4.9-TD-001, FN4.9-VL-001, FN4.9-VL-002 | Medicamento: "Paracetamol"; Dosis: "5 ml"; Fecha: válida; Sin repetición | El sistema registra correctamente el medicamento | f+ |
+| FN4.9-CP-002 | FN4.9-PE-004, FN4.9-TD-002, FN4.9-VL-004 | Medicamento: "Amoxicilina"; Dosis: "10 ml"; Fecha válida; Repetición cada 8 horas | El sistema registra el medicamento y programa la repetición | f+ |
+| FN4.9-CP-003 | FN4.9-TD-003, FN4.9-VL-001 | Medicamento vacío; Dosis válida; Fecha válida | El sistema no permite guardar el registro | f- |
+| FN4.9-CP-004 | FN4.9-TD-004, FN4.9-VL-002 | Medicamento válido; Dosis: 0 ml; Fecha válida | El sistema no permite guardar el registro | f- |
+| FN4.9-CP-005 | FN4.9-TD-005, FN4.9-VL-003 | Medicamento válido; Dosis válida; Fecha inválida | El sistema no permite guardar el registro | f- |
+| FN4.9-CP-006 | FN4.9-TD-006 | Medicamento vacío; Dosis inválida; Fecha inválida; Repetición configurada | El sistema rechaza completamente el registro | f- |
+
+#### 4.2.20. Registro de temperatura
+
+| Campo | Valor |
+|--------|--------|
+| ID | CPF-020 |
+| Funcionalidad | Registro de temperatura |
+| Descripción | Verifica que el sistema permita registrar correctamente la temperatura corporal del bebé, incluyendo el valor de temperatura, fecha y hora del registro, así como observaciones opcionales. |
+| Requisito asociado | RF-004.10 |
+| Precondiciones | El usuario debe estar autenticado, debe existir un bebé seleccionado y el usuario debe encontrarse en la sección de registro de temperatura. |
+| Datos de entrada | Valor de temperatura, fecha y hora del registro y observaciones (opcional). |
+| Pasos de ejecución | 1. Ingresar al sistema.<br>2. Autenticarse con un usuario válido.<br>3. Seleccionar un bebé.<br>4. Acceder al módulo de temperatura.<br>5. Registrar el valor de temperatura.<br>6. Registrar la fecha y hora.<br>7. Ingresar observaciones si corresponde.<br>8. Guardar el registro. |
+| Técnicas de prueba | Partición de Equivalencia y Análisis de Valores Límite. |
+| Prioridad | Alta |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase válida | Clase no válida |
+|-------|--------|--------------|-----------------|
+| FN4.10-PE-001 | Temperatura | Valor numérico válido de temperatura | Campo vacío o valor no numérico |
+| FN4.10-PE-002 | Fecha/Hora | Fecha y hora válidas | Fecha u hora inexistente o vacía |
+| FN4.10-PE-003 | Observaciones | Campo vacío o texto válido | Caracteres no admitidos por el sistema |
+
+**Análisis de Valores Límite**
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|-------|--------|---------------|------------------|-------------|
+| FN4.10-VL-001 | Temperatura | 35.0 °C | 34.9 °C | Temperaturas inferiores al rango esperado deben validarse adecuadamente |
+| FN4.10-VL-002 | Temperatura | 42.0 °C | 42.1 °C | Temperaturas superiores al rango esperado deben validarse adecuadamente |
+| FN4.10-VL-003 | Observaciones | 1 carácter | 0 caracteres obligatorios | Las observaciones son opcionales y pueden quedar vacías |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN4.10-CP-001 | FN4.10-PE-001, FN4.10-PE-002, FN4.10-VL-001 | Temperatura: 36.5 °C; Fecha válida; Observación: "Sin novedades" | El sistema registra correctamente la temperatura | f+ |
+| FN4.10-CP-002 | FN4.10-PE-001, FN4.10-PE-002, FN4.10-VL-002 | Temperatura: 38.2 °C; Fecha válida; Observación: "Fiebre moderada" | El sistema registra correctamente la temperatura | f+ |
+| FN4.10-CP-003 | FN4.10-PE-001 | Temperatura vacía; Fecha válida | El sistema no permite guardar el registro | f- |
+| FN4.10-CP-004 | FN4.10-PE-002 | Temperatura: 36.5 °C; Fecha vacía | El sistema no permite guardar el registro | f- |
+| FN4.10-CP-005 | FN4.10-VL-001 | Temperatura: 35.0 °C; Fecha válida | El sistema registra correctamente el valor límite inferior | f+ |
+| FN4.10-CP-006 | FN4.10-VL-002 | Temperatura: 42.0 °C; Fecha válida | El sistema registra correctamente el valor límite superior | f+ |
+
+#### 4.2.21. Gestión de temporizadores en vivo
+
+| Campo | Valor |
+|--------|--------|
+| ID | CPF-021 |
+| Funcionalidad | Gestión de temporizadores en vivo |
+| Descripción | Verifica que el sistema permita iniciar, pausar, reanudar y finalizar temporizadores asociados a actividades del bebé, así como convertir dichos temporizadores en registros de actividad. |
+| Requisito asociado | RF-004.11 |
+| Precondiciones | El usuario debe estar autenticado, debe existir un bebé seleccionado y el usuario debe encontrarse en la sección de temporizadores. |
+| Datos de entrada | Temporizador a iniciar, bebé asociado, duración registrada y acciones de pausa, reanudación y finalización. |
+| Pasos de ejecución | 1. Ingresar al sistema.<br>2. Autenticarse con un usuario válido.<br>3. Seleccionar un bebé.<br>4. Acceder al módulo de temporizadores.<br>5. Iniciar un temporizador.<br>6. Pausar o reanudar el temporizador según corresponda.<br>7. Finalizar el temporizador.<br>8. Guardar la actividad generada. |
+| Técnicas de prueba | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión y Transición de Estados. |
+| Prioridad | Alta |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase válida | Clase no válida |
+|-------|--------|--------------|-----------------|
+| FN4.11-PE-001 | Temporizador | Temporizador iniciado correctamente | Temporizador no iniciado |
+| FN4.11-PE-002 | Bebé asociado | Existe un bebé asociado al temporizador | No existe bebé asociado |
+| FN4.11-PE-003 | Duración | Tiempo registrado mayor a 0 | Tiempo igual a 0 o negativo |
+| FN4.11-PE-004 | Conversión a actividad | Temporizador finalizado y convertido correctamente | Conversión no realizada |
+
+**Análisis de Valores Límite**
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|-------|--------|---------------|------------------|-------------|
+| FN4.11-VL-001 | Duración | 1 segundo | 0 segundos | Debe existir tiempo registrado |
+| FN4.11-VL-002 | Temporizadores activos | 1 temporizador activo | 0 temporizadores activos después de iniciarlo | Debe existir al menos uno tras iniciar |
+| FN4.11-VL-003 | Bebé asociado | 1 bebé asociado | 0 bebés asociados | Todo temporizador debe pertenecer a un bebé |
+
+**Tabla de Decisión**
+
+| Cod. | Temporizador iniciado | Bebé asociado | Temporizador finalizado | Acción del sistema |
+|-------|----------------------|----------------|------------------------|-------------------|
+| FN4.11-TD-001 | Sí | Sí | No | Mantiene temporizador activo |
+| FN4.11-TD-002 | Sí | Sí | Sí | Convierte el temporizador en actividad |
+| FN4.11-TD-003 | Sí | No | No | No permite continuar |
+| FN4.11-TD-004 | No | Sí | No | No inicia temporizador |
+| FN4.11-TD-005 | No | No | No | No ejecuta ninguna acción |
+
+**Transición de Estados**
+
+| Cod. | Estado inicial | Evento | Estado final | Resultado esperado |
+|-------|----------------|---------|--------------|-------------------|
+| FN4.11-TS-001 | Inactivo | Iniciar temporizador | Activo | El sistema inicia el conteo |
+| FN4.11-TS-002 | Activo | Pausar temporizador | Pausado | El conteo se detiene temporalmente |
+| FN4.11-TS-003 | Pausado | Reanudar temporizador | Activo | El conteo continúa |
+| FN4.11-TS-004 | Activo | Finalizar temporizador | Finalizado | El sistema detiene el conteo |
+| FN4.11-TS-005 | Finalizado | Guardar actividad | Actividad registrada | Se genera el registro correspondiente |
+
+<img width="810" height="505" alt="image" src="https://github.com/user-attachments/assets/cbaf9063-6bde-48b9-96e1-ba4267b1893f" />
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN4.11-CP-001 | FN4.11-PE-001, FN4.11-PE-002, FN4.11-TD-001, FN4.11-TS-001 | Bebé seleccionado; iniciar temporizador | El temporizador inicia correctamente | f+ |
+| FN4.11-CP-002 | FN4.11-TD-002, FN4.11-TS-004, FN4.11-TS-005 | Temporizador finalizado correctamente | El sistema genera la actividad asociada | f+ |
+| FN4.11-CP-003 | FN4.11-PE-002, FN4.11-TD-003 | Iniciar temporizador sin bebé asociado | El sistema no permite continuar | f- |
+| FN4.11-CP-004 | FN4.11-VL-001 | Temporizador de 1 segundo | El sistema registra correctamente el tiempo mínimo válido | f+ |
+| FN4.11-CP-005 | FN4.11-VL-001 | Temporizador de 0 segundos | El sistema rechaza el registro | f- |
+| FN4.11-CP-006 | FN4.11-TS-002 | Temporizador activo; pausar | El sistema cambia al estado pausado | f+ |
+| FN4.11-CP-007 | FN4.11-TS-003 | Temporizador pausado; reanudar | El sistema continúa el conteo | f+ |
+
+#### 4.2.22. Gestión de notas diarias
+
+| Campo | Valor |
+|--------|--------|
+| ID | CPF-022 |
+| Funcionalidad | Gestión de notas diarias |
+| Descripción | Verifica que el sistema permita registrar notas diarias relacionadas con el bebé, incluyendo texto descriptivo, fotografías opcionales y fecha/hora del registro. |
+| Requisito asociado | RF-004.12 |
+| Precondiciones | El usuario debe estar autenticado, debe existir un bebé seleccionado y el usuario debe encontrarse en la sección de notas diarias. |
+| Datos de entrada | Contenido de la nota, fotografía (opcional) y fecha/hora del registro. |
+| Pasos de ejecución | 1. Ingresar al sistema.<br>2. Autenticarse con un usuario válido.<br>3. Seleccionar un bebé.<br>4. Acceder al módulo de notas diarias.<br>5. Ingresar el contenido de la nota.<br>6. Adjuntar una fotografía si corresponde.<br>7. Registrar fecha y hora.<br>8. Guardar la nota. |
+| Técnicas de prueba | Partición de Equivalencia y Análisis de Valores Límite. |
+| Prioridad | Media |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase válida | Clase no válida |
+|-------|--------|--------------|-----------------|
+| FN4.12-PE-001 | Nota | Texto ingresado correctamente | Campo vacío |
+| FN4.12-PE-002 | Fotografía | Imagen válida adjuntada o campo vacío | Archivo no permitido |
+| FN4.12-PE-003 | Fecha/Hora | Fecha y hora válidas | Fecha u hora inexistente |
+
+**Análisis de Valores Límite**
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|-------|--------|---------------|------------------|-------------|
+| FN4.12-VL-001 | Nota | 1 carácter | 0 caracteres | La nota no debe estar vacía |
+| FN4.12-VL-002 | Fotografía | 1 imagen válida | Archivo inválido | La fotografía es opcional |
+| FN4.12-VL-003 | Fecha/Hora | Fecha actual válida | Fecha inexistente | Debe registrarse una fecha válida |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN4.12-CP-001 | FN4.12-PE-001, FN4.12-PE-003, FN4.12-VL-001 | Nota: "Durmió bien toda la noche"; Fecha válida | El sistema registra correctamente la nota | f+ |
+| FN4.12-CP-002 | FN4.12-PE-001, FN4.12-PE-002 | Nota válida; Fotografía adjunta válida | El sistema registra la nota con la imagen asociada | f+ |
+| FN4.12-CP-003 | FN4.12-PE-001 | Nota vacía; Fecha válida | El sistema no permite guardar la nota | f- |
+| FN4.12-CP-004 | FN4.12-PE-002 | Nota válida; Archivo no permitido | El sistema rechaza el archivo adjunto | f- |
+| FN4.12-CP-005 | FN4.12-PE-003 | Nota válida; Fecha inválida | El sistema no permite guardar la nota | f- |
+| FN4.12-CP-006 | FN4.12-VL-001 | Nota de 1 carácter; Fecha válida | El sistema registra correctamente el valor mínimo permitido | f+ |
+
+#### 4.2.23. Sistema de etiquetado (Tags)
+
+| Campo | Valor |
+|---------|---------|
+| ID | CPF-023 |
+| Funcionalidad | Sistema de etiquetado (Tags) |
+| Descripción | Verifica que el sistema permita crear etiquetas personalizadas, asignarles un color y asociarlas correctamente a las actividades registradas del bebé. |
+| Requisito asociado | RF-004.13 |
+| Precondiciones | El usuario debe estar autenticado, debe existir un bebé seleccionado y el usuario debe encontrarse en la sección de etiquetas. |
+| Datos de entrada | Nombre de la etiqueta, color de la etiqueta y actividad a asociar. |
+| Pasos de ejecución | 1. Ingresar al sistema.<br>2. Autenticarse con un usuario válido.<br>3. Seleccionar un bebé.<br>4. Acceder al módulo de etiquetas.<br>5. Crear una nueva etiqueta.<br>6. Asignar un nombre.<br>7. Seleccionar un color.<br>8. Asociar la etiqueta a una actividad.<br>9. Guardar los cambios. |
+| Técnicas de prueba | Partición de Equivalencia, Análisis de Valores Límite y Tabla de Decisión. |
+| Prioridad | Media |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase válida | Clase no válida |
+|-------|--------|--------------|-----------------|
+| FN4.13-PE-001 | Nombre de etiqueta | Nombre registrado y no vacío | Campo vacío |
+| FN4.13-PE-002 | Color | Color válido seleccionado | Color no seleccionado |
+| FN4.13-PE-003 | Actividad asociada | Actividad existente seleccionada | Actividad inexistente o no seleccionada |
+
+**Análisis de Valores Límite**
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|-------|--------|---------------|------------------|-------------|
+| FN4.13-VL-001 | Nombre de etiqueta | 1 carácter | 0 caracteres | El nombre no debe estar vacío |
+| FN4.13-VL-002 | Color | 1 color seleccionado | 0 colores seleccionados | Debe existir un color asignado |
+| FN4.13-VL-003 | Actividad asociada | 1 actividad seleccionada | 0 actividades seleccionadas | La etiqueta debe asociarse a una actividad |
+
+**Tabla de Decisión**
+
+| Cod. | Nombre válido | Color seleccionado | Actividad asociada | Acción del sistema |
+|-------|---------------|---------------------|-------------------|-------------------|
+| FN4.13-TD-001 | Sí | Sí | Sí | Crea y asocia correctamente la etiqueta |
+| FN4.13-TD-002 | No | Sí | Sí | No crea la etiqueta |
+| FN4.13-TD-003 | Sí | No | Sí | No crea la etiqueta |
+| FN4.13-TD-004 | Sí | Sí | No | No crea la etiqueta |
+| FN4.13-TD-005 | No | No | No | No ejecuta ninguna acción |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN4.13-CP-001 | FN4.13-PE-001, FN4.13-PE-002, FN4.13-PE-003, FN4.13-TD-001 | Etiqueta: "Urgente"; Color: Rojo; Actividad: Alimentación | El sistema crea y asocia correctamente la etiqueta | f+ |
+| FN4.13-CP-002 | FN4.13-VL-001, FN4.13-TD-001 | Etiqueta: "A"; Color: Azul; Actividad: Sueño | El sistema registra correctamente el nombre mínimo permitido | f+ |
+| FN4.13-CP-003 | FN4.13-TD-002, FN4.13-VL-001 | Etiqueta vacía; Color: Verde; Actividad: Pañal | El sistema no permite crear la etiqueta | f- |
+| FN4.13-CP-004 | FN4.13-TD-003, FN4.13-VL-002 | Etiqueta: "Control"; Sin color seleccionado; Actividad: Alimentación | El sistema no permite crear la etiqueta | f- |
+| FN4.13-CP-005 | FN4.13-TD-004, FN4.13-VL-003 | Etiqueta: "Importante"; Color: Amarillo; Sin actividad asociada | El sistema no permite crear la etiqueta | f- |
+| FN4.13-CP-006 | FN4.13-TD-005 | Etiqueta vacía; Sin color; Sin actividad asociada | El sistema rechaza completamente la operación | f- |
+
+#### 4.2.24. Generar gráficas de actividades y salud
+
+| Campo | Valor |
+|---------|---------|
+| ID | CPF-025 |
+| Funcionalidad | Generar gráficas de actividades y salud del bebé |
+| Descripción | Visualiza gráficas estadísticas interactivas sobre el comportamiento y crecimiento del bebé. |
+| Requisito asociado | RF-004.1, RF-004.3, RF-004.5, RF-004.6, RF-004.8, RF-004.9 |
+| Precondiciones | El usuario debe estar autenticado, debe existir la conexión a la base de datos y el sistema debe tener acceso a los registros de actividades. |
+| Datos de entrada | Registros de sueño, alimentación, cambio de pañal con fechas y duraciones; mediciones de peso, altura, perímetro cefálico; edad y sexo del bebé. |
+| Pasos de ejecución | 1. Ingresar al sistema.<br>2. Autenticarse con un usuario válido.<br>3. Seleccionar un bebé.<br>4. Acceder a la sección de reportes/gráficas.<br>5. Seleccionar tipo de gráfica (actividades o crecimiento).<br>6. Especificar rango de fechas.<br>7. Generar gráfica.<br>8. Verificar que la gráfica se renderiza correctamente y muestra tendencias. |
+| Técnicas de prueba | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión y Transición de Estados. |
+| Prioridad | Media |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase válida | Clase no válida |
+|------|--------|-------------|----------------|
+| FN5.1-PE-001 | Tipo de gráfica | Actividades (sueño, alimentación, pañales) o Crecimiento (peso, altura, perímetro cefálico) | Tipo de gráfica no disponible o inválido |
+| FN5.1-PE-002 | Disponibilidad de datos | Existen registros de la métrica seleccionada en el período | No existen registros o están vacíos |
+| FN5.1-PE-003 | Rango de fechas | Rango dentro de registros disponibles del bebé | Rango sin registros o fuera del historial |
+| FN5.1-PE-004 | Sexo del bebé | Masculino o Femenino definido | Sexo no definido o desconocido |
+| FN5.1-PE-005 | Datos de pertenencia | Todos los registros pertenecen al bebé seleccionado | Registros de otros bebés u usuarios |
+
+**Análisis de Valores Límite**
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|------|--------|--------------|----------------|------------|
+| FN5.1-VL-001 | Cantidad de registros mínima | 1 registro | 0 registros | Con 0 registros no hay suficiente para gráfica significativa |
+| FN5.1-VL-002 | Cantidad de registros máxima | 500+ registros | N/A | El sistema debe procesar sin degradación notable |
+| FN5.1-VL-003 | Período de análisis | 1 día a 12 meses | Período menor a 1 día o mayor a 12 meses | Rango configurable según necesidad |
+| FN5.1-VL-004 | Duración de actividad | Mínimo 1 minuto, máximo 24 horas | Valores negativos o mayores a 24 horas | El sistema no debe mostrar valores inválidos |
+| FN5.1-VL-005 | Percentil calculado | Entre 0.1 y 99.9 | Fuera de este rango | Representa posición en distribución normal |
+
+**Tabla de Decisión**
+
+| Cod. | Sueño | Alimentación | Pañal | Temporizador activo | Acción del sistema |
+|------|--------|-------------|--------|-------------------|-------------------|
+| FN5.1-TD-001 | Sí (≥3) | Sí | Actividades | Sí | Genera gráfica de actividades con tendencias e intervalos |
+| FN5.1-TD-002 | Sí (≥3) | Sí | Crecimiento | Sí | Calcula percentiles y genera gráfica de crecimiento |
+| FN5.1-TD-003 | No (<3) | Sí | Cualquiera | Sí | Muestra mensaje: "Datos insuficientes para generar gráfica" |
+| FN5.1-TD-004 | Sí | No | Cualquiera | Sí | Muestra mensaje: "No hay registros en el rango seleccionado" |
+| FN5.1-TD-005 | Sí (≥3) | Sí | Crecimiento | Sí, sin sexo | Muestra solicitud para definir el sexo del bebé |
+| FN5.1-TD-006 | Sí (≥3) | Sí | Cualquiera | No | Muestra únicamente los datos del bebé seleccionado |
+
+**Transición de Estados**
+
+| Cod. | Estado inicial | Evento | Estado final | Resultado esperado |
+|------|----------------|---------|-------------|-------------------|
+| FN5.1-TS-001 | Sin gráficas | Se selecciona tipo de gráfica y período | Gráfica en carga | Se muestra indicador de procesamiento |
+| FN5.1-TS-002 | Gráfica en carga | Se completa el procesamiento | Gráfica renderizada | Se muestra gráfica interactiva con datos |
+| FN5.1-TS-003 | Gráfica renderizada | Se cambia rango de fechas | Gráfica actualizada | La gráfica se recalcula con nuevo rango |
+| FN5.1-TS-004 | Gráfica de actividades | Se cambia a gráfica de crecimiento | Nueva gráfica generada | Se muestra gráfica con percentiles de crecimiento |
+| FN5.1-TS-005 | Gráfica visible | Se añade nuevo registro | Gráfica actualizada | La gráfica incluye el nuevo dato |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN5.1-CP-001 | FN5.1-PE-001, FN5.1-PE-002, FN5.1-PE-005, FN5.1-VL-001, FN5.1-TD-001, FN5.1-TS-001 | 10 registros de sueño en 7 días; período de 1 semana | Se genera gráfica interactiva mostrando patrones de sueño del bebé seleccionado | f+ |
+| FN5.1-CP-002 | FN5.1-PE-001, FN5.1-PE-002, FN5.1-PE-005, FN5.1-VL-001, FN5.1-TD-002, FN5.1-TS-002 | 5 mediciones de peso en 3 meses; bebé con sexo definido | Se calcula percentil y genera gráfica de crecimiento con tendencia | f+ |
+| FN5.1-CP-003 | FN5.1-PE-002, FN5.1-VL-001, FN5.1-TD-003 | Solo 2 registros de alimentación | Se muestra mensaje "Datos insuficientes para generar gráfica" | f- |
+| FN5.1-CP-004 | FN5.1-PE-003, FN5.1-VL-003, FN5.1-TD-004 | Rango de fechas futuras sin registros | Se muestra mensaje "No hay registros en el rango seleccionado" | f- |
+| FN5.1-CP-005 | FN5.1-PE-001, FN5.1-PE-002, FN5.1-PE-004, FN5.1-TD-002 | Gráfica de crecimiento solicitada; bebé sin sexo definido | Se solicita definir sexo del bebé para calcular percentiles correctamente | f- |
+| FN5.1-CP-006 | FN5.1-PE-001, FN5.1-PE-002, FN5.1-VL-002, FN5.1-TD-001 | 200+ registros de actividades en 6 meses | Sistema renderiza gráfica sin degradación notable de performance | f+ |
+| FN5.1-CP-007 | FN5.1-PE-004, FN5.1-PE-005, FN5.1-VL-004, FN5.1-TD-002 | Registros de peso con valores extremos (límites válidos) | Gráfica renderiza correctamente sin errores, percentiles dentro de rango válido | f+ |
+| FN5.1-CP-008 | FN5.1-PE-001, FN5.1-PE-002, FN5.1-PE-005, FN5.1-TS-003 | Gráfica visible; cambia rango de fechas | Gráfica se actualiza mostrando datos del nuevo período | f+ |
+| FN5.1-CP-009 | FN5.1-PE-001, FN5.1-PE-002, FN5.1-PE-005, FN5.1-TS-005 | Gráfica de actividades visible; se registra nueva actividad | Gráfica se actualiza dinámicamente incluyendo el nuevo registro | f+ |
+| FN5.1-CP-010 | FN5.1-PE-005, FN5.1-PE-001, FN5.1-PE-002, FN5.1-TD-001 | Dos bebés en el sistema; visualiza gráfica de cada uno | Cada gráfica muestra solo datos del bebé seleccionado correctamente | f+ |
 
 ## 5. Matriz de Trazabilidad
 ## 6. Conclusiones
