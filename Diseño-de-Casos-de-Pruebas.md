@@ -254,7 +254,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 
 | Campo | Valor |
 |---------|---------|
-| **ID** | CPF-0004 |
+| **ID** | CPF-004 |
 | **Funcionalidad** | Preferencia Regionales |
 | **Descripción** | Permite al usuario configurar el idioma de la interfaz y la zona horaria en la que se registran y muestran los eventos. |
 | **Requisito Asociado** | RF-002 |
@@ -284,7 +284,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 
 | Campo | Valor |
 |---------|---------|
-| **ID** | CPF-0005 |
+| **ID** | CPF-005 |
 | **Funcionalidad** | Configuración del Dashboard |
 | **Descripción** | Permite personalizar la tasa de refresco automático de la pantalla principal, ocultar las tarjetas vacías y limitar qué tan antiguos son los datos que se visualizan. |
 | **Requisito Asociado** | RF-002 |
@@ -311,6 +311,712 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN2.3-CP-003 | FN2.3-PE-002 | Ocultar Cartas Vacías: Marcado (True) | éxito: formulario válido | f+ |
 | FN2.3-CP-004 | FN2.3-PE-003 | Edad de datos: 4 semanas | exito: formulario válido | f+ |
 | FN2.3-CP-005 | FN2.3-PE-003 | Edad de Datos : 999 semanas | Error: Opción inválida | f- |
+
+#### 4.2.6. Listar, editar y eliminar usuarios
+
+| Campo | Valor |
+|---------|---------|
+| **ID** | CPF-006 |
+| **Funcionalidad** | Gestión de Usuarios Registrados |
+| **Descripción** | Permite visualizar la lista de usuarios, actualizar su perfil y eliminarlos, protegiendo siempre al último superusuario. |
+| **Requisito Asociado** | RF-002 |
+| **Precondiciones** | Acceso como Administrador<br>Existencia de usuarios previos en la BBDD. |
+| **Datos de Entrada** | username<br>first name<br>last name<br>email<br>staff (1\|0)<br>read only (1\|0)<br>active (1\|0) |
+| **Pasos de Ejecución** | 1. Seleccionar “admin”.<br>2. Seleccionar “users”.<br>3. Seleccionar símbolo “editar”.<br>4. Seleccionar “guardar”.<br>5. Seleccionar símbolo “eliminar”.<br>6. Verificar que el usuario se elimina. |
+| **Técnicas de Pruebas** | Partición de Equivalencia<br>Valores Limite |
+| **Prioridad** | Alta |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase Válida | Clases No Válidas |
+|-------|--------|--------------|-------------------|
+| FN2.4-PE-001 | username | alfanumérico | cadenas vacias, espacios o símbolos |
+| FN2.4-PE-002 | primer nombre | texto vacío o alfanumérico máximo de 150 caracteres | texto mayor a 150 caracteres |
+| FN2.4-PE-003 | apellido | texto vacío o alfanumérico máximo de 150 caracteres | texto mayor a 150 caracteres |
+| FN2.4-PE-004 | email | cadena vacía o formato email máximo de 254 caracteres. | texto pero sin formato email o mayor de 254 caracteres. |
+| FN2.4-PE-005 | staff | True o False | textos inyectados que rompan el tipo Boolean |
+| FN2.4-PE-006 | read only | True o False | textos inyectados que rompan el tipo Boolean |
+| FN2.4-PE-007 | active | True o False | textos inyectados que rompan el tipo Boolean |
+
+**Valores Limite**
+
+| Cod. | Campo | Límite Inferior No Válido | Límite Inferior Válido | Límite Superior Válido | Límite Superior No Válido |
+|-------|--------|--------------------------|------------------------|------------------------|---------------------------|
+| FN2.4-VL-001 | username | 0 caracteres | 1 carácter | 150 caracteres | 151 caracteres |
+| FN2.4-VL-002 | nombre | - | 0 caracteres | 150 caracteres | 151 caracteres |
+| FN2.4-VL-003 | apellido | - | 0 caracteres | 150 caracteres | 151 caracteres |
+| FN2.4-VL-004 | email | - | 0 caracteres | 254 caracteres | 255 caracteres |
+
+**Catálogo de pruebas**
+
+| #CP | Códigos de regla | Datos de Entrada | Resultado Esperado | Obs |
+|------|------------------|------------------|-------------------|-----|
+| FN2.4-CP-001 | FN2.4-VL-001 | edición:<br>username : 151 caracteres | error: debe tener máximo 150 caracteres | f- |
+| FN2.4-CP-002 | FN2.4-VL-001 | edición:<br>username : 0 caracteres | error: campo requerido | f- |
+| FN2.4-CP-003 | FN2.4-VL-001 | edición:<br>username : 1 caracteres | éxito: usuario actualizado | f+ |
+| FN2.4-CP-004 | FN2.3-PE-002 | edición:<br>nombre : 151 caracteres | error: debe tener máximo 150 caracteres | f- |
+| FN2.4-CP-005 | FN2.4-VL-002 | edición:<br>nombre: 0 caracteres | éxito: usuario actualizado | f+ |
+| FN2.4-CP-006 | FN2.4-VL-003 | edición: apellido: 151 caracteres | error: debe tener máximo 150 caracteres | f- |
+| FN2.4-CP-007 | FN2.4-VL-003 | edición: apellido: 0 caracteres | éxito: usuario actualizado | f+ |
+| FN2.4-CP-008 | FN2.4-VL-004 | edición: email: 255 caracteres | error: debe tener máximo 150 caracteres | f- |
+| FN2.4-CP-009 | FN2.4-VL-004 | edición: email: 0 caracteres | éxito: usuario actualizado | f+ |
+| FN2.4-CP-010 | FN2.4-PE-001 | edición: username: con espacios "juan p" | error: caracteres inválidos | f- |
+| FN2.4-CP-011 | FN2.4-PE-003 | edición: email: falso "correosinarroba" | error: caracteres inválidos | f- |
+| FN2.4-CP-012 | FN2.4-PE-004 | edición:<br>staff : True/False<br>lectura : True/False<br>inactivo : True/False | éxito: Los booleanos pasan el filtro | f+ |
+
+#### 4.2.7. Añadir perfil de bebe
+
+| Campo | Valor |
+|---------|---------|
+| **ID** | CPF-007 |
+| **Funcionalidad** | Añadir perfil de bebe |
+| **Descripción** | Permite al cuidador registrar a un nuevo bebé en el sistema con su información básica. |
+| **Requisito Asociado** | RF-003 |
+| **Precondiciones** | Acceder a la página estando autenticado en el sistema. |
+| **Datos de Entrada** | Nombre<br>Apellido<br>Fecha de Nacimiento<br>Hora de Nacimiento<br>Foto |
+| **Pasos de Ejecución** | 1. Ingresar a la página principal.<br>2. Hacer click en botón “Children”.<br>3. Se selecciona la opción “+ Child”.<br>4. Ingresar los datos mencionados anteriormente.<br>5. Presionar el botón para crear. |
+| **Técnicas de Pruebas** | Partición de equivalencia<br>Valores Límites |
+| **Prioridad** | Alta |
+
+**Partición de equivalencia**
+
+| Cod. | Campo | Clase Válida | Clases No Válidas |
+|-------|--------|--------------|-------------------|
+| FN3.1-PE-001 | Nombre | Texto alfanumérico, no vacío | Vacío, solo espacios |
+| FN3.1-PE-002 | Apellido | Texto alfanumérico, vacío | N/A, debido a que es un campo OPCIONAL |
+| FN3.1-PE-003 | Fecha de Nacimiento | Formato de fecha válido | Vacío, formato incorrecto (letras) |
+| FN3.1-PE-004 | Hora de Nacimiento | Formato de hora válido (HH:MM), Vacío | Formato incorrecto (letras) |
+| FN3.1-PE-005 | Foto | formato archivo de imagen | Archivos que no son imagen |
+
+**Valores Limite**
+
+| Cod. | Campo | Límite Inferior No Válido | Límite Inferior Válido | Límite Superior Válido | Límite Superior No Válido |
+|-------|--------|--------------------------|------------------------|------------------------|---------------------------|
+| FN3.1-VL-001 | Nombre | 0 caracteres | 1 carácter | 255 caracteres | 256 caracteres |
+| FN3.1-VL-002 | Fecha de Nacimiento | Fechas ilógicas | Fecha antigua lógica | Día de Hoy | Día de Mañana (Futuro) |
+| FN3.1-VL-003 | Hora de Nacimiento | N/A | 00:00 (Inicio del día) | Hora actual (Si nació Hoy) | Hora en el futuro (Si nació Hoy) |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de Entrada | Resultado Esperado | Obs |
+|------|------------------|------------------|-------------------|-----|
+| FN3.1-CP-001 | FN3.1-PE-001, FN3.1-PE-002, FN3.1-PE-003, FN3.1-VL-001, FN3.1-VL-002 | Nombre: "Lucas", Apellido: "Perez", Fecha: "Hoy" | Bebé agregado correctamente | f+ |
+| FN3.1-CP-002 | FN3.1-PE-001, FN3.1-VL-001 | Nombre: "" (vacío), Fecha: "Hoy" | Error: El nombre es obligatorio | f- |
+| FN3.1-CP-003 | FN3.1-VL-001 | Nombre: (256 caracteres), Fecha: "Hoy" | Error: El nombre es demasiado largo | f- |
+| FN3.1-CP-004 | FN3.1-PE-003 | Nombre: "Lucas", Fecha: "trece de marzo" | Error: Formato de fecha incorrecto (Evadiendo UI) | f- |
+| FN3.1-CP-005 | FN3.1-VL-002 | Nombre: "Lucas", Fecha: "Día de Mañana" | Error: La fecha no puede ser en el futuro | f- |
+| FN3.1-CP-006 | FN3.1-PE-005 | Nombre: "Lucas", Fecha: "Hoy", Foto: "documento.pdf" | Error: El archivo debe ser una imagen | f- |
+| FN3.1-CP-007 | FN3.1-VL-002 | Nombre: "Adulto", Fecha: "01/01/1970" | Error: Edad superior a límite lógico para un bebé | f- |
+| FN3.1-CP-008 | FN3.1-VL-003 | Nombre: "Lucas", Fecha: "Hoy", Hora: "Dentro de 2 horas" | Error: La hora no puede ser en el futuro si nació hoy | f- |
+| FN3.1-CP-009 | FN3.1-PE-004 | Nombre: "Lucas", Fecha: "Hoy", Hora: "mediodia" | Error: Formato de hora incorrecto | f- |
+| FN3.1-CP-010 |  | Nombre: "Lucas" (Ya existe otro "Lucas") | Bebé guardado con éxito, genera URL única autoincremental (/lucas-1/) | f+ |
+
+#### 4.2.8. Editar perfil de bebe 
+
+| Campo | Valor |
+|---------|---------|
+| **ID** | CPF-008 |
+| **Funcionalidad** | Editar perfil de bebe |
+| **Descripción** | Permite modificar la información existente de un bebé registrado. |
+| **Requisito Asociado** | RF-003 |
+| **Precondiciones** | Acceder a la página estando autenticado en el sistema.<br>Debe existir al menos un bebé registrado previamente. |
+| **Datos de Entrada** | Nombre<br>Apellido<br>Fecha de Nacimiento<br>Hora de Nacimiento<br>Foto |
+| **Pasos de Ejecución** | 1. Seleccionar CHILDREN de la barra horizontal.<br>2. Seleccionar el perfil del bebe existente.<br>3. Hacer clic en “Editar”.<br>4. Modificar los datos deseados.<br>5. Presionar el botón para guardar los cambios. |
+| **Técnicas de Pruebas** | Partición de equivalencia<br>Valores Límites |
+| **Prioridad** | Media |
+
+**Partición de equivalencia**
+
+| Cod. | Campo | Clase Válida | Clases No Válidas |
+|-------|--------|--------------|-------------------|
+| FN3.2-PE-001 | Nombre | Texto modificado, no vacío | Vacío, solo espacios |
+| FN3.2-PE-002 | Apellido | Texto modificado, borrado | N/A, debido a que es un campo OPCIONAL |
+| FN3.2-PE-003 | Fecha de Nacimiento | Fecha modificada válida | Fecha borrada, formato incorrecto |
+| FN3.2-PE-004 | Hora de Nacimiento | Hora modificada válida, borrada | Formato incorrecto, letras |
+| FN3.2-PE-005 | Foto | Reemplazo por imagen válida | Archivo que no es imagen |
+
+**Valores Limite**
+
+| Cod. | Campo | Límite Inferior No Válido | Límite Inferior Válido | Límite Superior Válido | Límite Superior No Válido |
+|-------|--------|--------------------------|------------------------|------------------------|---------------------------|
+| FN3.2-VL-001 | Nombre | 0 caracteres | 1 carácter | 255 caracteres | 256 caracteres |
+| FN3.2-VL-002 | Fecha de Nacimiento | Fechas ilógicas | Fecha antigua lógica | Dia de hoy | Dia de mañana |
+| FN3.2-VL-003 | Hora de Nacimiento | N/A | 00:00 | Hora actual | Hora en el futuro |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de Entrada | Resultado Esperado | Obs |
+|------|------------------|------------------|-------------------|-----|
+| FN3.2-CP-001 | FN3.2-PE-001 | Nombre : “Mateo” | Datos actualizados correctamente | f+ |
+| FN3.2-CP-002 | FN3.2-VL-001 | Nombre : “” | Error: El nombre es obligatorio | f- |
+| FN3.2-CP-003 | FN3.2-VL-003 | Fecha Nacimiento: “unodemarzo” | Error: Formato de fecha incorrecto | f- |
+| FN3.2-CP-004 | FN3.2-VL-001 | Nombre: Actual + 255 caracteres | Error: El nombre es demasiado largo | f- |
+| FN3.2-CP-005 | FN3.2-VL-002 | Fecha nacimiento: Fecha actual + 1 día | Error: La fecha no puede ser en el futuro. | f- |
+| FN3.2-CP-006 | FN3.2-VL-005 | Foto : archivo.pdf | Error: El archivo debe ser una imagen | f- |
+| FN3.2-CP-007 | FN3.2-VL-002 | Fecha de Nacimiento : “01/01/1970” | Error: Edad superior al limite lógico para un bebe | f- |
+| FN3.2-CP-008 | FN3.2-VL-003 | F. nacimiento:<br>HOY<br>Hora nacimiento:<br>Hora actual + 2 horas | Error: La hora no puede ser en el futuro si nació hoy | f- |
+| FN3.2-CP-009 | FN3.2-VL-004 | Hora de nacimiento: “mediodia” | Error: Formato de hora incorrecto | f- |
+| FN3.2-CP-010 |  | Cambiar nombre a uno ya existente | Datos actualizados, genera URL nueva única. | f+ |
+
+#### 4.2.9. Eliminar perfil de bebe
+
+| Campo | Valor |
+|---------|---------|
+| **ID** | CPF-009 |
+| **Funcionalidad** | Eliminar perfil de bebé |
+| **Descripción** | Formulario de confirmación que permite eliminar de forma permanente el registro de un bebé. |
+| **Requisito Asociado** | RF-003 |
+| **Precondiciones** | Acceder a la página estando autenticado en el sistema.<br>Debe existir al menos un bebé registrado previamente. |
+| **Datos de Entrada** | Nombre |
+| **Pasos de Ejecución** | 1. Seleccionar CHILDREN de la barra horizontal.<br>2. En la lista de bebés existentes, seleccionar “Eliminar”.<br>3. Seleccionar la opción de "Eliminar".<br>4. Leer la advertencia y teclear el nombre exacto del bebé.<br>5. Presionar el botón rojo de confirmación de borrado. |
+| **Técnicas de Pruebas** | Partición de equivalencia |
+| **Prioridad** | Alta |
+
+**Partición de equivalencia**
+
+| Cod. | Campo | Clase Válida | Clases No Válidas |
+|-------|--------|--------------|-------------------|
+| FN3.3-PE-001 | Nombre (confirmación) | Texto coincide con el nombre registrado | Texto vacío, texto que no coincide, errores tipográficos |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de Entrada | Resultado Esperado | Obs |
+|------|------------------|------------------|-------------------|-----|
+| FN3.3-CP-001 | FN3.3-PE-001 | Nombre: “Juan Perez” | Bebe eliminado correctamente. | f+ |
+| FN3.3-CP-002 | FN3.3-PE-001 | Nombre: “” | Error: Confirmación obligatoria. | f- |
+| FN3.3-CP-003 | FN3.3-PE-001 | Nombre: “NombreFalso” | Error: El nombre no coincide con el bebe a eliminar. | f- |
+| FN3.3-CP-004 | FN3.3-PE-001 | Nombre: “juaN pereZ” | Error: El sistema es sensible a mayúsculas/minúsculas | f- |
+| FN3.3-CP-005 |  | Nombre: “Juan Perez”<br>revisar tablas | Todos los registros asociados al bebe desaparecen. | f+ |
+
+#### 4.2.10. Listar y ver perfil de bebe
+
+| Campo | Valor |
+|---------|---------|
+| **ID** | CPF-010 |
+| **Funcionalidad** | Listar y ver perfil de bebe |
+| **Descripción** | Permite visualizar la lista general de bebés y acceder a la vista detallada de la información de cada uno. |
+| **Requisito Asociado** | RF-003 |
+| **Precondiciones** | Acceder a la página estando autenticado en el sistema. |
+| **Datos de Entrada** | N/A (navegacion) |
+| **Pasos de Ejecución** | N/A |
+| **Técnicas de Pruebas** | N/A |
+| **Prioridad** | Baja |
+
+#### 4.2.11. Registrar Sesión de Sueño Manual
+
+| Campo | Valor |
+|---------|---------|
+| **ID** | CPF-011 |
+| **Funcionalidad** | Registro manual de sesión de sueño |
+| **Descripcion** | Verifica que el usuario pueda registrar manualmente una sesión de sueño completada con hora de inicio y fin, validando que la hora de fin sea posterior a la de inicio, permitiendo agregar notas y asociando correctamente el registro al bebé seleccionado. |
+| **Requisito asociado** | RF-004.1 |
+| **Precondiciones** | El usuario debe estar autenticado, debe existir un bebé seleccionado, y acceso al formulario de registro de sueño. |
+| **Datos de entrada** | Hora de inicio, hora de fin, notas opcionales. |
+| **Pasos de ejecucion** | 1. Ingresar al sistema.<br>2. Autenticarse.<br>3. Seleccionar un bebé.<br>4. Acceder al formulario de registro de sueño manual.<br>5. Ingresar hora de inicio y fin.<br>6. Añadir notas si aplica.<br>7. Guardar registro.<br>8. Verificar que se asocia al bebé seleccionado. |
+| **Tecnicas de prueba** | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión. |
+| **Prioridad** | Alta |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase válida | Clase no válida |
+|-------|--------|--------------|-----------------|
+| FN4.1-PE-001 | Hora de inicio | Hora válida (00:00 - 23:59) | Hora fuera de rango o formato inválido |
+| FN4.1-PE-002 | Hora de fin | Hora válida posterior a hora inicio | Hora anterior o igual a inicio, o fuera de rango |
+| FN4.1-PE-003 | Notas | Campo vacío u opcional con texto (0-500 caracteres) | Más de 500 caracteres |
+| FN4.1-PE-004 | Bebé seleccionado | Un bebé válido seleccionado | Sin bebé seleccionado |
+
+**Análisis de Valores Límite**
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|-------|--------|---------------|------------------|-------------|
+| FN4.1-VL-001 | Duración mínima | 1 minuto | 0 minutos | Debe haber al menos 1 minuto de diferencia |
+| FN4.1-VL-002 | Duración máxima | 24 horas | Mayor a 24 horas | Sueño no debe exceder 24 horas |
+| FN4.1-VL-003 | Hora inicio mínima | 00:00 | Anterior a 00:00 | Válido desde medianoche |
+| FN4.1-VL-004 | Hora fin máxima | 23:59 | Posterior a 23:59 | Válido hasta antes de medianoche |
+| FN4.1-VL-005 | Longitud de notas | 0-500 caracteres | Más de 500 caracteres | Limitar para no afectar base de datos |
+
+**Tabla de Decisión**
+
+| Cod. | Hora inicio válida | Hora fin válida | Fin > Inicio | Bebé seleccionado | Acción del sistema |
+|-------|-------------------|-----------------|--------------|-------------------|-------------------|
+| FN4.1-TD-001 | Sí | Sí | Sí | Sí | Guarda registro de sueño asociado al bebé |
+| FN4.1-TD-002 | No | Sí | N/A | Sí | Muestra error "Hora de inicio inválida" |
+| FN4.1-TD-003 | Sí | No | N/A | Sí | Muestra error "Hora de fin inválida" |
+| FN4.1-TD-004 | Sí | Sí | No | Sí | Muestra error "Hora de fin debe ser posterior a inicio" |
+| FN4.1-TD-005 | Sí | Sí | Sí | No | Muestra error "Debe seleccionar un bebé" |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN4.1-CP-001 | FN4.1-PE-001, FN4.1-PE-002, FN4.1-PE-004, FN4.1-VL-001, FN4.1-TD-001 | Inicio: 20:00, Fin: 21:30, Bebé seleccionado | Se registra sueño de 1.5 horas asociado al bebé correctamente | f+ |
+| FN4.1-CP-002 | FN4.1-PE-001, FN4.1-PE-002, FN4.1-PE-003, FN4.1-PE-004, FN4.1-TD-001 | Inicio: 22:00, Fin: 08:00, Notas: "Durmió bien", Bebé seleccionado | Se registra sueño con nota asociada al bebé | f+ |
+| FN4.1-CP-003 | FN4.1-PE-001, FN4.1-VL-005, FN4.1-PE-004, FN4.1-TD-001 | Inicio: 21:00, Fin: 22:00, Notas: texto de 500 caracteres, Bebé seleccionado | Se registra con nota completa dentro del límite | f+ |
+| FN4.1-CP-004 | FN4.1-PE-001, FN4.1-PE-002, FN4.1-TD-004 | Inicio: 10:00, Fin: 09:00 | Muestra error "Hora de fin debe ser posterior a inicio" | f- |
+| FN4.1-CP-005 | FN4.1-VL-001, FN4.1-PE-001, FN4.1-PE-002, FN4.1-TD-001 | Inicio: 15:00, Fin: 15:01 (duración 1 minuto) | Se registra duración mínima de 1 minuto correctamente | f+ |
+| FN4.1-CP-006 | FN4.1-VL-002, FN4.1-PE-001, FN4.1-PE-002, FN4.1-TD-001 | Inicio: 00:00, Fin: 23:59 (duración 24 horas) | Se registra duración máxima válida de 24 horas | f+ |
+| FN4.1-CP-007 | FN4.1-PE-001, FN4.1-TD-002 | Hora inicio: 25:00 (inválida) | Muestra error de formato de hora inválido | f- |
+| FN4.1-CP-008 | FN4.1-PE-004, FN4.1-TD-005 | Sin bebé seleccionado; intenta registrar sueño | Muestra error "Debe seleccionar un bebé" | f- |
+| FN4.1-CP-009 | FN4.1-VL-005, FN4.1-PE-003, FN4.1-TD-001 | Notas con más de 500 caracteres | Rechaza o trunca nota con mensaje de límite | f- |
+| FN4.1-CP-010 | FN4.1-PE-001, FN4.1-PE-002, FN4.1-PE-004, FN4.1-TD-001 | Dos bebés; registra sueño en bebé A | Registro se asocia solo a bebé A, no afecta bebé B | f+ |
+
+#### 4.2.12. Registrar Sueño con Temporizador
+
+| Campo | Valor |
+|---------|---------|
+| **ID** | CPF-012 |
+| **Funcionalidad** | Registro de sueño con temporizador en tiempo real |
+| **Descripcion** | Verifica que el temporizador inicie, muestre tiempo transcurrido en vivo, se guarde automáticamente al detener, y funcione correctamente aunque se cierre y abra la sesión web. |
+| **Requisito asociado** | RF-004.2 |
+| **Precondiciones** | El usuario debe estar autenticado, debe existir un bebé seleccionado, acceso a la interfaz de temporizador de sueño. |
+| **Datos de entrada** | Selección de iniciar temporizador, duración variable hasta detener. |
+| **Pasos de ejecucion** | 1. Ingresar al sistema.<br>2. Autenticarse.<br>3. Seleccionar un bebé.<br>4. Acceder a temporizador de sueño.<br>5. Iniciar temporizador.<br>6. Verificar que muestra tiempo en vivo.<br>7. Detener temporizador.<br>8. Verificar que se guarda registro automáticamente.<br>9. Cerrar sesión y reabrir para verificar persistencia. |
+| **Tecnicas de prueba** | Análisis de Valores Límite, Tabla de Decisión, Transición de Estados. |
+| **Prioridad** | Media |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase válida | Clase no válida |
+|-------|--------|--------------|-----------------|
+| FN4.2-PE-001 | Estado del temporizador | Detenido, en curso, pausado | Estado indefinido |
+| FN4.2-PE-002 | Bebé seleccionado | Un bebé válido seleccionado | Sin bebé seleccionado |
+| FN4.2-PE-003 | Sesión web | Sesión activa y válida | Sesión expirada o no autenticado |
+
+**Análisis de Valores Límite**
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|-------|--------|---------------|------------------|-------------|
+| FN4.2-VL-001 | Duración mínima | 1 segundo | 0 segundos | Debe iniciar conteo |
+| FN4.2-VL-002 | Duración máxima | 24 horas | Mayor a 24 horas | Sueño no debe exceder 24 horas |
+| FN4.2-VL-003 | Precisión de tiempo | Segundos (resolución 1 seg) | Menor que 1 segundo | Mostrar con precisión suficiente |
+| FN4.2-VL-004 | Intervalo de actualización | Actualiza cada 1 segundo | Actualización mayor a 2 segundos | Tiempo transcurrido debe ser visible |
+
+**Tabla de Decisión**
+
+| Cod. | Temporizador iniciado | Sesión web activa | Bebé seleccionado | Detener temporizador | Acción del sistema |
+|-------|----------------------|-------------------|-------------------|---------------------|-------------------|
+| FN4.2-TD-001 | No | Sí | Sí | N/A | Permite iniciar temporizador |
+| FN4.2-TD-002 | Sí | Sí | Sí | No (en curso) | Muestra tiempo transcurrido actualizándose |
+| FN4.2-TD-003 | Sí | Sí | Sí | Sí | Guarda registro con tiempo capturado |
+| FN4.2-TD-004 | Sí | No | Sí | N/A | Gestiona recuperación de sesión |
+| FN4.2-TD-005 | No | Sí | No | N/A | Muestra error "Debe seleccionar bebé" |
+
+**Transición de Estados**
+
+| Cod. | Estado inicial | Evento | Estado final | Resultado esperado |
+|-------|---------------|---------|--------------|-------------------|
+| FN4.2-TS-001 | Temporizador detenido | Clic en iniciar | Temporizador corriendo | Comienza a contar desde 00:00 |
+| FN4.2-TS-002 | Temporizador corriendo | Espera 5 segundos | Temporizador actualizado | Muestra 00:05 |
+| FN4.2-TS-003 | Temporizador corriendo | Clic en pausar | Temporizador pausado | Detiene conteo, mantiene valor |
+| FN4.2-TS-004 | Temporizador pausado | Clic en reanudar | Temporizador corriendo | Continúa conteo desde valor anterior |
+| FN4.2-TS-005 | Temporizador corriendo | Clic en detener/guardar | Registro guardado | Se crea registro de sueño con duración |
+| FN4.2-TS-006 | Temporizador corriendo | Cierra navegador/sesión | Sesión recuperada | Al reabrir, opción para recuperar temporizador |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN4.2-CP-001 | FN4.2-PE-001, FN4.2-PE-002, FN4.2-TD-001, FN4.2-TS-001 | Bebé seleccionado; clic en iniciar temporizador | Temporizador inicia contando desde 00:00 | f+ |
+| FN4.2-CP-002 | FN4.2-PE-001, FN4.2-VL-003, FN4.2-VL-004, FN4.2-TS-002 | Temporizador en curso durante 10 segundos | Muestra 00:10 con actualizaciones cada segundo | f+ |
+| FN4.2-CP-003 | FN4.2-PE-001, FN4.2-TD-003, FN4.2-TS-005 | Temporizador en curso 2 minutos; detiene | Se guarda registro de sueño de 120 segundos/2 minutos | f+ |
+| FN4.2-CP-004 | FN4.2-VL-001, FN4.2-TD-003, FN4.2-TS-005 | Temporizador corriendo 1 segundo; detiene | Se registra duración mínima de 1 segundo | f+ |
+| FN4.2-CP-005 | FN4.2-VL-002, FN4.2-TD-003, FN4.2-TS-005 | Temporizador en curso 24 horas; detiene | Se guarda registro de 24 horas sin error | f+ |
+| FN4.2-CP-006 | FN4.2-PE-001, FN4.2-TS-003, FN4.2-TS-004 | Temporizador en curso; pausa y reanuda | El temporizador se pausa y continúa desde el mismo punto | f+ |
+| FN4.2-CP-007 | FN4.2-PE-002, FN4.2-TD-005 | Sin bebé seleccionado; intenta iniciar temporizador | Muestra error "Debe seleccionar un bebé" | f- |
+| FN4.2-CP-008 | FN4.2-PE-003, FN4.2-TS-006 | Temporizador en curso; cierra sesión web | Al reabrir sesión, ofrece recuperar temporizador | f+ |
+| FN4.2-CP-009 | FN4.2-PE-001, FN4.2-TD-003, FN4.2-TS-005 | Dos bebés; registra sueño con temporizador en bebé A | Registro se asocia solo a bebé A | f+ |
+| FN4.2-CP-010 | FN4.2-PE-001, FN4.2-VL-004, FN4.2-TS-002 | Temporizador corriendo; verifica actualización visual | El display actualiza en tiempo real sin lag perceptible | f+ |
+
+#### 4.2.13. Registrar Alimentación
+
+| Campo | Valor |
+|---------|---------|
+| **ID** | CPF-013 |
+| **Funcionalidad** | Registro de alimentación con tipo dinámico |
+| **Descripcion** | Verifica que el sistema permita registrar una toma de alimento con tipo dinámico (pecho, biberón, fórmula, sólidos), mostrando campos específicos según el tipo, permitiendo especificar hora y añadir notas opcionales. |
+| **Requisito asociado** | RF-004.3 |
+| **Precondiciones** | El usuario debe estar autenticado, debe existir un bebé seleccionado, acceso al formulario de registro de alimentación. |
+| **Datos de entrada** | Tipo de alimentación, hora de toma, cantidad (si aplica), lado/duración (si aplica), notas opcionales. |
+| **Pasos de ejecucion** | 1. Ingresar al sistema.<br>2. Autenticarse.<br>3. Seleccionar un bebé.<br>4. Acceder a formulario de alimentación.<br>5. Seleccionar tipo de alimentación.<br>6. Verificar que aparecen campos dinámicos según tipo.<br>7. Completar formulario según tipo.<br>8. Añadir hora y notas si aplica.<br>9. Guardar registro. |
+| **Tecnicas de prueba** | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión. |
+| **Prioridad** | Alta |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase válida | Clase no válida |
+|-------|--------|--------------|-----------------|
+| FN4.3-PE-001 | Tipo de alimentación | Pecho, Biberón, Fórmula, Sólidos | Tipo no válido o no soportado |
+| FN4.3-PE-002 | Cantidad (biberón/fórmula) | Número positivo en ml (0.1 - 999 ml) | Cantidad negativa o cero |
+| FN4.3-PE-003 | Lado (pecho) | Izquierdo, Derecho, Ambos | Lado no definido |
+| FN4.3-PE-004 | Duración (pecho) | Minutos válidos (1 - 120 minutos) | Duración fuera de rango |
+| FN4.3-PE-005 | Hora de toma | Hora válida (00:00 - 23:59) | Hora fuera de rango |
+| FN4.3-PE-006 | Notas | Campo vacío u opcional (0-500 caracteres) | Más de 500 caracteres |
+| FN4.3-PE-007 | Bebé seleccionado | Un bebé válido | Sin bebé seleccionado |
+
+**Análisis de Valores Límite**
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|-------|--------|---------------|------------------|-------------|
+| FN4.3-VL-001 | Cantidad mínima (biberón) | 0.1 ml | 0 ml o negativo | Debe haber al menos una cantidad mínima |
+| FN4.3-VL-002 | Cantidad máxima (biberón) | 999 ml | Mayor a 999 ml | Limitar cantidad razonable por toma |
+| FN4.3-VL-003 | Duración mínima (pecho) | 1 minuto | 0 minutos | Debe haber duración mínima |
+| FN4.3-VL-004 | Duración máxima (pecho) | 120 minutos | Mayor a 120 minutos | Duración máxima razonable |
+| FN4.3-VL-005 | Hora válida | 00:00 - 23:59 | Fuera de rango | Validar rango de 24 horas |
+
+**Tabla de Decisión**
+
+| Cod. | Tipo alimentación | Campos dinámicos | Hora válida | Bebé seleccionado | Acción del sistema |
+|-------|------------------|------------------|-------------|-------------------|-------------------|
+| FN4.3-TD-001 | Pecho | Sí (lado, duración) | Sí | Sí | Muestra campos lado y duración; guarda registro |
+| FN4.3-TD-002 | Biberón | Sí (cantidad) | Sí | Sí | Muestra campo cantidad; guarda registro |
+| FN4.3-TD-003 | Fórmula | Sí (cantidad) | Sí | Sí | Muestra campo cantidad; guarda registro |
+| FN4.3-TD-004 | Sólidos | No (solo hora y notas) | Sí | Sí | Solo hora y notas; guarda registro |
+| FN4.3-TD-005 | Cualquiera | Sí | No | Sí | Muestra error "Hora inválida" |
+| FN4.3-TD-006 | Cualquiera | Sí | Sí | No | Muestra error "Debe seleccionar bebé" |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN4.3-CP-001 | FN4.3-PE-001, FN4.3-PE-003, FN4.3-PE-004, FN4.3-PE-005, FN4.3-PE-007, FN4.3-TD-001 | Tipo: Pecho, Lado: Izquierdo, Duración: 15 min, Hora: 10:00, Bebé seleccionado | Muestra campos de lado y duración; se guarda registro de pecho | f+ |
+| FN4.3-CP-002 | FN4.3-PE-001, FN4.3-PE-002, FN4.3-PE-005, FN4.3-PE-007, FN4.3-TD-002 | Tipo: Biberón, Cantidad: 150 ml, Hora: 12:00, Bebé seleccionado | Muestra campo cantidad; se guarda registro de biberón | f+ |
+| FN4.3-CP-003 | FN4.3-PE-001, FN4.3-PE-002, FN4.3-PE-005, FN4.3-PE-006, FN4.3-PE-007, FN4.3-TD-004 | Tipo: Sólidos, Hora: 14:00, Notas: "Comió avena", Bebé seleccionado | No muestra cantidad; guarda con hora y notas | f+ |
+| FN4.3-CP-004 | FN4.3-PE-001, FN4.3-PE-002, FN4.3-VL-001, FN4.3-TD-002 | Tipo: Biberón, Cantidad: 0.1 ml (mínimo) | Acepta cantidad mínima de 0.1 ml | f+ |
+| FN4.3-CP-005 | FN4.3-PE-001, FN4.3-PE-002, FN4.3-VL-002, FN4.3-TD-002 | Tipo: Biberón, Cantidad: 999 ml (máximo) | Acepta cantidad máxima de 999 ml | f+ |
+| FN4.3-CP-006 | FN4.3-PE-001, FN4.3-PE-002, FN4.3-VL-002, FN4.3-TD-002 | Tipo: Biberón, Cantidad: 1500 ml | Rechaza cantidad fuera de rango máximo | f- |
+| FN4.3-CP-007 | FN4.3-PE-001, FN4.3-PE-004, FN4.3-VL-003, FN4.3-TD-001 | Tipo: Pecho, Duración: 1 minuto (mínima) | Acepta duración mínima de 1 minuto | f+ |
+| FN4.3-CP-008 | FN4.3-PE-001, FN4.3-PE-004, FN4.3-VL-004, FN4.3-TD-001 | Tipo: Pecho, Duración: 120 minutos (máxima) | Acepta duración máxima de 120 minutos | f+ |
+| FN4.3-CP-009 | FN4.3-PE-005, FN4.3-TD-005 | Tipo: Biberón, Hora: 25:00 (inválida) | Muestra error de hora inválida | f- |
+| FN4.3-CP-010 | FN4.3-PE-001, FN4.3-PE-005, FN4.3-PE-007, FN4.3-TD-006 | Sin bebé seleccionado; intenta registrar alimentación | Muestra error "Debe seleccionar un bebé" | f- |
+
+#### 4.2.14. Registrar Alimentación con Temporizador
+
+| Campo | Valor |
+|---------|---------|
+| **ID** | CPF-014 |
+| **Funcionalidad** | Registro de alimentación con temporizador en tiempo real |
+| **Descripcion** | Verifica que el temporizador inicie y muestre tiempo transcurrido, pre-llene hora de inicio y fin al detener, y soporte reinicio del temporizador para interrupciones. |
+| **Requisito asociado** | RF-004.4 |
+| **Precondiciones** | El usuario debe estar autenticado, debe existir un bebé seleccionado, acceso a la interfaz de temporizador de alimentación. |
+| **Datos de entrada** | Tipo de alimentación, selección de iniciar temporizador, duración variable hasta detener. |
+| **Pasos de ejecucion** | 1. Ingresar al sistema.<br>2. Autenticarse.<br>3. Seleccionar un bebé.<br>4. Acceder a temporizador de alimentación.<br>5. Seleccionar tipo (idealmente pecho).<br>6. Iniciar temporizador.<br>7. Verificar muestra tiempo en vivo.<br>8. Detener temporizador.<br>9. Verificar que formula se pre-llena con horas capturadas.<br>10. Verificar opción de reiniciar temporizador. |
+| **Tecnicas de prueba** | Análisis de Valores Límite, Tabla de Decisión, Transición de Estados. |
+| **Prioridad** | Media |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase válida | Clase no válida |
+|-------|--------|--------------|-----------------|
+| FN4.4-PE-001 | Tipo de alimentación | Pecho, Biberón, Fórmula | Tipo no aplicable a temporizador o inválido |
+| FN4.4-PE-002 | Estado temporizador | Detenido, corriendo, pausado, reiniciado | Estado indefinido |
+| FN4.4-PE-003 | Bebé seleccionado | Un bebé válido | Sin bebé seleccionado |
+
+**Análisis de Valores Límite**
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|-------|--------|---------------|------------------|-------------|
+| FN4.4-VL-001 | Duración mínima | 1 segundo | 0 segundos | Debe iniciar conteo |
+| FN4.4-VL-002 | Duración máxima | 120 minutos | Mayor a 120 minutos | Alimentación no debe exceder 2 horas |
+| FN4.4-VL-003 | Precisión de tiempo | Segundos (resolución 1 seg) | Menor que 1 segundo | Mostrar con precisión suficiente |
+| FN4.4-VL-004 | Reinicio permitido | Ilimitado durante la sesión | N/A | Usuario puede reiniciar cuantas veces necesite |
+
+**Tabla de Decisión**
+
+| Cod. | Temporizador iniciado | Hora pre-llenada | Reinicio solicitado | Tipo de alimentación | Acción del sistema |
+|-------|----------------------|------------------|---------------------|---------------------|-------------------|
+| FN4.4-TD-001 | No | N/A | N/A | Pecho/Biberón | Permite iniciar temporizador |
+| FN4.4-TD-002 | Sí | N/A | No | Pecho/Biberón | Muestra tiempo transcurrido en vivo |
+| FN4.4-TD-003 | Sí | Sí (hora inicio/fin) | No | Pecho/Biberón | Al detener, pre-llena campo de hora en formulario |
+| FN4.4-TD-004 | Sí | N/A | Sí | Pecho/Biberón | Reinicia temporizador desde cero |
+| FN4.4-TD-005 | Cualquiera | N/A | N/A | Tipo no aplicable | No muestra opción de temporizador |
+
+**Transición de Estados**
+
+| Cod. | Estado inicial | Evento | Estado final | Resultado esperado |
+|-------|---------------|---------|--------------|-------------------|
+| FN4.4-TS-001 | Temporizador detenido | Clic en iniciar | Temporizador corriendo | Comienza a contar desde 00:00 |
+| FN4.4-TS-002 | Temporizador corriendo | Espera 3 minutos | Temporizador actualizado | Muestra 03:00 |
+| FN4.4-TS-003 | Temporizador corriendo | Clic en pausar | Temporizador pausado | Detiene conteo, mantiene valor |
+| FN4.4-TS-004 | Temporizador pausado | Clic en reanudar | Temporizador corriendo | Continúa conteo desde valor anterior |
+| FN4.4-TS-005 | Temporizador corriendo | Clic en detener/guardar | Formulario pre-llenado | Hora inicio y fin se auto-completan |
+| FN4.4-TS-006 | Temporizador detenido (ya con tiempo) | Clic en reiniciar | Temporizador resetea | Vuelve a cero para nueva sesión |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN4.4-CP-001 | FN4.4-PE-001, FN4.4-PE-002, FN4.4-PE-003, FN4.4-TD-001, FN4.4-TS-001 | Tipo: Pecho, Bebé seleccionado; clic iniciar | Temporizador inicia desde 00:00 | f+ |
+| FN4.4-CP-002 | FN4.4-PE-002, FN4.4-VL-003, FN4.4-TS-002 | Temporizador corriendo durante 3 minutos 15 segundos | Muestra 03:15 con actualizaciones cada segundo | f+ |
+| FN4.4-CP-003 | FN4.4-PE-001, FN4.4-TD-003, FN4.4-TS-005 | Temporizador: 5 minutos; detiene | Formulario pre-llena hora inicio y hora fin con diferencia de 5 min | f+ |
+| FN4.4-CP-004 | FN4.4-VL-001, FN4.4-TD-003, FN4.4-TS-005 | Temporizador: 1 segundo; detiene | Se pre-llena hora con duración mínima de 1 segundo | f+ |
+| FN4.4-CP-005 | FN4.4-VL-002, FN4.4-TD-003, FN4.4-TS-005 | Temporizador: 120 minutos; detiene | Se pre-llena hora con duración máxima de 120 minutos | f+ |
+| FN4.4-CP-006 | FN4.4-PE-002, FN4.4-TS-003, FN4.4-TS-004 | Temporizador: pausa en 2 min, reanuda | Temporizador pausa y continúa desde mismo punto | f+ |
+| FN4.4-CP-007 | FN4.4-PE-002, FN4.4-VL-004, FN4.4-TS-006 | Temporizador: 10 minutos, detiene; clic reiniciar | Temporizador reset a 00:00 para nueva sesión | f+ |
+| FN4.4-CP-008 | FN4.4-PE-001, FN4.4-PE-003, FN4.4-TD-001 | Bebé seleccionado; tipo pecho; inicia temporizador | Temporizador inicia correctamente para tipo pecho | f+ |
+| FN4.4-CP-009 | FN4.4-PE-001, FN4.4-PE-003, FN4.4-TD-005 | Tipo: Sólidos (no aplicable a temporizador) | Opción de temporizador no disponible para este tipo | f- |
+| FN4.4-CP-010 | FN4.4-PE-002, FN4.4-TD-002, FN4.4-VL-004 | Múltiples reinicios durante sesión | Sistema permite reiniciar ilimitadamente sin errores | f+ |
+
+#### 4.2.15. Registrar Extracción de Leche
+
+| Campo | Valor |
+|--------|--------|
+| ID | CPF-015 |
+| Funcionalidad | Registro de sesión de extracción de leche |
+| Descripcion | Verifica que el usuario pueda registrar una sesión de extracción de leche materna especificando hora de inicio, hora de fin y cantidad extraída, validando que la hora de fin sea posterior a la de inicio, que la cantidad no sea negativa y que el registro quede correctamente asociado al bebé seleccionado. |
+| Requisito asociado | RF-004.5 |
+| Precondiciones | El usuario debe estar autenticado, debe existir al menos un bebé registrado en el sistema y el usuario debe tener acceso al formulario de registro de extracción. |
+| Datos de entrada | Hora de inicio, hora de fin, cantidad extraída (ml u oz). |
+| Pasos de ejecucion | 1. Ingresar al sistema.<br>2. Autenticarse.<br>3. Seleccionar un bebé.<br>4. Acceder al formulario de registro de extracción.<br>5. Ingresar hora de inicio y hora de fin.<br>6. Ingresar cantidad extraída.<br>7. Guardar registro.<br>8. Verificar que el registro queda asociado al bebé seleccionado. |
+| Tecnicas de prueba | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión. |
+| Prioridad | Media |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase válida | Clase no válida |
+|-------|--------|--------------|-----------------|
+| FN4.5-PE-001 | Hora de inicio | Fecha/hora válida anterior a la hora de fin | Formato inválido o campo vacío |
+| FN4.5-PE-002 | Hora de fin | Fecha/hora válida posterior a la hora de inicio | Hora anterior o igual a la de inicio |
+| FN4.5-PE-003 | Cantidad | Número decimal mayor o igual a cero | Número negativo o valor no numérico |
+| FN4.5-PE-004 | Bebé seleccionado | Un bebé válido seleccionado | Sin bebé seleccionado |
+
+**Análisis de Valores Límite**
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|-------|--------|---------------|------------------|-------------|
+| FN4.5-VL-001 | Cantidad mínima | 0 (cero exacto) | Cualquier valor negativo | El sistema permite cero como valor mínimo absoluto |
+| FN4.5-VL-002 | Duración mínima | Fin = Inicio + 1 minuto | Fin = Inicio (misma hora exacta) | El fin debe ser estrictamente posterior al inicio |
+| FN4.5-VL-003 | Hora de inicio mínima | 00:00 | Anterior a 00:00 | Válido desde medianoche |
+| FN4.5-VL-004 | Hora de fin máxima | 23:59 del mismo día o posterior | Anterior al inicio | Sin tope máximo de duración definido por el sistema |
+| FN4.5-VL-005 | Solapamiento | Sesiones con bloques de tiempo no coincidentes | Dos sesiones del mismo bebé solapadas en el mismo instante | El sistema rechaza solapamientos exactos |
+
+**Tabla de Decisión**
+
+| Cod. | Inicio válido | Fin válido | Fin > Inicio | Cantidad ≥ 0 | Bebé seleccionado | Acción del sistema |
+|-------|--------------|------------|--------------|--------------|-------------------|-------------------|
+| FN4.5-TD-001 | Sí | Sí | Sí | Sí | Sí | Guarda el registro de extracción asociado al bebé |
+| FN4.5-TD-002 | No | Sí | N/A | Sí | Sí | Muestra error de formato en hora de inicio |
+| FN4.5-TD-003 | Sí | No | N/A | Sí | Sí | Muestra error de formato en hora de fin |
+| FN4.5-TD-004 | Sí | Sí | No | Sí | Sí | Muestra error "Hora de fin debe ser posterior a inicio" |
+| FN4.5-TD-005 | Sí | Sí | Sí | No | Sí | Muestra error "La cantidad no puede ser negativa" |
+| FN4.5-TD-006 | Sí | Sí | Sí | Sí | No | Muestra error "Debe seleccionar un bebé" |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN4.5-CP-001 | FN4.5-PE-001, FN4.5-PE-002, FN4.5-PE-003, FN4.5-PE-004, FN4.5-TD-001 | Inicio: 08:00, Fin: 08:20, Cantidad: 120, Bebé seleccionado | Se registra la sesión de extracción correctamente asociada al bebé | f+ |
+| FN4.5-CP-002 | FN4.5-PE-003, FN4.5-VL-001, FN4.5-TD-001 | Inicio: 09:00, Fin: 09:15, Cantidad: 0 | Se registra la sesión con cantidad cero sin error | f+ |
+| FN4.5-CP-003 | FN4.5-VL-002, FN4.5-TD-001 | Inicio: 10:00, Fin: 10:01 (duración 1 minuto) | Se registra la duración mínima válida correctamente | f+ |
+| FN4.5-CP-004 | FN4.5-PE-002, FN4.5-TD-004 | Inicio: 10:00, Fin: 09:00 | Muestra error "Hora de fin debe ser posterior a inicio" | f- |
+| FN4.5-CP-005 | FN4.5-VL-002, FN4.5-TD-004 | Inicio: 10:00, Fin: 10:00 (misma hora exacta) | Muestra error "Hora de fin debe ser posterior a inicio" | f- |
+| FN4.5-CP-006 | FN4.5-PE-003, FN4.5-TD-005 | Inicio: 08:00, Fin: 08:20, Cantidad: -10 | Muestra error "La cantidad no puede ser negativa" | f- |
+| FN4.5-CP-007 | FN4.5-PE-001, FN4.5-TD-002 | Hora de inicio con formato inválido (texto libre) | Muestra error de formato en hora de inicio | f- |
+| FN4.5-CP-008 | FN4.5-PE-004, FN4.5-TD-006 | Sin bebé seleccionado; intenta registrar extracción | Muestra error "Debe seleccionar un bebé" | f- |
+| FN4.5-CP-009 | FN4.5-VL-005, FN4.5-TD-001 | Dos sesiones del mismo bebé con bloques solapados en el mismo instante | El sistema rechaza el registro y muestra error de solapamiento | f- |
+| FN4.5-CP-010 | FN4.5-PE-001, FN4.5-PE-002, FN4.5-PE-003, FN4.5-PE-004, FN4.5-TD-001 | Dos bebés; registra extracción en bebé A | El registro se asocia solo al bebé A, sin afectar al bebé B | f+ |
+
+#### 4.2.16. Registrar Cambio de Pañal
+
+| Campo | Valor |
+|--------|--------|
+| ID | CPF-016 |
+| Funcionalidad | Registro de cambio de pañal |
+| Descripción | Verifica que el usuario pueda registrar un cambio de pañal especificando la hora, el contenido (mojado, sucio o ambos), el color y una cantidad opcional, validando que al menos un tipo de contenido sea seleccionado y que el registro quede correctamente asociado al bebé seleccionado. |
+| Requisito asociado | RF-004.6 |
+| Precondiciones | El usuario debe estar autenticado, debe existir al menos un bebé registrado en el sistema y el usuario debe tener acceso al formulario de registro de cambio de pañal. |
+| Datos de entrada | Hora del cambio, contenido (Wet, Solid o ambos), color (Black, Brown, Green, Yellow), cantidad (opcional). |
+| Pasos de ejecución | 1. Ingresar al sistema.<br>2. Autenticarse.<br>3. Seleccionar un bebé.<br>4. Acceder al formulario de registro de cambio de pañal.<br>5. Ingresar hora del cambio.<br>6. Seleccionar contenido.<br>7. Seleccionar color si aplica.<br>8. Ingresar cantidad si aplica.<br>9. Guardar registro.<br>10. Verificar que el registro queda asociado al bebé seleccionado. |
+| Técnicas de prueba | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión. |
+| Prioridad | Alta |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase válida | Clase no válida |
+|-------|--------|--------------|-----------------|
+| FN4.6-PE-001 | Hora del cambio | Fecha/hora válida no futura | Formato inválido o campo vacío |
+| FN4.6-PE-002 | Contenido | Al menos uno de Wet o Solid seleccionado | Ninguno seleccionado |
+| FN4.6-PE-003 | Color | Una opción seleccionada (Black, Brown, Green, Yellow) o ninguna | Valor fuera de las opciones definidas |
+| FN4.6-PE-004 | Amount | Campo vacío o número cualquiera | Valor no numérico |
+| FN4.6-PE-005 | Bebé seleccionado | Un bebé válido seleccionado | Sin bebé seleccionado |
+
+**Análisis de Valores Límite**
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|-------|--------|---------------|------------------|-------------|
+| FN4.6-VL-001 | Hora mínima | 00:00 | Anterior a 00:00 | Válido desde medianoche |
+| FN4.6-VL-002 | Hora máxima | Hora actual del sistema | Hora futura | El sistema no permite registrar cambios en el futuro |
+| FN4.6-VL-003 | Amount mínimo | 0 o campo vacío | N/A | El sistema acepta vacío y valores negativos sin validación — ausencia de restricción de negocio |
+| FN4.6-VL-004 | Combinación de contenido mínima | Un checkbox marcado (Wet o Solid) | Ningún checkbox marcado | Al menos uno debe estar activo |
+
+**Tabla de Decisión**
+
+| Cod. | Hora válida | Wet | Solid | Color seleccionado | Bebé seleccionado | Acción del sistema |
+|-------|------------|-----|-------|-------------------|-------------------|-------------------|
+| FN4.6-TD-001 | Sí | Sí | No | Opcional | Sí | Guarda registro con contenido Wet asociado al bebé |
+| FN4.6-TD-002 | Sí | No | Sí | Opcional | Sí | Guarda registro con contenido Solid asociado al bebé |
+| FN4.6-TD-003 | Sí | Sí | Sí | Opcional | Sí | Guarda registro con ambos contenidos asociado al bebé |
+| FN4.6-TD-004 | Sí | No | No | Opcional | Sí | Sistema permite guardar sin contenido seleccionado — ausencia de validación de negocio |
+| FN4.6-TD-005 | No | Sí | No | Opcional | Sí | Muestra error de formato en hora del cambio |
+| FN4.6-TD-006 | Sí | Sí | No | Opcional | No | Muestra error "Debe seleccionar un bebé" |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN4.6-CP-001 | FN4.6-PE-001, FN4.6-PE-002, FN4.6-PE-005, FN4.6-TD-001 | Hora: 05:22, Wet: marcado, Solid: desmarcado, Bebé seleccionado | Se registra cambio con contenido Wet asociado al bebé | f+ |
+| FN4.6-CP-002 | FN4.6-PE-001, FN4.6-PE-002, FN4.6-PE-005, FN4.6-TD-002 | Hora: 05:22, Wet: desmarcado, Solid: marcado, Bebé seleccionado | Se registra cambio con contenido Solid asociado al bebé | f+ |
+| FN4.6-CP-003 | FN4.6-PE-001, FN4.6-PE-002, FN4.6-PE-005, FN4.6-TD-003 | Hora: 05:22, Wet: marcado, Solid: marcado, Bebé seleccionado | Se registra cambio con ambos contenidos asociado al bebé | f+ |
+| FN4.6-CP-004 | FN4.6-PE-003, FN4.6-TD-001 | Hora: 05:22, Wet: marcado, Color: Yellow, Bebé seleccionado | Se registra cambio con color Yellow correctamente | f+ |
+| FN4.6-CP-005 | FN4.6-PE-004, FN4.6-VL-003, FN4.6-TD-001 | Hora: 05:22, Wet: marcado, Amount: vacío, Bebé seleccionado | Se registra el cambio sin amount sin error | f+ |
+| FN4.6-CP-006 | FN4.6-PE-004, FN4.6-VL-003, FN4.6-TD-001 | Hora: 05:22, Wet: marcado, Amount: -6, Bebé seleccionado | El sistema acepta el valor negativo sin error — comportamiento observado | f+ |
+| FN4.6-CP-007 | FN4.6-PE-002, FN4.6-VL-004, FN4.6-TD-004 | Hora: 05:22, Wet: desmarcado, Solid: desmarcado, Bebé seleccionado | El sistema rechaza el registro sin contenido | f- |
+| FN4.6-CP-008 | FN4.6-PE-001, FN4.6-TD-005 | Hora con formato inválido, Wet: marcado, Bebé seleccionado | Muestra error de formato en hora del cambio | f- |
+| FN4.6-CP-009 | FN4.6-VL-002, FN4.6-TD-005 | Hora futura, Wet: marcado, Bebé seleccionado | Muestra error "La hora no puede ser futura" | f- |
+| FN4.6-CP-010 | FN4.6-PE-005, FN4.6-TD-006 | Sin bebé seleccionado; intenta registrar cambio | Muestra error "Debe seleccionar un bebé" | f- |
+| FN4.6-CP-011 | FN4.6-PE-001, FN4.6-PE-002, FN4.6-PE-005, FN4.6-TD-001 | Dos bebés; registra cambio en bebé A | El registro se asocia solo al bebé A, sin afectar al bebé B | f+ |
+
+#### 4.2.17. Registrar Sesion de Tummy Time
+
+| Campo | Valor |
+|--------|--------|
+| ID | CPF-017 |
+| Funcionalidad | Registro de sesión de Tummy Time |
+| Descripción | Verifica que el usuario pueda registrar manualmente una sesión de Tummy Time indicando hora de inicio y fin, validando que la hora de fin sea posterior a la de inicio, permitiendo agregar notas y asociando correctamente el registro al bebé seleccionado. Incluye también el inicio y detención mediante temporizador. |
+| Requisito asociado | RF-004.7 (asociado a RF-004.11, RF-005.1) |
+| Precondiciones | El usuario debe estar autenticado, debe existir un bebé seleccionado, y debe tener acceso al formulario de registro de Tummy Time. |
+| Datos de entrada | Hora de inicio, hora de fin, notas opcionales. |
+| Pasos de ejecución | 1. Ingresar al sistema.<br>2. Autenticarse.<br>3. Seleccionar un bebé.<br>4. Acceder al formulario de registro de Tummy Time.<br>5. Ingresar hora de inicio y fin.<br>6. Añadir notas si aplica.<br>7. Guardar registro.<br>8. Verificar que se asocia al bebé seleccionado. |
+| Técnicas de prueba | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión. |
+| Prioridad | Baja |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase válida | Clase no válida |
+|-------|--------|--------------|-----------------|
+| FN4.7-PE-001 | Hora de inicio | Hora válida (00:00 – 23:59) | Hora fuera de rango o formato inválido |
+| FN4.7-PE-002 | Hora de fin | Hora válida posterior a hora inicio | Hora anterior o igual a inicio, o fuera de rango |
+| FN4.7-PE-003 | Notas | Campo vacío u opcional con texto (0–500 caracteres) | Más de 500 caracteres |
+| FN4.7-PE-004 | Bebé seleccionado | Un bebé válido seleccionado | Sin bebé seleccionado |
+| FN4.7-PE-005 | Modo de registro | Manual o mediante temporizador | Registro sin hora de inicio ni temporizador activo |
+
+**Análisis de Valores Límite**
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|-------|--------|---------------|------------------|-------------|
+| FN4.7-VL-001 | Duración mínima | 1 minuto | 0 minutos | Debe haber al menos 1 minuto de diferencia |
+| FN4.7-VL-002 | Duración máxima | 120 minutos (2 horas) | Mayor a 120 minutos | Tiempo clínicamente recomendado no supera 2 h diarias |
+| FN4.7-VL-003 | Hora inicio mínima | 00:00 | Anterior a 00:00 | Válido desde medianoche |
+| FN4.7-VL-004 | Hora fin máxima | 23:59 | Posterior a 23:59 | Válido hasta antes de medianoche |
+| FN4.7-VL-005 | Longitud de notas | 0–500 caracteres | Más de 500 caracteres | Limitar para no afectar base de datos |
+
+**Tabla de Decisión**
+
+| Cod. | Hora inicio válida | Hora fin válida | Fin > Inicio | Bebé seleccionado | Acción del sistema |
+|-------|-------------------|-----------------|--------------|-------------------|-------------------|
+| FN4.7-TD-001 | Sí | Sí | Sí | Sí | Guarda registro de Tummy Time asociado al bebé |
+| FN4.7-TD-002 | No | Sí | N/A | Sí | Muestra error "Hora de inicio inválida" |
+| FN4.7-TD-003 | Sí | No | N/A | Sí | Muestra error "Hora de fin inválida" |
+| FN4.7-TD-004 | Sí | Sí | No | Sí | Muestra error "Hora de fin debe ser posterior a inicio" |
+| FN4.7-TD-005 | Sí | Sí | Sí | No | Muestra error "Debe seleccionar un bebé" |
+| FN4.7-TD-006 | — | — | — | Sí | Temporizador iniciado; al detener se guarda registro con duración calculada |
+
+**Catálogo de Pruebas**
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN4.7-CP-001 | FN4.7-PE-001, FN4.7-PE-002, FN4.7-PE-004, FN4.7-VL-001, FN4.7-TD-001 | Inicio: 10:00, Fin: 10:20, Bebé seleccionado | Se registra sesión de 20 min asociada al bebé correctamente | f+ |
+| FN4.7-CP-002 | FN4.7-PE-001, FN4.7-PE-002, FN4.7-PE-003, FN4.7-PE-004, FN4.7-TD-001 | Inicio: 09:30, Fin: 10:00, Notas: "Bebé activo", Bebé seleccionado | Se registra sesión con nota asociada al bebé | f+ |
+| FN4.7-CP-003 | FN4.7-PE-003, FN4.7-VL-005, FN4.7-TD-001 | Inicio: 11:00, Fin: 11:15, Notas: texto de 500 caracteres, Bebé seleccionado | Se registra con nota completa dentro del límite | f+ |
+| FN4.7-CP-004 | FN4.7-VL-001, FN4.7-PE-001, FN4.7-PE-002, FN4.7-TD-001 | Inicio: 15:00, Fin: 15:01 (duración 1 minuto) | Se registra duración mínima de 1 minuto correctamente | f+ |
+| FN4.7-CP-005 | FN4.7-VL-002, FN4.7-PE-001, FN4.7-PE-002, FN4.7-TD-001 | Inicio: 08:00, Fin: 10:00 (duración 120 min) | Se registra duración máxima válida de 120 minutos | f+ |
+| FN4.7-CP-006 | FN4.7-PE-001, FN4.7-PE-002, FN4.7-TD-004 | Inicio: 10:00, Fin: 09:00 | Muestra error "Hora de fin debe ser posterior a inicio" | f- |
+| FN4.7-CP-007 | FN4.7-PE-001, FN4.7-TD-002 | Hora inicio: 25:00 (inválida) | Muestra error de formato de hora inválido | f- |
+| FN4.7-CP-008 | FN4.7-PE-004, FN4.7-TD-005 | Sin bebé seleccionado; intenta registrar sesión | Muestra error "Debe seleccionar un bebé" | f- |
+| FN4.7-CP-009 | FN4.7-VL-005, FN4.7-PE-003, FN4.7-TD-001 | Notas con más de 500 caracteres | Rechaza o trunca nota con mensaje de límite | f- |
+| FN4.7-CP-010 | FN4.7-PE-005, FN4.7-TD-006 | Iniciar temporizador; esperar 5 min; detener | Se guarda registro con duración calculada por temporizador | f+ |
+| FN4.7-CP-011 | FN4.7-PE-001, FN4.7-PE-002, FN4.7-PE-004, FN4.7-TD-001 | Dos bebés; registra sesión en bebé A | Registro se asocia solo al bebé A, no afecta bebé B | f+ |
+| FN4.7-CP-012 | FN4.7-VL-002, FN4.7-PE-001, FN4.7-PE-002 | Inicio: 08:00, Fin: 10:01 (> 120 min) | Muestra advertencia o rechazo por duración excesiva | f- |
+
+#### 4.2.18. Registrar Peso, Altura, Perímetro Cefálico e IMC
+
+| Campo | Valor |
+|--------|--------|
+| ID | CPF-018 |
+| Funcionalidad | Registro de medidas de salud y crecimiento del bebé |
+| Descripción | Verifica que el usuario pueda registrar mediciones periódicas de peso, altura y perímetro cefálico del bebé, que el sistema calcule correctamente el IMC y los percentiles (peso y altura), que se validen los rangos fisiológicos de cada campo, que se permita registrar la fecha de medición y observaciones adicionales, y que el registro quede asociado al bebé seleccionado. |
+| Requisito asociado | RF-004.8 (asociado a RF-003.1, RF-005.1) |
+| Precondiciones | El usuario debe estar autenticado, debe existir un bebé seleccionado con fecha de nacimiento registrada, y debe tener acceso al formulario de medidas de salud. |
+| Datos de entrada | Peso (kg), altura (cm), perímetro cefálico (cm), fecha de medición, observaciones opcionales. |
+| Pasos de ejecución | 1. Ingresar al sistema.<br>2. Autenticarse.<br>3. Seleccionar un bebé.<br>4. Acceder al formulario de medidas de salud.<br>5. Ingresar peso, altura y perímetro cefálico.<br>6. Seleccionar fecha de medición.<br>7. Añadir observaciones si aplica.<br>8. Guardar registro.<br>9. Verificar cálculo de IMC y percentiles.<br>10. Verificar que el registro se asocia al bebé seleccionado. |
+| Técnicas de prueba | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión, Prueba de Cálculo/Fórmula. |
+| Prioridad | Media |
+
+## Partición de Equivalencia
+
+| Cod. | Campo | Clase válida | Clase no válida |
+|-------|--------|--------------|-----------------|
+| FN4.8-PE-001 | Peso | Rango válido: 0.5 – 30 kg (decimal con hasta 2 cifras) | Valor fuera de rango, negativo o formato no numérico |
+| FN4.8-PE-002 | Altura | Rango válido: 30 – 130 cm (decimal con hasta 1 cifra) | Valor fuera de rango, negativo o formato no numérico |
+| FN4.8-PE-003 | Perímetro cefálico | Rango válido: 25 – 55 cm (decimal con hasta 1 cifra) | Valor fuera de rango, negativo o formato no numérico |
+| FN4.8-PE-004 | Fecha de medición | Fecha válida ≤ fecha actual | Fecha futura o formato inválido |
+| FN4.8-PE-005 | Observaciones | Campo vacío u opcional con texto (0–500 caracteres) | Más de 500 caracteres |
+| FN4.8-PE-006 | Bebé seleccionado | Un bebé válido con fecha de nacimiento registrada | Sin bebé seleccionado o bebé sin fecha de nacimiento |
+| FN4.8-PE-007 | Campos de medición opcionales | Al menos peso O altura ingresados | Todos los campos de medición vacíos |
+
+## Análisis de Valores Límite
+
+| Cod. | Campo | Límite válido | Límite no válido | Observación |
+|-------|--------|---------------|------------------|-------------|
+| FN4.8-VL-001 | Peso mínimo | 0.5 kg | 0.49 kg / 0 kg | Límite inferior fisiológico para recién nacido prematuro |
+| FN4.8-VL-002 | Peso máximo | 30 kg | 30.01 kg | Límite superior orientativo para niños hasta ~10 años |
+| FN4.8-VL-003 | Altura mínima | 30 cm | 29.9 cm | Límite inferior fisiológico orientativo |
+| FN4.8-VL-004 | Altura máxima | 130 cm | 130.1 cm | Límite superior orientativo para niños hasta ~10 años |
+| FN4.8-VL-005 | Perímetro cefálico mínimo | 25 cm | 24.9 cm | Límite inferior fisiológico |
+| FN4.8-VL-006 | Perímetro cefálico máximo | 55 cm | 55.1 cm | Límite superior fisiológico |
+| FN4.8-VL-007 | Fecha de medición | Fecha actual (hoy) | Fecha mañana o posterior | No se permiten mediciones futuras |
+| FN4.8-VL-008 | Longitud observaciones | 0–500 caracteres | 501 caracteres | Limitar para no afectar base de datos |
+| FN4.8-VL-009 | Precisión peso | 2 decimales (ej. 7.35 kg) | 3 o más decimales | Redondeo o rechazo esperado |
+
+## Tabla de Decisión
+
+| Cod. | Peso válido | Altura válida | PC válido | Bebé sel. | Acción del sistema |
+|-------|------------|---------------|------------|-----------|-------------------|
+| FN4.8-TD-001 | Sí | Sí | Sí | Sí | Guarda registro; calcula IMC y percentiles; los muestra al usuario |
+| FN4.8-TD-002 | Sí | Sí | No | Sí | Guarda registro sin perímetro cefálico; calcula IMC y percentiles |
+| FN4.8-TD-003 | Sí | No | — | Sí | Guarda solo peso; no calcula IMC; muestra advertencia de campos incompletos |
+| FN4.8-TD-004 | No | Sí | — | Sí | Guarda solo altura; no calcula IMC; muestra advertencia de campos incompletos |
+| FN4.8-TD-005 | No | No | — | Sí | Muestra error "Debe ingresar al menos peso o altura" |
+| FN4.8-TD-006 | — | — | — | No | Muestra error "Debe seleccionar un bebé" |
+| FN4.8-TD-007 | Sí (fuera de rango) | — | — | Sí | Muestra error de validación "Peso fuera del rango válido" |
+| FN4.8-TD-008 | — | Sí (fuera de rango) | — | Sí | Muestra error de validación "Altura fuera del rango válido" |
+
+## Catálogo de Pruebas
+
+| #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
+|------|------------------|------------------|-------------------|------|
+| FN4.8-CP-001 | FN4.8-PE-001, FN4.8-PE-002, FN4.8-PE-003, FN4.8-PE-004, FN4.8-PE-006, FN4.8-TD-001 | Peso: 7.5 kg, Altura: 68 cm, PC: 42 cm, Fecha: hoy, Bebé seleccionado | Registro guardado; IMC y percentiles calculados y mostrados correctamente | f+ |
+| FN4.8-CP-002 | FN4.8-PE-001, FN4.8-PE-002, FN4.8-PE-006, FN4.8-TD-002 | Peso: 8.0 kg, Altura: 70 cm, sin PC, Bebé seleccionado | Registro guardado sin PC; IMC y percentiles calculados | f+ |
+| FN4.8-CP-003 | FN4.8-PE-001, FN4.8-PE-006, FN4.8-TD-003 | Solo Peso: 6.5 kg, sin altura ni PC, Bebé seleccionado | Se guarda solo peso; sistema advierte que IMC no puede calcularse | f+ |
+| FN4.8-CP-004 | FN4.8-PE-007, FN4.8-TD-005 | Todos los campos de medición vacíos, Bebé seleccionado | Muestra error "Debe ingresar al menos peso o altura" | f- |
+| FN4.8-CP-005 | FN4.8-VL-001, FN4.8-TD-001 | Peso: 0.5 kg (mínimo), Altura: 35 cm, Bebé seleccionado | Registro guardado con peso mínimo válido; IMC calculado | f+ |
+| FN4.8-CP-006 | FN4.8-VL-002, FN4.8-TD-001 | Peso: 30 kg (máximo), Altura: 120 cm, Bebé seleccionado | Registro guardado con peso máximo válido | f+ |
+| FN4.8-CP-007 | FN4.8-VL-001, FN4.8-TD-007 | Peso: 0.4 kg (fuera de rango mínimo) | Muestra error "Peso fuera del rango válido (0.5 – 30 kg)" | f- |
+| FN4.8-CP-008 | FN4.8-VL-002, FN4.8-TD-007 | Peso: 30.5 kg (fuera de rango máximo) | Muestra error "Peso fuera del rango válido (0.5 – 30 kg)" | f- |
+| FN4.8-CP-009 | FN4.8-VL-004, FN4.8-TD-008 | Altura: 131 cm (fuera de rango) | Muestra error "Altura fuera del rango válido (30 – 130 cm)" | f- |
+| FN4.8-CP-010 | FN4.8-VL-005, FN4.8-VL-006, FN4.8-TD-001 | PC: 25 cm (mínimo) y PC: 55 cm (máximo) en pruebas separadas | Ambos registros guardados correctamente dentro del límite | f+ |
+| FN4.8-CP-011 | FN4.8-PE-004, FN4.8-VL-007 | Fecha de medición: mañana (fecha futura) | Muestra error "La fecha de medición no puede ser futura" | f- |
+| FN4.8-CP-012 | FN4.8-PE-005, FN4.8-VL-008 | Observaciones: texto de 500 caracteres, resto válido | Registro guardado con observación completa dentro del límite | f+ |
+| FN4.8-CP-013 | FN4.8-PE-005, FN4.8-VL-008 | Observaciones: texto de 501 caracteres | Rechaza o trunca nota con mensaje de límite | f- |
+| FN4.8-CP-014 | FN4.8-PE-006, FN4.8-TD-006 | Sin bebé seleccionado; intenta guardar registro | Muestra error "Debe seleccionar un bebé" | f- |
+| FN4.8-CP-015 | FN4.8-RC-001, FN4.8-PE-001, FN4.8-PE-002 | Peso: 7.5 kg, Altura: 68 cm → IMC esperado ≈ 16.21 | IMC calculado y mostrado con valor correcto (±0.01) | f+ |
+| FN4.8-CP-016 | FN4.8-RC-002, FN4.8-RC-003 | Peso y altura válidos; bebé con fecha de nacimiento y sexo registrados | Percentiles de peso y altura calculados y mostrados correctamente | f+ |
+| FN4.8-CP-017 | FN4.8-VL-009, FN4.8-PE-001 | Peso: 7.123 kg (3 decimales) | Sistema redondea a 2 decimales o muestra mensaje de precisión | f- |
+| FN4.8-CP-018 | FN4.8-PE-001, FN4.8-PE-002, FN4.8-PE-004, FN4.8-TD-001 | Dos bebés; registra medidas en bebé A | Registro se asocia solo al bebé A, no afecta bebé B | f+ |
+
+#### 4.2.19. 
+#### 4.2.20. 
+
+
 
 
 ## 5. Matriz de Trazabilidad
