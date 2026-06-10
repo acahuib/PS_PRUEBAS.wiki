@@ -250,7 +250,68 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN2.1-CP-016 | FN2.1-PE-006 | correo invalido:<br>juandotcom | Error alertando que no tiene formato de email. | f- |
 | FN2.1-CP-017 |  | recuperación:<br>correo que NO existe | Envía mensaje de recuperación para prevenir enumeración. | f- |
 
-#### 4.2.3. Creación y autenticación de usuarios
+#### 4.2.4. Creación y autenticación de usuarios
+
+| Campo | Valor |
+|---------|---------|
+| **ID** | CPF-0004 |
+| **Funcionalidad** | Preferencia Regionales |
+| **Descripción** | Permite al usuario configurar el idioma de la interfaz y la zona horaria en la que se registran y muestran los eventos. |
+| **Requisito Asociado** | RF-002 |
+| **Precondiciones** | El usuario debe estar logueado y tener acceso a la vista de Settings. |
+| **Datos de Entrada** | Idioma<br>Zona horaria |
+| **Pasos de Ejecución** | 1. Ingresar a su panel de usuario.<br>2. Seleccionar “Settings”. |
+| **Técnicas de Pruebas** | Partición de Equivalencia |
+| **Prioridad** | Media |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase Válida | Clases No Válidas |
+|-------|--------|--------------|-------------------|
+| FN2.2-PE-001 | idioma | La lista completa de códigos soportados en la opción desplegable | Todo aquello que esté fuera de la lista. |
+| FN2.2-PE-002 | zona horaria | La lista completa de zonas válidas del catálogo. | Usuario no existe y/o clave incorrecta |
+
+**Catálogo de pruebas**
+
+| #CP | Códigos de regla | Datos de Entrada | Resultado Esperado | Obs |
+|------|------------------|------------------|-------------------|-----|
+| FN2.2-CP-001 | FN2.2-PE-001 | lenguaje : válido | formulario válido, se cambia el idioma | f+ |
+| FN2.2-CP-002 | FN2.2-PE-001 | lenguaje : no válido | error: seleccione una opción válida | f- |
+| FN2.2-CP-003 | FN2.2-PE-002 | zona horaria: válida | exito: zona horaria válida, se actualiza | f+ |
+| FN2.2-0 CP-004 | FN2.2-PE-002 | zona horaria: no válida | error: error selecciona una opción válida | f- |
+
+#### 4.2.5. Configuración del panel principal (Dashboard)
+
+| Campo | Valor |
+|---------|---------|
+| **ID** | CPF-0005 |
+| **Funcionalidad** | Configuración del Dashboard |
+| **Descripción** | Permite personalizar la tasa de refresco automático de la pantalla principal, ocultar las tarjetas vacías y limitar qué tan antiguos son los datos que se visualizan. |
+| **Requisito Asociado** | RF-002 |
+| **Precondiciones** | El usuario debe estar logueado y tener acceso a la vista de Settings. |
+| **Datos de Entrada** | tiempo de refresco<br>Hide empty dashboard (1\|0)<br>Ocultar información antigua |
+| **Pasos de Ejecución** | 1. Ir a los ajustes de usuario.<br>2. En la sección dashboard.<br>3. Ajustar.<br>&nbsp;&nbsp;&nbsp;&nbsp;- Refresh rate.<br>&nbsp;&nbsp;&nbsp;&nbsp;- Hide Empty Dashboard Cards.<br>&nbsp;&nbsp;&nbsp;&nbsp;- Hide data older than.<br>4. Dar clic en SUBMIT. |
+| **Técnicas de Pruebas** | Partición de Equivalencia |
+| **Prioridad** | Media |
+
+**Partición de Equivalencia**
+
+| Cod. | Campo | Clase Válida | Clases No Válidas |
+|-------|--------|--------------|-------------------|
+| FN2.3-PE-001 | Tasa de refresco | Todas las opciones disponibles en el menú seleccionable | Todas las opciones FUERA del menú seleccionable |
+| FN2.3-PE-002 | Ocultar cartas vacias | Booleano (True/False) | Cadena de texto, no valida como “Si” |
+| FN2.3-PE-003 | Ocultar data antigua | Todas las opciones disponibles en el menú seleccionable. | Todas las opciones FUERA del menú seleccionable |
+
+**Catálogo de pruebas**
+
+| #CP | Códigos de regla | Datos de Entrada | Resultado Esperado | Obs |
+|------|------------------|------------------|-------------------|-----|
+| FN2.3-CP-001 | FN2.3-PE-001 | refresco: 1 minuto | éxito: formulario válido | f+ |
+| FN2.3-CP-002 | FN2.3-PE-001 | refresco: 99 minutos | Error: Opción inválida | f- |
+| FN2.3-CP-003 | FN2.3-PE-002 | Ocultar Cartas Vacías: Marcado (True) | éxito: formulario válido | f+ |
+| FN2.3-CP-004 | FN2.3-PE-003 | Edad de datos: 4 semanas | exito: formulario válido | f+ |
+| FN2.3-CP-005 | FN2.3-PE-003 | Edad de Datos : 999 semanas | Error: Opción inválida | f- |
+
 
 ## 5. Matriz de Trazabilidad
 ## 6. Conclusiones
