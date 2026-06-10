@@ -25,11 +25,33 @@
    - 4.1. [Estructura de Casos de Prueba](#41-Estructura-de-Casos-de-Prueba)
    - 4.2. [Desarrollo de los Casos de Prueba](#42-Desarrollo-de-los-Casos-de-Prueba)
      - 4.2.1. [Visualización del estado actual](#421-Visualización-del-estado-actual)
-5. [Estrategia de Prueba](#5-estrategia-de-prueba)
+     - 4.2.2. [Gestion de accesos rapidos](#422-Gestion-de-accesos-rapidos)
+     - 4.2.3. [Creación y autenticación de usuarios](#423-Creación-y-autenticación-de-usuarios)
+     - 4.2.4. [Configuración de preferencias regionales](#424-Configuración-de-preferencias-regionales)
+     - 4.2.5. [Configuración del panel principal (Dashboard)](#425-Configuración-del-panel-principal-Dashboard)
+     - 4.2.6. [Listar, editar y eliminar usuarios](#426-Listar-editar-y-eliminar-usuarios)
+     - 4.2.7. [Añadir perfil de bebe](#427-Añadir-perfil-de-bebe)
+     - 4.2.8. [Editar perfil de bebe](#428-Editar-perfil-de-bebe)
+     - 4.2.9. [Eliminar perfil de bebe](#429-Eliminar-perfil-de-bebe)
+     - 4.2.10. [Listar y ver perfil de bebe](#4210-Listar-y-ver-perfil-de-bebe)
+     - 4.2.11. [Registrar Sesión de Sueño Manual](#4211-Registrar-Sesión-de-Sueño-Manual)
+     - 4.2.12. [Registrar Sueño con Temporizador](#4212-Registrar-Sueño-con-Temporizador)
+     - 4.2.13. [Registrar Alimentación](#4213-Registrar-Alimentación)
+     - 4.2.14. [Registrar Alimentación con Temporizador](#4214-Registrar-Alimentación-con-Temporizador)
+     - 4.2.15. [Registrar Extracción de Leche](#4215-Registrar-Extracción-de-Leche)
+     - 4.2.16. [Registrar Cambio de Pañal](#4216-Registrar-Cambio-de-Pañal)
+     - 4.2.17. [Registrar Sesion de Tummy Time](#4217-Registrar-Sesion-de-Tummy-Time)
+     - 4.2.18. [Registrar Peso, Altura, Perímetro Cefálico e IMC](#4218-Registrar-Peso-Altura-Perímetro-Cefálico-e-IMC)
+     - 4.2.19. [Administración de medicamentos](#4219-Administración-de-medicamentos)
+     - 4.2.20. [Registro de temperatura](#4220-Registro-de-temperatura)
+     - 4.2.21. [Gestión de temporizadores en vivo](#4221-Gestión-de-temporizadores-en-vivo)
+     - 4.2.22. [Gestión de notas diarias](#4222-Gestión-de-notas-diarias)
+     - 4.2.23. [Sistema de etiquetado (Tags)](#4223-Sistema-de-etiquetado-Tags)
+     - 4.2.24. [Generar gráficas de actividades y salud](#4224-Generar-gráficas-de-actividades-y-salud)
+5. [Matriz de Trazabilidad](#5-Matriz-de-Trazabilidad)
   
-6. [Actividades y Estimados de Prueba](#6-actividades-y-estimados-de-prueba)
+6. [Conclusiones](#6-Conclusiones)
    
-
 
 ---
 
