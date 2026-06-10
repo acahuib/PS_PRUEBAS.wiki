@@ -23,8 +23,8 @@
      - 3.1.4. [Transición de Estados](#314-Transición-de-Estados)
 4. [Casos de Prueba](#4-Casos-de-Prueba)
    - 4.1. [Estructura de Casos de Prueba](#41-Estructura-de-Casos-de-Prueba)
-   - 4.2. [Desarrollo de los Casos de Prueba](#41-Desarrollo-de-los-Casos-de-Prueba)
-     - 4.2.1. [Visualización del estado actual](#311-Visualización-del-estado-actual)
+   - 4.2. [Desarrollo de los Casos de Prueba](#42-Desarrollo-de-los-Casos-de-Prueba)
+     - 4.2.1. [Visualización del estado actual](#421-Visualización-del-estado-actual)
 5. [Estrategia de Prueba](#5-estrategia-de-prueba)
   
 6. [Actividades y Estimados de Prueba](#6-actividades-y-estimados-de-prueba)
