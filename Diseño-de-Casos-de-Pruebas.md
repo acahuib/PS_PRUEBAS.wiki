@@ -83,6 +83,15 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | **Técnicas de Prueba** | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión y Transición de Estados. |
 | **Prioridad** | Alta |
 
+### Tabla X. Partición de Equivalencia para la Visualización del Estado Actual del Bebé en el Dashboard
+
+| Código | Campo | Clase Válida | Clase No Válida |
+|----------|----------|----------|----------|
+| FN1-PE-001 | Registro de sueño | El bebé seleccionado posee uno o más registros de sueño asociados. | El bebé seleccionado no posee registros de sueño o los registros pertenecen a otro bebé. |
+| FN1-PE-002 | Registro de alimentación | El bebé seleccionado posee uno o más registros de alimentación asociados. | El bebé seleccionado no posee registros de alimentación o los registros pertenecen a otro bebé. |
+| FN1-PE-003 | Registro de pañal | El bebé seleccionado posee uno o más registros de cambio de pañal asociados. | El bebé seleccionado no posee registros de cambio de pañal o los registros pertenecen a otro bebé. |
+| FN1-PE-004 | Temporizador | Existe una actividad en ejecución con temporizador activo para el bebé seleccionado. | No existe ninguna actividad en ejecución con temporizador activo para el bebé seleccionado. |
+
 
 ## 5. Matriz de Trazabilidad
 ## 6. Conclusiones
