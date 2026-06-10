@@ -1338,6 +1338,13 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 ## 5. Matriz de Trazabilidad
 En esta sección se coloca una matriz donde se relaciona el requisito con el caso de prueba asociado:
 
+| Requisito Funcional | Nombre | Casos de Prueba que lo verifican |
+|---------------------|---------|----------------------------------|
+| RF-001 | Dashboard | FN1.1-CP-001<br>FN1.1-CP-002<br>FN1.1-CP-003<br>FN1.1-CP-004<br>FN1.1-CP-005<br>FN1.1-CP-006<br>FN1.2-CP-001<br>FN1.2-CP-002<br>FN1.2-CP-003<br>FN1.2-CP-004<br>FN1.2-CP-005<br>FN1.2-CP-006<br>FN1.2-CP-007 |
+| RF-002 | Gestión de Cuentas | FN2.1-CP-001<br>FN2.1-CP-002<br>FN2.1-CP-003<br>FN2.1-CP-004<br>FN2.1-CP-005<br>FN2.1-CP-006<br>FN2.1-CP-007<br>FN2.1-CP-008<br>FN2.1-CP-009<br>FN2.1-CP-010<br>FN2.1-CP-011<br>FN2.1-CP-012<br>FN2.1-CP-013<br>FN2.1-CP-014<br>FN2.1-CP-015<br>FN2.1-CP-016<br>FN2.1-CP-017<br>FN2.2-CP-001<br>FN2.2-CP-002<br>FN2.2-CP-003<br>FN2.2-CP-004<br>FN2.3-CP-001<br>FN2.3-CP-002<br>FN2.3-CP-003<br>FN2.3-CP-004<br>FN2.3-CP-005<br>FN2.4-CP-001<br>FN2.4-CP-002<br>FN2.4-CP-003<br>FN2.4-CP-004<br>FN2.4-CP-005<br>FN2.4-CP-006<br>FN2.4-CP-007<br>FN2.4-CP-008<br>FN2.4-CP-009<br>FN2.4-CP-010<br>FN2.4-CP-011<br>FN2.4-CP-012 |
+| RF-003 | Gestión de Bebés | FN3.1-CP-001<br>FN3.1-CP-002<br>FN3.1-CP-003<br>FN3.1-CP-004<br>FN3.1-CP-005<br>FN3.1-CP-006<br>FN3.1-CP-007<br>FN3.1-CP-008<br>FN3.1-CP-009<br>FN3.1-CP-010<br>FN3.2-CP-002<br>FN3.2-CP-003<br>FN3.2-CP-004<br>FN3.2-CP-005<br>FN3.2-CP-006<br>FN3.2-CP-007<br>FN3.2-CP-008<br>FN3.2-CP-009<br>FN3.2-CP-010<br>FN3.3-CP-001<br>FN3.3-CP-002<br>FN3.3-CP-003<br>FN3.3-CP-004<br>FN3.3-CP-005 |
+| RF-004 | Registros Core | FN4.1-CP-001 a FN4.1-CP-010<br>FN4.2-CP-001 a FN4.2-CP-010<br>FN4.3-CP-001 a FN4.3-CP-010<br>FN4.4-CP-001 a FN4.4-CP-010<br>FN4.5-CP-001 a FN4.5-CP-010<br>FN4.6-CP-001 a FN4.6-CP-011<br>FN4.7-CP-001 a FN4.7-CP-012<br>FN4.8-CP-001 a FN4.8-CP-018<br>FN4.9-CP-001 a FN4.9-CP-006<br>FN4.10-CP-001 a FN4.10-CP-006<br>FN4.11-CP-001 a FN4.11-CP-007<br>FN4.12-CP-001 a FN4.12-CP-006<br>FN4.13-CP-001 a FN4.13-CP-006 |
+| RF-005 | Reportes | FN5.1-CP-001<br>FN5.1-CP-002<br>FN5.1-CP-003<br>FN5.1-CP-004<br>FN5.1-CP-005<br>FN5.1-CP-006<br>FN5.1-CP-007<br>FN5.1-CP-008<br>FN5.1-CP-009<br>FN5.1-CP-010 |
 
 ## 6. Conclusiones
 
