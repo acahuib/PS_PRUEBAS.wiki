@@ -16,10 +16,10 @@ Entre los objetivos específicos se incluyen: establecer casos de prueba basados
 El alcance de este documento se limita al diseño de casos de prueba utilizando exclusivamente técnicas de caja negra aplicadas a los requerimientos funcionales identificados , son mostrados mas adelante. Se consideran únicamente cuatro tipos de pruebas: Partición de Equivalencia, Análisis de Valores Límite, Tablas de Decisión y Transición de Estados. No se incluyen pruebas de caja blanca, pruebas de rendimiento ni validaciones internas del código.
 
 ### 1.3 Referencias
-Documento de Requisitos de Software (v1.0)
-Documento de Plan de Pruebas (v1.0)
-Baby Buddy Documentación Oficial
-Repositorio GitHub de Baby Buddy
+- Documento de Requisitos de Software (v1.0)
+- Documento de Plan de Pruebas (v1.0)
+- Baby Buddy Documentación Oficial
+- Repositorio GitHub de Baby Buddy
 
 ## 2. Requisitos funcionales a cubrir
 A continuación, se detallan los requisitos funcionales cubiertos por el conjunto de pruebas elaborado:
