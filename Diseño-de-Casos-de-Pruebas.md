@@ -1336,6 +1336,9 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN5.1-CP-010 | FN5.1-PE-005, FN5.1-PE-001, FN5.1-PE-002, FN5.1-TD-001 | Dos bebés en el sistema; visualiza gráfica de cada uno | Cada gráfica muestra solo datos del bebé seleccionado correctamente | f+ |
 
 ## 5. Matriz de Trazabilidad
+En esta sección se coloca una matriz donde se relaciona el requisito con el caso de prueba asociado:
+
+
 ## 6. Conclusiones
 
 
