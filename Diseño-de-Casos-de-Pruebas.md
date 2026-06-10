@@ -67,8 +67,21 @@ Cada caso de prueba será descrito siguiendo una estructura estandarizada que fa
 | **Prioridad** | Nivel de importancia del caso de prueba (Alta, Media o Baja), determinado según el impacto y la probabilidad de ocurrencia de fallos. |
 
 ### 4.2 Desarrollo de los Casos de Prueba
-#### 4.2.1. ...
+En esta sección se documentarán los casos de prueba específicos organizados por módulo, empleando la estructura definida. Cada conjunto de pruebas utilizará la técnica de caja negra más apropiada según la naturaleza del módulo y sus funcionalidades:
 
+#### 4.2.1. Visualización del estado actual
+| Campo | Valor |
+|---------|---------|
+| **ID** | CPF-001 |
+| **Funcionalidad** | Visualización del estado actual del bebé en el dashboard |
+| **Descripción** | Verifica que el dashboard muestre correctamente el resumen de actividades recientes y el estado de las actividades en curso. |
+| **Requisito Asociado** | RF-001.1 |
+| **Precondiciones** | El usuario debe estar autenticado, debe existir un bebé seleccionado y el sistema debe tener acceso a los registros de actividades. |
+| **Datos de Entrada** | Registros de sueño, alimentación, cambio de pañal y estado de temporizadores activos o inactivos. |
+| **Pasos de Ejecución** | 1. Ingresar al sistema.<br>2. Autenticarse con un usuario válido.<br>3. Seleccionar un bebé.<br>4. Acceder al dashboard.<br>5. Revisar el resumen de actividades y temporizadores.<br>6. Recargar la página para validar la actualización. |
+| **Resultado Esperado** | El dashboard muestra correctamente el resumen de actividades recientes, el estado de los temporizadores y la información actualizada del bebé seleccionado sin errores ni inconsistencias. |
+| **Técnicas de Prueba** | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión y Transición de Estados. |
+| **Prioridad** | Alta |
 
 
 ## 5. Matriz de Trazabilidad
