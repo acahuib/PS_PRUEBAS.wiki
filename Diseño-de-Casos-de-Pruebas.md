@@ -20,31 +20,16 @@
      - 3.1.1. [Particion de Equivalencia](#311-particion-de-equivalencia)
      - 3.1.2. [Análisis de Valores Límite](#312-Análisis-de-Valores-Límite)
      - 3.1.3. [Tabla de Decisión](#313-Tabla-de-Decisión)
-     - 3.1.4. [Transición de Estados](#314-Transición -e-Estados)
+     - 3.1.4. [Transición de Estados](#314-Transición-de-Estados)
 4. [Casos de Prueba](#4-Casos-de-Prueba)
-   - 4.1. [Matriz de Riesgos](#41-matriz-de-riesgos)
+   - 4.1. [Estructura de Casos de Prueba](#41-Estructura-de-Casos-de-Prueba)
+   - 4.2. [Desarrollo de los Casos de Prueba](#41-Desarrollo-de-los-Casos-de-Prueba)
+     - 4.2.1. [Visualización del estado actual](#311-Visualización-del-estado-actual)
 5. [Estrategia de Prueba](#5-estrategia-de-prueba)
-   - 5.1. [Subproceso de Prueba](#51-subproceso-de-prueba)
-   - 5.2. [Entregables de Prueba](#52-entregables-de-prueba)
-   - 5.3. [Técnicas de diseños de Pruebas](#53-técnicas-de-diseños-de-pruebas)
-   - 5.4. [Criterio de Finalización de Prueba](#54-criterio-de-finalización-de-prueba)
-   - 5.5. [Metricas](#55-metricas)
-   - 5.6. [Requisitos del entorno de Prueba](#56-requisitos-del-entorno-de-prueba)
-   - 5.7. [Re-Testing y regresión de las Pruebas](#57-re-testing-y-regresión-de-las-pruebas)
-   - 5.8. [Criterios de Suspensión y Reanudación](#58-criterios-de-suspensión-y-reanudación)
+  
 6. [Actividades y Estimados de Prueba](#6-actividades-y-estimados-de-prueba)
-   - 6.1. [Definición de la Estructura General de Pruebas](#61-definición-de-la-estructura-general-de-pruebas)
-   - 6.2. [Diseño de los casos de prueba](#62-diseño-de-los-casos-de-prueba)
-   - 6.3. [Preparación del entorno](#63-preparación-del-entorno)
-   - 6.4. [Primer ciclo de ejecución de pruebas](#64-primer-ciclo-de-ejecución-de-pruebas)
-   - 6.5. [Segundo ciclo de ejecución de pruebas](#65-segundo-ciclo-de-ejecución-de-pruebas)
-   - 6.6. [Tercer ciclo de ejecución de pruebas](#66-tercer-ciclo-de-ejecución-de-pruebas)
-   - 6.7. [Informe de Reporte de Estados y Finalización](#67-informe-de-reporte-de-estados-y-finalización)
-7. [Personal](#7-personal)
-   - 7.1. [Roles, Actividades y Responsabilidades](#71-roles-actividades-y-responsabilidades)
-   - 7.2. [Necesidades de Contratación](#72-necesidades-de-contratación)
-   - 7.3. [Necesidades de Entrenamiento](#73-necesidades-de-entrenamiento)
-8. [Cronograma](#8-cronograma)
+   
+
 
 ---
 
