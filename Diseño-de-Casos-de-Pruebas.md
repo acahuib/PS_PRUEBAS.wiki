@@ -38,12 +38,34 @@ A continuación, se detallan los requisitos funcionales cubiertos por el conjunt
 Para garantizar una cobertura eficaz de las funcionalidades críticas de Beaby Buddy, se emplean las siguientes técnicas:
 
 #### 3.1.1 Particion de Equivalencia
+Justificación: Se utiliza la técnica de Partición de Equivalencia para validar las funcionalidades que involucran entradas estructuradas, como el registro de actividades, la creación de perfiles de bebés o el ingreso de cantidades de alimento. Esta técnica permite dividir los datos de entrada en clases válidas e inválidas, reduciendo así la cantidad de casos necesarios para lograr una cobertura significativa. Por ejemplo, al probar la creación de un perfil de bebé, se considera como clase válida el ingreso de todos los campos correctamente, y como clase inválida, una fecha de nacimiento en el futuro.
+
 #### 3.1.2 Análisis de Valores Límite
+Justificación: El sistema Baby Buddy contiene múltiples campos con restricciones específicas en longitud, formato y lógica numérica (como peso del infante, estatura, volumen de alimentación, duración de temporizadores, etc.). Por ello, se aplica la técnica de Análisis de Valores Límite para validar que dichos campos cumplan con sus restricciones justo en los extremos permitidos. Por ejemplo, se evalúa que una cantidad de alimento ingresada de -1 ml sea rechazada si el límite mínimo permitido es de 0 ml. Esta técnica garantiza que el sistema reaccione correctamente frente a entradas críticas y evita vulnerabilidades comunes relacionadas con límites de validación.
+
 #### 3.1.3 Tabla de Decisión
+Justificación: Baby Buddy permite configuraciones avanzadas como el registro de pañales con múltiples combinaciones de tipos o la selección de fuentes de alimentación, lo cual depende de múltiples condiciones que interactúan. La técnica de Tabla de Decisión se aplica para modelar y verificar esas combinaciones de reglas. Por ejemplo, se valida que al seleccionar que un cambio de pañal sea de tipo "Ambos" (húmedo y sólido), se activen correctamente las opciones de color, consistencia y humedad, y se reflejen en el historial. Esta técnica ayuda a representar y evaluar de manera sistemática decisiones complejas dentro del sistema, asegurando que cada combinación de opciones produzca el resultado esperado.
+
 #### 3.1.4 Transición de Estados
+Justificación: En Baby Buddy, varias entidades (como los temporizadores de actividades o registros de sueño) tienen estados definidos como “activo”, “pausado” o “detenido”. La técnica de Transición de Estados se implementa para garantizar que los cambios de estado ocurran correctamente ante acciones del usuario. Por ejemplo, al pausar un temporizador activo, este debe detener el conteo en tiempo real y conservar el tiempo acumulado. También se valida que, si se descarta el temporizador, este regrese a su estado inicial sin generar un registro en el historial. Esta técnica es clave para verificar la coherencia en el flujo de trabajo y la integridad del ciclo de vida de los elementos.
 
 ## 4. Casos de Prueba
 ### 4.1 Estructura de Casos de Prueba
+Cada caso de prueba será descrito siguiendo una estructura estandarizada que facilite su comprensión, ejecución y trazabilidad dentro del proceso de pruebas de software. La estructura adoptada es la siguiente:
+
+| Campo | Descripción |
+|---------|---------|
+| **ID** | Código identificador único del caso de prueba (ejemplo: CP-001). |
+| **Funcionalidad** | Breve título que indique el propósito de la prueba. |
+| **Descripción** | Explicación clara y concisa del objetivo del caso de prueba. |
+| **Requisito Asociado** | Código o referencia del requerimiento funcional o no funcional relacionado con la prueba. |
+| **Precondiciones** | Condiciones que deben cumplirse antes de ejecutar la prueba, tales como estado del sistema, usuario autenticado o datos previamente registrados. |
+| **Datos de Entrada** | Información, valores o parámetros necesarios para ejecutar el caso de prueba. |
+| **Pasos de Ejecución** | Secuencia detallada de acciones que debe seguir el evaluador para realizar la prueba. |
+| **Resultado Esperado** | Comportamiento o salida que el sistema debe presentar si la prueba se ejecuta correctamente. |
+| **Técnica de Prueba** | Técnica de caja negra utilizada para diseñar el caso de prueba (Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión, Transición de Estados, etc.). |
+| **Prioridad** | Nivel de importancia del caso de prueba (Alta, Media o Baja), determinado según el impacto y la probabilidad de ocurrencia de fallos. |
+
 ### 4.2 Desarrollo de los Casos de Prueba
 #### 4.2.1. ...
 
