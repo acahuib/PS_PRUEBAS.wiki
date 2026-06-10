@@ -1348,4 +1348,9 @@ En esta sección se coloca una matriz donde se relaciona el requisito con el cas
 
 ## 6. Conclusiones
 
+Las técnicas de caja negra y el enfoque por niveles de pruebas aplicados en Baby Buddy permiten estructurar un plan de validación óptimo y completo, enfocado en detectar fallos lógicos en el registro de actividades y defectos en la interfaz de usuario. Al integrar la partición de equivalencia, el análisis de valores límite y las tablas de decisión, se refina la selección de escenarios de prueba para abarcar múltiples variables de entrada sin duplicar esfuerzos de ejecución. Asimismo, las pruebas de transición de estados aportan una perspectiva clara del comportamiento dinámico de la aplicación ante escenarios cotidianos del cuidado infantil, mientras que las validaciones de datos, seguridad y usabilidad aseguran la estabilidad del sistema, la fidelidad de la información y una navegación fluida para los cuidadores.
+
+La organización de la estrategia en pruebas unitarias proporciona un modelo de calidad robusto para el proyecto: cada funcionalidad se examina de manera independiente, se verifican rigurosamente las interacciones entre módulos y se audita el sistema integral bajo condiciones de producción simuladas, considerando la estabilidad de la plataforma bajo concurrencia. En definitiva, la metodología empleada logra un balance óptimo entre cobertura, eficiencia y costos operativos, cumpliendo con los estándares de confiabilidad y escalabilidad exigidos por Baby Buddy.
+
+
 
