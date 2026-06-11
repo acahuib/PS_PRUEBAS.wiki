@@ -54,6 +54,43 @@ https://docs.google.com/document/d/1IA5GDMjwqwquqqSzQfM3nD_y3jSXtp4Vv-gdlIXs9Uc/
 
 
 ## 4. Cobertura
+
+## Métricas de Ejecución de Pruebas
+
+| Métrica | Valor |
+|----------|----------:|
+| Número de casos de prueba ejecutados | 171 |
+| Número de casos de prueba por requisito | 209 |
+| Número de casos de prueba resueltos | 151 |
+
+### Tasa de Éxito de Pruebas
+
+La tasa de éxito de pruebas se calcula mediante la siguiente fórmula:
+
+\[
+\text{Tasa de Éxito} = \left( \frac{\text{Casos de prueba exitosos}}{\text{Total de casos de prueba ejecutados}} \right) \times 100
+\]
+
+\[
+\text{Tasa de Éxito} = \left( \frac{151}{171} \right) \times 100 \approx 88.30\%
+\]
+
+### Cobertura de Requisitos
+
+La cobertura de requisitos se calcula mediante la siguiente fórmula:
+
+\[
+\text{Cobertura} = \frac{\text{Cantidad de requisitos probados}}{\text{Requisitos totales}}
+\]
+
+\[
+\text{Cobertura} = \frac{197}{209} \approx 0.943
+\]
+
+\[
+\text{Cobertura} \approx 94.3\%
+\]
+
 ## 5. Conclusiones
 Durante la ejecución de las pruebas, que están basadas en el catalogo de pruebas previamente desarrollado en base al diseño de pruebas funcional, todos estas prueban salen de nuestro mapa el cual es el catalogo de requisitos no funcionales,  se evaluaron funcionalidades importantes del sistema BabyBuddy.
 Nos enfocamos en pruebas de UNITARIAS en la medida de lo posible, aunque no negamos que adicionalmente aplicamos alguna que otra prueba de integración que nos parecieron inevitables de no probar, estas serán trasladadas para el HITO 3.
