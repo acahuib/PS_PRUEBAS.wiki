@@ -776,7 +776,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN4.4-CP-003 | FN4.4-PE-001, FN4.4-TD-003 | Temporizador: 5 minutos; detiene | Formulario pre-llena hora inicio y hora fin con diferencia de 5 min | f+ |
 | FN4.4-CP-004 | FN4.4-VL-001, FN4.4-TD-003 | Temporizador: 1 segundo; detiene | Se pre-llena hora con duración mínima de 1 segundo | f+ |
 | FN4.4-CP-005 | FN4.4-VL-002, FN4.4-TD-003 | Temporizador: 120 minutos; detiene | Se pre-llena hora con duración máxima de 120 minutos | f+ |
-| FN4.4-CP-006 | FN4.4-PE-002, FN4.4-TS-003 | Temporizador: pausa en 2 min, reanuda | Temporizador pausa y continúa desde mismo punto | f+ |
+| FN4.4-CP-006 | FN4.4-PE-002 | Temporizador: pausa en 2 min, reanuda | Temporizador pausa y continúa desde mismo punto | f+ |
 | FN4.4-CP-007 | FN4.4-PE-002, FN4.4-VL-004 | Temporizador: 10 minutos, detiene; clic reiniciar | Temporizador reset a 00:00 para nueva sesión | f+ |
 | FN4.4-CP-008 | FN4.4-PE-001, FN4.4-PE-003, FN4.4-TD-001 | Bebé seleccionado; tipo pecho; inicia temporizador | Temporizador inicia correctamente para tipo pecho | f+ |
 | FN4.4-CP-009 | FN4.4-PE-001, FN4.4-PE-003, FN4.4-TD-005 | Tipo: Sólidos (no aplicable a temporizador) | Opción de temporizador no disponible para este tipo | f- |
