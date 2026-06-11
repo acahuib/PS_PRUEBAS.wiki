@@ -80,7 +80,6 @@ A continuación, se detallan los requisitos funcionales cubiertos por el conjunt
 | RF003 | Gestión de Bebés | Crear y modificar perfiles de bebés. | Administrar bebés | Alta | Validación de nombre y fecha de nacimiento. | RF-003.1, RF-003.2 |
 | RF004 | Registros Core | Registrar sueño, comida, pañales y salud. | Registrar actividad diaria | Alta, Media, Baja | Validación de fechas/horas, manejo dinámico según tipo de registro. | RF-001.1, RF-005.1 |
 | RF005 | Reportes | Visualizar gráficas de tendencias y patrones. | Visualizar estadísticas | Media | Gráficas y cálculo de percentiles (OMS). | RF-004.1, RF-004.3, RF-004.5, RF-004.6, RF-004.7, RF-004.8, RF-004.9, RF-004.10 |
-| RF006 | Config. Sistema | Configuración global de cálculos. | Administrar sistema | Media | Reglas para comidas y siestas. | RF-004.1, RF-004.3 |
 
 ## 3. Metodologia de diseño
 ### 3.1 Tecnicas de Caja negra utlizadas
