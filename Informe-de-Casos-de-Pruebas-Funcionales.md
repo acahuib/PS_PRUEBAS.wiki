@@ -50,7 +50,7 @@ Durante la ejecución de pruebas se aplicaron distintos métodos de validación 
 
 ## 3. Resultados de ejecución
 ### 3.1. Detalles de ejecución
-
+https://docs.google.com/document/d/1IA5GDMjwqwquqqSzQfM3nD_y3jSXtp4Vv-gdlIXs9Uc/edit?usp=sharing
 
 
 ## 4. Cobertura
