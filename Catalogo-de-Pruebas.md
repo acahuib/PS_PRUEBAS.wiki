@@ -1,3 +1,15 @@
+# BABYBUDDY - CATALOGO DEP RUEBAS
+
+## Control de Versiones
+
+| Versión | Autor(es) | Descripción | Fecha |
+|---|---|---|---|
+| 1.0 | Manuel M. Champi Sanchez | Versión inicial del documento | 09/06/2026 |
+
+Link del Catalogo de Pruebas en una Hoja de Calculo: https://docs.google.com/spreadsheets/d/1NNnV4Bn9DzgYFkBqvQF-dnGEfhdjq88y-YAKa6UTupQ/edit?usp=sharing
+
+---
+
 | ID | Descripcion | Requisito Asociado | Precondiciones | Datos de entrada | Pasos de Ejecucion | Resultado esperado | Tecnicas de Pruebas | Prioridad |
 |---|---|---|---|---|---|---|---|---|
 | FN1.1-CP-001 | Verifica que el dashboard muestre correctamente el resumen de actividades recientes y el estado de las actividades en curso. | RF-001.1 | El usuario debe estar autenticado, debe existir un bebé seleccionado y el sistema debe tener acceso a los registros de actividades. | Sueño: 08:00-09:00; Alimentación: 10:00; Panal: 11:00; Temporizador: inactivo | 1. Ingresar al sistema. 2. Autenticarse con un usuario válido. 3. Seleccionar un bebé. 4. Acceder al dashboard. 5. Revisar el resumen de actividades y temporizadores. 6. Recargar la página para validar la actualización. | El dashboard muestra las últimas actividades y el tiempo transcurrido. | Partición de Equivalencia, Análisis de Valores Límite, Tabla de Decisión y Transición de Estados. | Alta |
