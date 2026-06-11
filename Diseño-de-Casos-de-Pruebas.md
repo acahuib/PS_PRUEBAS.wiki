@@ -619,7 +619,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | **Precondiciones** | El usuario debe estar autenticado, debe existir un bebé seleccionado, acceso a la interfaz de temporizador de sueño. |
 | **Datos de entrada** | Selección de iniciar temporizador, duración variable hasta detener. |
 | **Pasos de ejecucion** | 1. Ingresar al sistema.<br>2. Autenticarse.<br>3. Seleccionar un bebé.<br>4. Acceder a temporizador de sueño.<br>5. Iniciar temporizador.<br>6. Verificar que muestra tiempo en vivo.<br>7. Detener temporizador.<br>8. Verificar que se guarda registro automáticamente.<br>9. Cerrar sesión y reabrir para verificar persistencia. |
-| **Tecnicas de prueba** | Análisis de Valores Límite, Tabla de Decisión, Transición de Estados. |
+| **Tecnicas de prueba** | Análisis de Valores Límite y Tabla de Decisión |
 | **Prioridad** | Media |
 
 **Partición de Equivalencia**
@@ -737,7 +737,7 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | **Precondiciones** | El usuario debe estar autenticado, debe existir un bebé seleccionado, acceso a la interfaz de temporizador de alimentación. |
 | **Datos de entrada** | Tipo de alimentación, selección de iniciar temporizador, duración variable hasta detener. |
 | **Pasos de ejecucion** | 1. Ingresar al sistema.<br>2. Autenticarse.<br>3. Seleccionar un bebé.<br>4. Acceder a temporizador de alimentación.<br>5. Seleccionar tipo (idealmente pecho).<br>6. Iniciar temporizador.<br>7. Verificar muestra tiempo en vivo.<br>8. Detener temporizador.<br>9. Verificar que formula se pre-llena con horas capturadas.<br>10. Verificar opción de reiniciar temporizador. |
-| **Tecnicas de prueba** | Análisis de Valores Límite, Tabla de Decisión, Transición de Estados. |
+| **Tecnicas de prueba** | Análisis de Valores Límite y Tabla de Decisión |
 | **Prioridad** | Media |
 
 **Partición de Equivalencia**
