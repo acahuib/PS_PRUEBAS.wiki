@@ -649,31 +649,20 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN4.2-TD-004 | Sí | No | Sí | N/A | Gestiona recuperación de sesión |
 | FN4.2-TD-005 | No | Sí | No | N/A | Muestra error "Debe seleccionar bebé" |
 
-**Transición de Estados**
-
-| Cod. | Estado inicial | Evento | Estado final | Resultado esperado |
-|-------|---------------|---------|--------------|-------------------|
-| FN4.2-TS-001 | Temporizador detenido | Clic en iniciar | Temporizador corriendo | Comienza a contar desde 00:00 |
-| FN4.2-TS-002 | Temporizador corriendo | Espera 5 segundos | Temporizador actualizado | Muestra 00:05 |
-| FN4.2-TS-003 | Temporizador corriendo | Clic en pausar | Temporizador pausado | Detiene conteo, mantiene valor |
-| FN4.2-TS-004 | Temporizador pausado | Clic en reanudar | Temporizador corriendo | Continúa conteo desde valor anterior |
-| FN4.2-TS-005 | Temporizador corriendo | Clic en detener/guardar | Registro guardado | Se crea registro de sueño con duración |
-| FN4.2-TS-006 | Temporizador corriendo | Cierra navegador/sesión | Sesión recuperada | Al reabrir, opción para recuperar temporizador |
-
 **Catálogo de Pruebas**
 
 | #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
 |------|------------------|------------------|-------------------|------|
-| FN4.2-CP-001 | FN4.2-PE-001, FN4.2-PE-002, FN4.2-TD-001, FN4.2-TS-001 | Bebé seleccionado; clic en iniciar temporizador | Temporizador inicia contando desde 00:00 | f+ |
-| FN4.2-CP-002 | FN4.2-PE-001, FN4.2-VL-003, FN4.2-VL-004, FN4.2-TS-002 | Temporizador en curso durante 10 segundos | Muestra 00:10 con actualizaciones cada segundo | f+ |
-| FN4.2-CP-003 | FN4.2-PE-001, FN4.2-TD-003, FN4.2-TS-005 | Temporizador en curso 2 minutos; detiene | Se guarda registro de sueño de 120 segundos/2 minutos | f+ |
-| FN4.2-CP-004 | FN4.2-VL-001, FN4.2-TD-003, FN4.2-TS-005 | Temporizador corriendo 1 segundo; detiene | Se registra duración mínima de 1 segundo | f+ |
-| FN4.2-CP-005 | FN4.2-VL-002, FN4.2-TD-003, FN4.2-TS-005 | Temporizador en curso 24 horas; detiene | Se guarda registro de 24 horas sin error | f+ |
-| FN4.2-CP-006 | FN4.2-PE-001, FN4.2-TS-003, FN4.2-TS-004 | Temporizador en curso; pausa y reanuda | El temporizador se pausa y continúa desde el mismo punto | f+ |
+| FN4.2-CP-001 | FN4.2-PE-001, FN4.2-PE-002, FN4.2-TD-001 | Bebé seleccionado; clic en iniciar temporizador | Temporizador inicia contando desde 00:00 | f+ |
+| FN4.2-CP-002 | FN4.2-PE-001, FN4.2-VL-003, FN4.2-VL-004 | Temporizador en curso durante 10 segundos | Muestra 00:10 con actualizaciones cada segundo | f+ |
+| FN4.2-CP-003 | FN4.2-PE-001, FN4.2-TD-003 | Temporizador en curso 2 minutos; detiene | Se guarda registro de sueño de 120 segundos/2 minutos | f+ |
+| FN4.2-CP-004 | FN4.2-VL-001, FN4.2-TD-003 | Temporizador corriendo 1 segundo; detiene | Se registra duración mínima de 1 segundo | f+ |
+| FN4.2-CP-005 | FN4.2-VL-002, FN4.2-TD-003 | Temporizador en curso 24 horas; detiene | Se guarda registro de 24 horas sin error | f+ |
+| FN4.2-CP-006 | FN4.2-PE-001 | Temporizador en curso; pausa y reanuda | El temporizador se pausa y continúa desde el mismo punto | f+ |
 | FN4.2-CP-007 | FN4.2-PE-002, FN4.2-TD-005 | Sin bebé seleccionado; intenta iniciar temporizador | Muestra error "Debe seleccionar un bebé" | f- |
-| FN4.2-CP-008 | FN4.2-PE-003, FN4.2-TS-006 | Temporizador en curso; cierra sesión web | Al reabrir sesión, ofrece recuperar temporizador | f+ |
-| FN4.2-CP-009 | FN4.2-PE-001, FN4.2-TD-003, FN4.2-TS-005 | Dos bebés; registra sueño con temporizador en bebé A | Registro se asocia solo a bebé A | f+ |
-| FN4.2-CP-010 | FN4.2-PE-001, FN4.2-VL-004, FN4.2-TS-002 | Temporizador corriendo; verifica actualización visual | El display actualiza en tiempo real sin lag perceptible | f+ |
+| FN4.2-CP-008 | FN4.2-PE-003 | Temporizador en curso; cierra sesión web | Al reabrir sesión, ofrece recuperar temporizador | f+ |
+| FN4.2-CP-009 | FN4.2-PE-001, FN4.2-TD-003 | Dos bebés; registra sueño con temporizador en bebé A | Registro se asocia solo a bebé A | f+ |
+| FN4.2-CP-010 | FN4.2-PE-001, FN4.2-VL-004 | Temporizador corriendo; verifica actualización visual | El display actualiza en tiempo real sin lag perceptible | f+ |
 
 #### 4.2.13. Registrar Alimentación
 
@@ -778,28 +767,17 @@ En esta sección se documentarán los casos de prueba específicos organizados p
 | FN4.4-TD-004 | Sí | N/A | Sí | Pecho/Biberón | Reinicia temporizador desde cero |
 | FN4.4-TD-005 | Cualquiera | N/A | N/A | Tipo no aplicable | No muestra opción de temporizador |
 
-**Transición de Estados**
-
-| Cod. | Estado inicial | Evento | Estado final | Resultado esperado |
-|-------|---------------|---------|--------------|-------------------|
-| FN4.4-TS-001 | Temporizador detenido | Clic en iniciar | Temporizador corriendo | Comienza a contar desde 00:00 |
-| FN4.4-TS-002 | Temporizador corriendo | Espera 3 minutos | Temporizador actualizado | Muestra 03:00 |
-| FN4.4-TS-003 | Temporizador corriendo | Clic en pausar | Temporizador pausado | Detiene conteo, mantiene valor |
-| FN4.4-TS-004 | Temporizador pausado | Clic en reanudar | Temporizador corriendo | Continúa conteo desde valor anterior |
-| FN4.4-TS-005 | Temporizador corriendo | Clic en detener/guardar | Formulario pre-llenado | Hora inicio y fin se auto-completan |
-| FN4.4-TS-006 | Temporizador detenido (ya con tiempo) | Clic en reiniciar | Temporizador resetea | Vuelve a cero para nueva sesión |
-
 **Catálogo de Pruebas**
 
 | #CP | Códigos de regla | Datos de entrada | Resultado esperado | Obs. |
 |------|------------------|------------------|-------------------|------|
-| FN4.4-CP-001 | FN4.4-PE-001, FN4.4-PE-002, FN4.4-PE-003, FN4.4-TD-001, FN4.4-TS-001 | Tipo: Pecho, Bebé seleccionado; clic iniciar | Temporizador inicia desde 00:00 | f+ |
-| FN4.4-CP-002 | FN4.4-PE-002, FN4.4-VL-003, FN4.4-TS-002 | Temporizador corriendo durante 3 minutos 15 segundos | Muestra 03:15 con actualizaciones cada segundo | f+ |
-| FN4.4-CP-003 | FN4.4-PE-001, FN4.4-TD-003, FN4.4-TS-005 | Temporizador: 5 minutos; detiene | Formulario pre-llena hora inicio y hora fin con diferencia de 5 min | f+ |
-| FN4.4-CP-004 | FN4.4-VL-001, FN4.4-TD-003, FN4.4-TS-005 | Temporizador: 1 segundo; detiene | Se pre-llena hora con duración mínima de 1 segundo | f+ |
-| FN4.4-CP-005 | FN4.4-VL-002, FN4.4-TD-003, FN4.4-TS-005 | Temporizador: 120 minutos; detiene | Se pre-llena hora con duración máxima de 120 minutos | f+ |
-| FN4.4-CP-006 | FN4.4-PE-002, FN4.4-TS-003, FN4.4-TS-004 | Temporizador: pausa en 2 min, reanuda | Temporizador pausa y continúa desde mismo punto | f+ |
-| FN4.4-CP-007 | FN4.4-PE-002, FN4.4-VL-004, FN4.4-TS-006 | Temporizador: 10 minutos, detiene; clic reiniciar | Temporizador reset a 00:00 para nueva sesión | f+ |
+| FN4.4-CP-001 | FN4.4-PE-001, FN4.4-PE-002, FN4.4-PE-003, FN4.4-TD-001 | Tipo: Pecho, Bebé seleccionado; clic iniciar | Temporizador inicia desde 00:00 | f+ |
+| FN4.4-CP-002 | FN4.4-PE-002, FN4.4-VL-003 | Temporizador corriendo durante 3 minutos 15 segundos | Muestra 03:15 con actualizaciones cada segundo | f+ |
+| FN4.4-CP-003 | FN4.4-PE-001, FN4.4-TD-003 | Temporizador: 5 minutos; detiene | Formulario pre-llena hora inicio y hora fin con diferencia de 5 min | f+ |
+| FN4.4-CP-004 | FN4.4-VL-001, FN4.4-TD-003 | Temporizador: 1 segundo; detiene | Se pre-llena hora con duración mínima de 1 segundo | f+ |
+| FN4.4-CP-005 | FN4.4-VL-002, FN4.4-TD-003 | Temporizador: 120 minutos; detiene | Se pre-llena hora con duración máxima de 120 minutos | f+ |
+| FN4.4-CP-006 | FN4.4-PE-002, FN4.4-TS-003 | Temporizador: pausa en 2 min, reanuda | Temporizador pausa y continúa desde mismo punto | f+ |
+| FN4.4-CP-007 | FN4.4-PE-002, FN4.4-VL-004 | Temporizador: 10 minutos, detiene; clic reiniciar | Temporizador reset a 00:00 para nueva sesión | f+ |
 | FN4.4-CP-008 | FN4.4-PE-001, FN4.4-PE-003, FN4.4-TD-001 | Bebé seleccionado; tipo pecho; inicia temporizador | Temporizador inicia correctamente para tipo pecho | f+ |
 | FN4.4-CP-009 | FN4.4-PE-001, FN4.4-PE-003, FN4.4-TD-005 | Tipo: Sólidos (no aplicable a temporizador) | Opción de temporizador no disponible para este tipo | f- |
 | FN4.4-CP-010 | FN4.4-PE-002, FN4.4-TD-002, FN4.4-VL-004 | Múltiples reinicios durante sesión | Sistema permite reiniciar ilimitadamente sin errores | f+ |
