@@ -53,7 +53,7 @@
 ## 1. Introducción
 
 ### 1.1. Alcance
-El propósito de este documento es proporcionar la información y el marco requerido para planificar y desarrollar las actividades del proceso de pruebas unitarias del sistema "BabyBuddy".
+El propósito de este plan es organizar y definir cómo vamos a revisar que las distintas partes de Baby Buddy se comuniquen bien entre sí. La intereaccion entre los diferentes módulos (como las pantallas, la base de datos y los reportes) como intercambian información de forma correcta, rápida y sin perder datos en el camino.
 
 ### 1.2. Referencias
 * ISO/IEC/IEEE 29119
@@ -65,24 +65,24 @@ El propósito de este documento es proporcionar la información y el marco reque
 
 ### 1.3. Glosario
 En este documento se utilizan los siguientes términos abreviados:
+* **Integration Testing** Tipo de prueba enfocada en verificar el correcto ensamblaje y comunicación entre múltiples componentes o módulos de software.
 * **UT:** Unit Testing (Pruebas Unitarias)
 * **UAT:**  User Acceptance Testing, pruebas realizadas por usuarios finales para validar que el sistema cumple requisitos.
 * **API:** Application Programming Interface (Interfaz de Programación de Aplicaciones).
 * **TDD:** Test-Driven Development, donde las pruebas se escriben antes del código.
 * **Django Test:**  Framework integrado en Django para crear y ejecutar pruebas automatizadas en aplicaciones web.
 * **Gulp:** Herramienta de automatización de tareas, usada para compilar, minificar y optimizar proyectos frontend.
-* **Coverage** Métrica que indica qué porcentaje del código está cubierto por pruebas automatizadas.
 ---
 
 ## 2. Contexto de las Pruebas
 
 ### 2.1. Proyecto / Subprocesos de Prueba
 El Sistema BabyBuddy consta de los siguientes módulos:
-* API
-* Babybuddy
-* Core
-* Dashboard
-* Reportes
+* Módulo API (El puente externo): Es la puerta trasera que permite que un reloj inteligente o una aplicación de celular mande o reciba datos de Baby Buddy sin abrir la página web. Probamos cómo traduce la información para el motor central.
+* Módulo BABYBUDDY (El director de orquesta): Controla las configuraciones generales del sistema (como los idiomas y la hora). Probamos que aplique estas reglas a todos los demás módulos de forma transparente.
+* Módulo CORE (El motor del sistema): Es el corazón de la aplicación. Guarda los datos clave como las comidas, siestas y pañales del bebé. Verificamos cómo se conecta con los formularios que llena el usuario.
+* Módulo DASHBOARD (El panel de inicio): La pantalla principal que ve el usuario apenas entra. Revisa en tiempo real los datos del motor central para hacer cálculos al instante.
+* Módulo REPORTS (Los reportes y gráficos): Agarra el historial de varias semanas del motor central y lo convierte en gráficos organizados para el médico.
 
 A continuación se muestran como estos módulos interactúan
 
