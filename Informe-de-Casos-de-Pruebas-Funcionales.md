@@ -55,41 +55,27 @@ https://docs.google.com/document/d/1IA5GDMjwqwquqqSzQfM3nD_y3jSXtp4Vv-gdlIXs9Uc/
 
 ## 4. Cobertura
 
-## Métricas de Ejecución de Pruebas
+### Métricas de Ejecución de Pruebas
 
-| Métrica | Valor |
-|----------|----------:|
-| Número de casos de prueba ejecutados | 171 |
-| Número de casos de prueba por requisito | 209 |
-| Número de casos de prueba resueltos | 151 |
+- Número de casos de prueba ejecutados: 171
+- Número de casos de prueba por requisito: 209
+- Número de casos de prueba resueltos: 151
 
-### Tasa de Éxito de Pruebas
+#### Tasa de éxito de pruebas
 
-La tasa de éxito de pruebas se calcula mediante la siguiente fórmula:
+Calculado de la siguiente forma:
 
-\[
-\text{Tasa de Éxito} = \left( \frac{\text{Casos de prueba exitosos}}{\text{Total de casos de prueba ejecutados}} \right) \times 100
-\]
+Tasa de Éxito = (Casos de prueba exitosos / Total de casos de prueba ejecutados) × 100%
 
-\[
-\text{Tasa de Éxito} = \left( \frac{151}{171} \right) \times 100 \approx 88.30\%
-\]
+Tasa de Éxito = (151 / 171) × 100 ≈ 88.30%
 
-### Cobertura de Requisitos
+#### Cobertura de requisitos
 
-La cobertura de requisitos se calcula mediante la siguiente fórmula:
+Calculado de la siguiente forma:
 
-\[
-\text{Cobertura} = \frac{\text{Cantidad de requisitos probados}}{\text{Requisitos totales}}
-\]
+Cobertura = (Cantidad de requisitos probados / Requisitos totales)
 
-\[
-\text{Cobertura} = \frac{197}{209} \approx 0.943
-\]
-
-\[
-\text{Cobertura} \approx 94.3\%
-\]
+Cobertura = (197 / 209) = 0.943
 
 ## 5. Conclusiones
 Durante la ejecución de las pruebas, que están basadas en el catalogo de pruebas previamente desarrollado en base al diseño de pruebas funcional, todos estas prueban salen de nuestro mapa el cual es el catalogo de requisitos no funcionales,  se evaluaron funcionalidades importantes del sistema BabyBuddy.
