@@ -42,7 +42,7 @@
 | :--- | :--- | :--- | :--- |
 | 1.0 | Manuel M. Champi Sanchez | Versión inicial del documento | 03/05/2026 |
 | 1.5 | Manuel M. Champi Sanchez | Se agregaron puntos mas especificos| 10/06/2026 |
-| 2.0 | Manuel M. Champi Sanchez | Versión final del plan de pruebas de integracion con todo e items. | 23/06/2026 |
+| 2.0 | Manuel M. Champi Sanchez | Versión final del plan de pruebas de integracion con todo e items. | 17/06/2026 |
 
 ---
 
