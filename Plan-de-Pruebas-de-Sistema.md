@@ -22,16 +22,13 @@
    - 5.4. [Criterio de Finalización de Prueba](#54-criterio-de-finalización-de-prueba)
    - 5.5. [Métricas](#55-métricas)
    - 5.6. [Requisitos del entorno de Prueba](#56-requisitos-del-entorno-de-prueba)
-   - 5.7. [Re-Testing y regresión de las Pruebas](#57-re-testing-y-regresión-de-las-pruebas)
-   - 5.8. [Criterios de Suspensión y Reanudación](#58-criterios-de-suspensión-y-reanudación)
+
 6. [Actividades y Estimados de Prueba](#6-actividades-y-estimados-de-prueba)
    - 6.1. [Definición de la Estructura General de Pruebas](#61-definición-de-la-estructura-general-de-pruebas)
    - 6.2. [Diseño de los casos de prueba](#62-diseño-de-los-casos-de-prueba)
    - 6.3. [Preparación del entorno](#63-preparación-del-entorno)
-   - 6.4. [Primer ciclo de ejecución de pruebas](#64-primer-ciclo-de-ejecución-de-pruebas)
-   - 6.5. [Segundo ciclo de ejecución de pruebas](#65-segundo-ciclo-de-ejecución-de-pruebas)
-   - 6.6. [Tercer ciclo de ejecución de pruebas](#66-tercer-ciclo-de-ejecución-de-pruebas)
-   - 6.7. [Informe de Reporte de Estados y Finalización](#67-informe-de-reporte-de-estados-y-finalización)
+   - 6.4. [Ciclo de ejecución de pruebas](#64-primer-ciclo-de-ejecución-de-pruebas)
+
 7. [Personal](#7-personal)
    - 7.1. [Roles, Actividades y Responsabilidades](#71-roles-actividades-y-responsabilidades)
    - 7.2. [Necesidades de Contratación](#72-necesidades-de-contratación)
@@ -194,13 +191,13 @@ Utilizamos la matriz RACI (Responsable, Apoyo, Consultado, Informado) mapeada di
 * **Actividad 3:** Preparación del entorno
 * **Actividad 4:** Ciclo de ejecución
 
-| Rol/Actividad | Act. 1 | Act. 2 | Act. 3 | Act. 4 | Act. 5 | Act. 6 | Act. 7 |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Instructor | I | I | I | I | I | I | I |
-| Test Lead | A | A | I | A | A | A | A |
-| Test Analyst | C | R | C | R | R | R | C |
-| Test Design | R | C | C | C | C | C | C |
-| Test Architect | C | I | R | I | I | I | I |
+| Rol/Actividad | Act. 1 | Act. 2 | Act. 3 | Act. 4 |
+| :--- | :--- | :--- | :--- | :--- |
+| Instructor | I | I | I | I |
+| Test Lead | A | A | I | A |
+| Test Analyst | C | R | C | R |
+| Test Design | R | C | C | C |
+| Test Architect | C | I | R | I |
 
 ### 7.2. Necesidades de Contratación
 El equipo de control de calidad asignado cuenta con la disponibilidad técnica y el compromiso académico para ejecutar esta etapa de Pruebas de Sistema. No se requiere la adición de personal externo al grupo de proyecto.
@@ -208,7 +205,7 @@ El equipo de control de calidad asignado cuenta con la disponibilidad técnica y
 ### 7.3. Necesidades de Entrenamiento
 Para asegurar el éxito de la fase de pruebas de sistema, el equipo se capacitará de manera práctica en:
 * Uso de las herramientas de desarrollo en Brave y Microsoft Edge (inspección de consola, adaptabilidad responsive y depuración de red).
-* Manejo de contenedores con comandos básicos de Docker (`docker-compose down -v` y `docker-compose up`) para asegurar una base de datos limpia.
+* Manejo de contenedores con comandos básicos de Docker para asegurar una base de datos limpia.
 * Estructuración correcta de reportes en GitHub usando plantillas que incluyan pasos para reproducir y capturas de pantalla.
 
 ---
