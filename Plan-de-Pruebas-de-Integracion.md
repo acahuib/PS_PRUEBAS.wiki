@@ -80,12 +80,12 @@ El Sistema BabyBuddy consta de los siguientes módulos lógicos:
 ### 2.2. Elementos de Prueba (Conexión de Módulos)
 En esta fase probamos las conexiones lógicas entre las piezas clave de la aplicación:
 
-* **Integración del formulario con la pantalla y la base de datos (Core-Forms-Views):** Probamos el camino completo que hacen los datos de la interfaz al backend. Nos aseguramos de que cuando un usuario escribe en la pantalla cuánta leche tomó el bebé, el sistema valide errores (como no permitir valores negativos), pase la información correctamente mediante las vistas y la guarde en la base de datos a través del ORM.
-* **Integración de los registros con la Línea de Tiempo (Core-Timeline):** Probamos el ordenamiento cronológico. Si un papá registra una siesta a las 2:00 PM y luego un cambio de pañal a las 3:00 PM, el sistema debe ordenar de forma automática y cronológica los eventos en la línea de tiempo principal.
-* **Integración de la API y el "Traductor" de datos (Core-API-Serializers):** Probamos el flujo de datos externo. Nos aseguramos de que cuando un dispositivo inteligente (smartwatch) envíe información, el serializador (el traductor de la API) sea capaz de validar el formato JSON y guardarlo de forma correcta en los modelos del Core.
-* **Integración del control de hora automática (Babybuddy-Middleware-Core):** Probamos el guardián de zonas horarias. Cuando el usuario registra un evento, el middleware de BabyBuddy debe interceptar la solicitud y aplicar la zona horaria del usuario (ejemplo: Perú), impidiendo que se guarde con la hora por defecto del servidor internacional en UTC.
-* **Integración del Panel de Inicio en tiempo real (Dashboard-Core-Templates):** Probamos los cálculos en pantalla. Validamos que la plantilla del Dashboard consulte al Core el último registro de pañal, realice el cálculo temporal correspondiente y dibuje dinámicamente mensajes como *"Hace 2 horas cambiaste el último pañal"*.
-* **Integración de los Reportes con los Gráficos visuales (Reports-Core-Graphs):** Probamos la generación de estadísticas. Nos aseguramos de que el módulo de reportes pueda agrupar el historial mensual del Core (ej. horas de sueño acumuladas) y pasárselos como un arreglo estructurado al plugin visual para renderizar gráficos sin errores de cálculo.
+* **Integración del formulario con la pantalla y la base de datos (Core-Forms-Views):**
+* **Integración de los registros con la Línea de Tiempo (Core-Timeline):** 
+* **Integración de la API y el "Traductor" de datos (Core-API-Serializers):** 
+* **Integración del control de hora automática (Babybuddy-Middleware-Core):** 
+* **Integración del Panel de Inicio en tiempo real (Dashboard-Core-Templates):** 
+* **Integración de los Reportes con los Gráficos visuales (Reports-Core-Graphs):** 
 
 ### 2.3. Alcance de la Prueba
 * **Incluido:** La interacción y el intercambio de datos entre los 5 módulos descritos en el acápite 2.2.
