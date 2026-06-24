@@ -213,3 +213,4 @@ Para asegurar el éxito de la fase de pruebas de sistema, el equipo se capacitar
 ## 8. Cronograma
 El cronograma de actividades de sistema se coordina a través de la pestaña de proyectos del repositorio.
 * **Enlace:** https://github.com/users/acahuib/projects/3
+
