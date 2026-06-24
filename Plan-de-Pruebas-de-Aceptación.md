@@ -1,4 +1,4 @@
-**BABYBUDDY - PLAN DE PRUEBAS DE ACEPTACIÓN**
+***BABYBUDDY - PLAN DE PRUEBAS DE ACEPTACIÓN**
 ---
 
 ## Índice
@@ -22,16 +22,11 @@
    - 5.4. [Criterio de Finalización de Prueba](#54-criterio-de-finalización-de-prueba)
    - 5.5. [Métricas](#55-métricas)
    - 5.6. [Requisitos del entorno de Prueba](#56-requisitos-del-entorno-de-prueba)
-   - 5.7. [Re-Testing y regresión de las Pruebas](#57-re-testing-y-regresión-de-las-pruebas)
-   - 5.8. [Criterios de Suspensión y Reanudación](#58-criterios-de-suspensión-y-reanudación)
 6. [Actividades y Estimados de Prueba](#6-actividades-y-estimados-de-prueba)
    - 6.1. [Definición de la Estructura General de Pruebas](#61-definición-de-la-estructura-general-de-pruebas)
    - 6.2. [Diseño de los casos de prueba](#62-diseño-de-los-casos-de-prueba)
    - 6.3. [Preparación del entorno](#63-preparación-del-entorno)
-   - 6.4. [Primer ciclo de ejecución de pruebas](#64-primer-ciclo-de-ejecución-de-pruebas)
-   - 6.5. [Segundo ciclo de ejecución de pruebas](#65-segundo-ciclo-de-ejecución-de-pruebas)
-   - 6.6. [Tercer ciclo de ejecución de pruebas](#66-tercer-ciclo-de-ejecución-de-pruebas)
-   - 6.7. [Informe de Reporte de Estados y Finalización](#67-informe-de-reporte-de-estados-y-finalización)
+   - 6.4. [Ciclo de ejecución de pruebas](#67-informe-de-reporte-de-estados-y-finalización)
 7. [Personal](#7-personal)
    - 7.1. [Roles, Actividades y Responsabilidades](#71-roles-actividades-y-responsabilidades)
    - 7.2. [Necesidades de Contratación](#72-necesidades-de-contratación)
