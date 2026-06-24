@@ -41,7 +41,7 @@
 
 | Versión | Autor(es) | Descripción | Fecha |
 | :--- | :--- | :--- | :--- |
-| 1.0 | Manuel M. Champi Sanchez| Versión inicial del documento para Pruebas de Sistema | 23/06/2026 |
+| 1.0 | Manuel M. Champi Sanchez| Versión inicial del documento para Pruebas de Sistema | 20/06/2026 |
 
 
 ---
