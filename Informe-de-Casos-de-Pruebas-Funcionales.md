@@ -81,7 +81,7 @@ Cobertura = (197 / 209) = 0.943
 Durante la ejecución de las pruebas, que están basadas en el catalogo de pruebas previamente desarrollado en base al diseño de pruebas funcional, todos estas prueban salen de nuestro mapa el cual es el catalogo de requisitos no funcionales,  se evaluaron funcionalidades importantes del sistema BabyBuddy.
 Nos enfocamos en pruebas de UNITARIAS en la medida de lo posible, aunque no negamos que adicionalmente aplicamos alguna que otra prueba de integración que nos parecieron inevitables de no probar, estas serán trasladadas para el HITO 3.
 
-Los resultados de las pruebas confirman en un 90% de resultados exitosos, aunque por un mejor lado existen pruebas que no pasaron, por lo que demuestra que el sistema Babybuddy tiene defectos los cuales pueden ser arreglados por el equipo de desarrollo con este informe para lograr un sistema mas robusto.
+Los resultados de las pruebas confirman en un 88.30% de resultados exitosos, aunque por un mejor lado existen pruebas que no pasaron, por lo que demuestra que el sistema Babybuddy tiene defectos los cuales pueden ser arreglados por el equipo de desarrollo con este informe para lograr un sistema mas robusto.
 
 En general la experiencia es nueva, es un camino diferente al cual el equipo estaba acostumbrado, pero que esperamos mejorar, tanto en comunicación, entendimiento y habilidad.
 
