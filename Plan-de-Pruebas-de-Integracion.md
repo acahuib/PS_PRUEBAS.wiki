@@ -88,13 +88,22 @@ En esta fase probamos las conexiones lógicas entre las piezas clave de la aplic
 * **Integración de los Reportes con los Gráficos visuales (Reports-Core-Graphs):** 
 
 ### 2.3. Alcance de la Prueba
-* **Incluido:** La interacción y el intercambio de datos entre los 5 módulos descritos en el acápite 2.2.
-* **Excluido:** Pruebas unitarias de funciones aisladas y pruebas de usabilidad del diseño visual de la interfaz.
+* **Incluido:** 
+ - Pruebas de integración entre componentes: Se realizaron utilizando Playwrith para verificar el correcto funcionamiento de los distintos endpoints de la API del sistema y la comunicación entre módulos, incluyendo la validación de roles de usuario y autorización.
+- Pruebas de API : Cubiertas extensivamente bajo las pruebas de integración utilizando Postman, evaluando métodos HTTP, códigos de estado, contenido de respuesta y validaciones.
+
+* **Excluido:** 
+- Pruebas unitarias de funciones.
+- Pruebas de sistema.
+- Pruebas de aceptación.
+- Pruebas de rendimiento.
+- Pruebas de segruidad.
 
 ### 2.4. Suposiciones y Restricciones
 
 **2.4.1. Suposiciones**
 * El ambiente de pruebas es un clon del repositorio original, de forma que al probar este no afecte al proyecto original en producción.
+* Los datos de prueba será generados y gestionados por el equipo de pruebas y representarán escenarios académicos reales.
 
 **2.4.2. Restricciones**
 * Las reuniones semanales presenciales del equipo se realizarán los días jueves de 12:20 a 12:40 pm.
