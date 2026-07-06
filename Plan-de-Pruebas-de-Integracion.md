@@ -89,7 +89,7 @@ En esta fase probamos las conexiones lógicas entre las piezas clave de la aplic
 
 ### 2.3. Alcance de la Prueba
 * **Incluido:** 
- - Pruebas de integración entre componentes: Se realizaron utilizando Playwrith para verificar el correcto funcionamiento de los distintos endpoints de la API del sistema y la comunicación entre módulos, incluyendo la validación de roles de usuario y autorización.
+ **- Pruebas de integración entre componentes: Se realizaron utilizando Playwrith para verificar el correcto funcionamiento de los distintos endpoints de la API del sistema y la comunicación entre módulos, incluyendo la validación de roles de usuario y autorización.
 - Pruebas de API : Cubiertas extensivamente bajo las pruebas de integración utilizando Postman, evaluando métodos HTTP, códigos de estado, contenido de respuesta y validaciones.
 
 * **Excluido:** 
