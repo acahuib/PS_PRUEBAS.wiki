@@ -93,26 +93,32 @@ En esta fase probamos las conexiones lógicas entre las piezas clave de la aplic
   - Pruebas de API : Cubiertas extensivamente bajo las pruebas de integración utilizando Postman, evaluando métodos HTTP, códigos de estado, contenido de respuesta y validaciones.
 
 * **Excluido:** 
-- Pruebas unitarias de funciones.
-- Pruebas de sistema.
-- Pruebas de aceptación.
-- Pruebas de rendimiento.
-- Pruebas de segruidad.
+  - Pruebas unitarias de funciones.
+  - Pruebas de sistema.
+  - Pruebas de aceptación.
+  - Pruebas de rendimiento.
+  - Pruebas de seguridad.
 
 ### 2.4. Suposiciones y Restricciones
 
 **2.4.1. Suposiciones**
-* El ambiente de pruebas es un clon del repositorio original, de forma que al probar este no afecte al proyecto original en producción.
-* Los datos de prueba será generados y gestionados por el equipo de pruebas y representarán escenarios académicos reales.
+  - El ambiente de pruebas es un clon del repositorio original, de forma que al probar este no afecte al proyecto original en producción.
+  - Los datos de prueba será generados y gestionados por el equipo de pruebas y representarán escenarios reales del proyecto.
 
 **2.4.2. Restricciones**
-* Las reuniones semanales presenciales del equipo se realizarán los días jueves de 12:20 a 12:40 pm.
+  - La corrección de defectos dependerá de la disponibilidad del equipo de desarrollo, lo que puede retrasar los plazos de futuros Sprints.
+  - Las pruebas de integración con servicios externos se limitarán al entorno de desarrollo.
 
 ### 2.5. Partes Interesadas
 
 | Rol | Responsabilidades en Pruebas de Integración |
 | :--- | :--- |
 | Docente | Revisión del Plan de Pruebas de Integración.<br>Aprobación del plan y del cronograma de ejecución del equipo. |
+| Test Lead | Liderazgo y coordinación del equipo de pruebas, planificación y supervisión de actividades de testing, comunicación con stakeholders y aprobación de entregables de prueba. |
+| Test Analyst | Análisis de requisitos para pruebas, diseño y ejecución de casos de prueba, reporte y seguimiento de defectos, pruebas manuales y exploratorias, validación de criterios de aceptación. |
+| Test Desing | Diseño detallado de casos de prueba, creación de datos de prueba, desarrollo de scripts de automatización, diseño de ambientes de testing, documentación técnica de pruebas. |
+
+
 
 ---
 
@@ -122,7 +128,7 @@ En esta fase probamos las conexiones lógicas entre las piezas clave de la aplic
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Reunión de Inicio | Explicar cómo se conectan los módulos y qué va a probar cada uno. | Una vez | Reunión | Test Lead | Equipo |
 | Reuniones Internas | Ver si las pantallas y la base de datos se están conectando bien. | Semanal | Reunión | Test Lead | Equipo |
-| Reporte de Estado | Reportar qué flujos de integración ya se probaron y cuáles fallaron. | 2 a 3 veces por Semana | GitHub Projects | Test Lead | Equipo |
+| Reporte de Estado | Reportar qué flujos de integración ya se probaron y cuáles fallaron. | 2 a 3 veces por Semana | GitHub Projects | Equipo | Test Lead |
 | Reporte de Hitos | Validar el alcance en fechas clave. | En la fecha indicada | GitHub Projects | Test Lead | Equipo |
 | Preguntas Rápidas | Resolver dudas técnicas puntuales durante el desarrollo. | Constante | WhatsApp | Equipo | Equipo |
 
@@ -146,27 +152,44 @@ El impacto (I) y la probabilidad (P) se determinan entre 1 y 5, donde la severid
 ---
 
 ## 5. Estrategia de Prueba
+La estrategia de prueba del sistema Babybuddy se estructura considerando distintos niveles y tipos de pruebas, con el objetivo de validar tanto la calidad funcional como la integridad técnica del sistema. Se ejecutaron pruebas existentes, las cuales fueron auditadas y registradas también se aplicaron nuevas pruebas específicas de integración apoyándonos en la herramienta de Playwrith.
 
 ### 5.1. Subproceso de Prueba
-* **Pruebas de Integración (Integration Testing):** Enfoque incremental Bottom-Up (probando primero las capas inferiores de base de datos y serializadores, ascendiendo luego a vistas y templates de usuario).
+* **Pruebas de Integración con Playwrith (Integration Testing):** Se realizarán pruebas de integración para verificar la correcta interacción entre los distintos microservicios del sistema. Para ello, se utilizarán colecciones en Playwrith que simulen flujos de usuario que involucren múltiples servicios. Estas pruebas permitirán validar la consistencia de los datos intercambiados, el cumplimiento de los contratos de API y el manejo de errores.
 
 ### 5.2. Entregables de Prueba
-* Informe / Reporte de Pruebas de Integración con el listado de conexiones validadas y defectos.
+Los entregables del proceso de pruebas para el sistema Babybuddy son documentos clave que garantizan la trazabilidad, calidad y cumplimiento de los objetivos establecidos en el plan de pruebas. A continuación, se detallan los entregables generados.
+  - Plan de Pruebas de Integración: Documento que establece el enfoque, objetivos, alcance, estrategia y criterios de validación para el proceso de pruebas del sistema Babybuddy. El cual incluye la planificación de pruebas de integración, así como los roles, responsabilidades y cronograma.
+  - Propósito del Plan de Pruebas: Proporcionar una guía integral para la ejecución de pruebas, asegurando la alineación con los requisitos del proyecto sin realizar modificaciones al código ni corrección de defectos.
+
+  - Informe de Pruebas de Integración: Documento que registra los resultados de las pruebas de integración, verificando la correcta interacción entre los módulos del sistema Babybuddy. Incluye detalles sobre los escenarios probados y los resultados obtenidos.
+  - Propósito del informe de Pruebas de Integración: Verificar el correcto funcionamiento de los módulos probados.
+
 
 ### 5.3. Técnicas de diseño de Pruebas
 Se estima el uso de pruebas de caja negra aplicadas de manera práctica:
-* Partición de Equivalencia (PE)
-* Análisis de Valores Límite (AVL)
-* Tabla de Decisión
-* Transición de Estados:*
+  - Casos de uso: Se construyen escenarios completos de interacción del usuario, validando el comportamiento extremo a extremo del sistema.
+  - Validación de entradas: Comprueba que los formularios y campos acepten únicamente datos válidos y que se gestionen correctamente los errores de formato o datos obligatorios.
+
 ### 5.4. Criterio de Finalización de Prueba
-Las pruebas de integración deben alcanzar una cobertura mínima de requisitos del 85% y todos los escenarios principales deben correr sin defectos críticos o bloqueantes.
+La finalización de las pruebas de integración del sistema Babybuddy se determinará cuando se cumplan los siguientes criterios, alineados con los objetivos de calidad establecidos y los documentos generados durante el proceso de pruebas:
+
+* **Ejecución completa de casos de prueba.
+
+   - Todas las pruebas de integración hayan sido ejecutadas exitosamente, verificando la correcta interacción entre los componentes del sistema.
 
 ### 5.5. Métricas
-* **Tasa de éxito de integración:** (Casos de prueba exitosos / Total de casos ejecutados) * 100%.
-* **Porcentaje de cobertura de interfaces:** (Interfaces probadas / Total de interfaces del sistema) * 100%.
-* **Tasa de detección de defectos:** Defectos detectados / Total de casos de integración ejecutados.
-* **Tiempo promedio de resolución de defectos de interfaz:** Tiempo desde la detección del bug hasta su resolución final.
+  - Durante el proceso de pruebas se recopilarán métricas clave que permitirán evaluar el avance, la calidad del sistema y la efectividad del proceso de validación. Estas métricas también servirán de base para el informe final y para tomar decisiones sobre la liberación del sistema.
+Las métricas a considerar son:
+   - Número total de casos de prueba definidos: 169
+   - Casos de prueba ejecutados vs. no ejecutados
+   - Porcentaje de ejecución de pruebas:
+(Casos ejecutados / Total de casos definidos) × 100
+   - Porcentaje de casos exitosos:
+(Casos exitosos / Casos ejecutados) × 100
+   - Número total de defectos encontrados, clasificados por Severidad (alta, media, baja)
+
+
 
 ### 5.6. Requisitos del entorno de Prueba
 
@@ -187,7 +210,7 @@ Las pruebas de integración deben alcanzar una cobertura mínima de requisitos d
 Identificar y listar detalladamente todos los puntos de contacto e interfaces lógicas entre los módulos de BabyBuddy.
 
 ### 6.2. Diseño de los casos de prueba
-Redactar la lista de escenarios de prueba usando límites lógicos y aplicados a las conexiones descritas en la sección 2.2.. Tambien auditar y documentar las pruebas ya existentes que trae el proeycto en si.
+Redactar la lista de escenarios de prueba usando límites lógicos y aplicados a las conexiones descritas en la sección 2.2.. También auditar y documentar las pruebas ya existentes que trae el proyecto en si.
 
 ### 6.3. Preparación del entorno
 Desplegar Docker localmente, inicializar datos de prueba falsos y comprobar que las interfaces de la API y vistas locales estén listas para recibir peticiones.
