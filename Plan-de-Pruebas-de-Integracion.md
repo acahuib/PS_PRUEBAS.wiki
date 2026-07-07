@@ -181,13 +181,13 @@ La finalización de las pruebas de integración del sistema Babybuddy se determi
 ### 5.5. Métricas
   * Durante el proceso de pruebas se recopilarán métricas clave que permitirán evaluar el avance, la calidad del sistema y la efectividad del proceso de validación. Estas métricas también servirán de base para el informe final y para tomar decisiones sobre la liberación del sistema.
 Las métricas a considerar son:
-  - Número total de casos de prueba definidos: 169
-  - Casos de prueba ejecutados vs. no ejecutados
-  - Porcentaje de ejecución de pruebas:
+   - Número total de casos de prueba definidos: 169
+   - Casos de prueba ejecutados vs. no ejecutados
+   - Porcentaje de ejecución de pruebas:
 (Casos ejecutados / Total de casos definidos) × 100
-  - Porcentaje de casos exitosos:
+   - Porcentaje de casos exitosos:
 (Casos exitosos / Casos ejecutados) × 100
-  - Número total de defectos encontrados, clasificados por Severidad (alta, media, baja)
+   - Número total de defectos encontrados, clasificados por Severidad (alta, media, baja)
 
 
 
