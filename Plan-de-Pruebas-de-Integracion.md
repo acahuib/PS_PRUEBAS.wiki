@@ -117,8 +117,7 @@ En esta fase probamos las conexiones lógicas entre las piezas clave de la aplic
 | Test Lead | Liderazgo y coordinación del equipo de pruebas, planificación y supervisión de actividades de testing, comunicación con stakeholders y aprobación de entregables de prueba. |
 | Test Analyst | Análisis de requisitos para pruebas, diseño y ejecución de casos de prueba, reporte y seguimiento de defectos, pruebas manuales y exploratorias, validación de criterios de aceptación. |
 | Test Desing | Diseño detallado de casos de prueba, creación de datos de prueba, desarrollo de scripts de automatización, diseño de ambientes de testing, documentación técnica de pruebas. |
-
-
+| Test Architect | Definición de la arquitectura de pruebas, diseño de estrategias de testing, selección de herramientas y frameworks, establecimiento de estándares y mejores prácticas, supervisión técnica del proceso. |
 
 ---
 
@@ -193,36 +192,69 @@ La finalización de las pruebas de integración del sistema Babybuddy se determi
 ### 5.6. Requisitos del entorno de Prueba
 
 **5.6.1. Ambiente de pruebas**
-* **Navegadores:** Google Chrome y Brave.
-* **Sistemas Operativos:** Windows 11 Pro/Home y Debian GNU/Linux 13.5.
+* **Navegadores:** Google Chrome o Brave.
+* **Sistemas Operativos:** Windows 11 Home o Windows 10 Pro.
 
 **5.6.2. Herramientas de pruebas**
-* **Django Test:** Framework nativo en Python para ejecutar la suite de integración.
-* **Coverage.py:** Herramienta que mide el porcentaje exacto de código integrado cubierto.
-* **Docker Compose:** Para empaquetar de forma exacta el entorno local de los testers.
+* **Playwrith**: Permite probar, desarrollar, documentar y automatizar solicitudes a APIs.
 
+### 5.7. Re-testing y regresión de pruebas
+Dado que no se contemplan modificaciones ni ajustes en el sistema durante el presente ciclo de pruebas, no se realizarán actividades de re-testing ni pruebas de regresión. Las pruebas se centrarán exclusivamente en la validación funcional del sistema en su estado actual, utilizando los casos de prueba previamente definidos.
+
+### 5.8. Criterios de Suspensión y Reanudación
+#### 5.8.1. Criterios de suspensión
+La ejecución de las pruebas será suspendida temporalmente si ocurre alguna de las siguientes situaciones:
+  - Cuando alguna funcionalidad clave, definida en los requisitos del sistema Babybuddy, no pueda ser verificada debido a defectos que impidan su ejecución o validación.
+  - Si existen problemas persistentes en la comunicación entre los módulos principales, que impidan la continuidad de las pruebas de integración.
+  - Cuando el entorno de pruebas muestre comportamientos erráticos, caídas recurrentes o errores que imposibiliten la obtención de resultados fiables y reproducibles.
+  - Si no se dispone de datos de prueba adecuados o estos presentan inconsistencias que afecten la ejecución de los casos definidos.
+  - Cuando miembros esenciales del equipo de pruebas (Test Lead) no estén disponibles y su ausencia comprometa la continuidad y supervisión adecuada del proceso.
+
+Durante la suspensión, el equipo documentará la situación en ClickUp y notificará al Test Lead para la coordinación con el equipo de desarrollo.
+
+#### 5.8.2. Criterios de reanudación
+Las pruebas podrán reanudarse únicamente si se cumplen todas las siguientes condiciones:
+  - El entorno ha sido estabilizado y validado por el Test Architect, asegurando que es apto para continuar las pruebas
+  - Se disponga de datos de prueba válidos que permitan la continuidad del proceso.
+  - El equipo de pruebas y los responsables asignados están disponibles para retomar las actividades.
+La reanudación será planificada para minimizar el impacto en el cronograma del Sprint.
 ---
+
+#### 5.8.3. Desviaciones de la Estrategia de Prueba
+Cualquier desviación respecto a la estrategia de prueba (como el uso de herramientas distintas, alteración en la secuencia de ejecución, omisión justificada de pruebas por restricciones técnicas, etc.) deberá ser:
+  - Debidamente documentada en el documento respectivo al tipo de prueba avanzado.
+  - Evaluado y aprobado por el Test Lead antes de su implementación. 
+  - Analizada para considerar lecciones aprendidas y evitar recurrencia en futuros ciclos de validación.
 
 ## 6. Actividades y Estimados de Prueba
 
 ### 6.1. Definición de la Estructura General de Pruebas
-Identificar y listar detalladamente todos los puntos de contacto e interfaces lógicas entre los módulos de BabyBuddy.
+La estructura de pruebas para el sistema Babybuddy se basa en tres ciclos de validación:
+  - Ciclo 1: Sprint 1: Etapa de preparación y planificación del proceso de pruebas, establecimiento de fundamentos metodológicos.
+  - Ciclo 2: Sprint 2: Planificación de pruebas integrales.
+  - Ciclo 3: Sprint 3 y 4: Ejecución de pruebas integrales cierre del proceso y entrega final.
+Las actividades están alineadas con la estrategia definida y buscan validar tanto la funcionalidad como la estabilidad del sistema, siguiendo principios de mejora continua y trazabilidad completa.
 
-### 6.2. Diseño de los casos de prueba
-Redactar la lista de escenarios de prueba usando límites lógicos y aplicados a las conexiones descritas en la sección 2.2.. También auditar y documentar las pruebas ya existentes que trae el proyecto en si.
+### 6.2. Especificación Detallada de Casos de Prueba
+Se elaboró 61 pruebas de integración, diseñados a partir del análisis de los requisitos funcionales del sistema Bbaybuddy. Estos casos se desarrollaron considerando escenarios reales del entorno natal, patrones de uso típicos de padres, madres y niñeras, asegurando su relevancia práctica y alineación con las funcionalidades del sistema.
 
 ### 6.3. Preparación del entorno
 Desplegar Docker localmente, inicializar datos de prueba falsos y comprobar que las interfaces de la API y vistas locales estén listas para recibir peticiones.
 
 ### 6.4. Ciclo de ejecución de pruebas
-Correr los scripts e inspecciones funcionales con el fin de descubrir fallos en la interacción de datos, registrando los defectos encontrados.
+** Duración **: Del 11 de junio al 1 de julio de 2026
+** Objetivo **: Ejecutar pruebas Integrales con CI/CD automatizados y documentar resultados finales.
+** Actividades Realizadas ** 
+  - Pruebas de integración sobre API REST (Playwrith).
+  - Elaboración de informe de pruebas de integración
+** Resultado **: Evaluación del sistema incluyendo métricas, defectos críticos y calidad global del producto.
 
 ---
 
 ## 7. Personal
 
 ### 7.1. Roles, Actividades y Responsabilidades
-Matriz RACI asociada a las 7 actividades detalladas en la Sección 6:
+Para asegurar un proceso de pruebas bien organizado, se definen claramente los roles y responsabilidades del personal involucrado. Se utiliza una matriz RACI para indicar quién es Responsable (R), Aprobador/Responsable final (A), Consultado (C) e Informado (I) en cada actividad clave del proceso de pruebas donde:
 
 * **Actividad 1:** Definición de la Estructura General
 * **Actividad 2:** Diseño de los casos de prueba
@@ -236,15 +268,16 @@ Matriz RACI asociada a las 7 actividades detalladas en la Sección 6:
 | Test Analyst | C | R | C | R | 
 | Test Design | R | C | C | C |
 | Test Architect | C | I | R | I |
+| QA Engineer | I | I | I | R |
 
 ### 7.2. Necesidades de Contratación
-El equipo asignado cuenta con los roles correspondientes y el compromiso académico idóneo para culminar con éxito esta fase de Pruebas de Integración. No se requiere contratar ni sumar miembros adicionales.
+Tras el análisis de la carga de trabajo estimada, la complejidad de los módulos bajo prueba y el cronograma establecido, se concluye que el equipo de pruebas cuenta con los perfiles necesarios para llevar a cabo las actividades de validación planificadas en el sistema Babybuddy.
+Los roles actualmente asignados (Test Lead, Test Analyst, Test Design y QA Engineer) cubren de manera adecuada tanto las tareas funcionales como las pruebas no funcionales previstas en el alcance del proyecto.
+Por tanto, no se identifican necesidades de contratación adicionales en esta etapa, dado que el dimensionamiento del equipo es proporcional a los escenarios de prueba definidos y a la duración de los Sprints establecidos en el cronograma.
 
 ### 7.3. Necesidades de Entrenamiento
-Para garantizar un trabajo eficiente, se ha pautado entrenamiento práctico obligatorio para todo el equipo en:
-* Uso de Docker Compose para levantar y refrescar el entorno local (`docker-compose down -v` para limpiar la base de datos).
-* Estructura de pruebas de integración en Django usando `APITestCase` para simular peticiones externas a la API.
-* Lectura e interpretación del reporte generado por la herramienta `Coverage` para identificar qué caminos de las vistas no han sido cubiertos por las pruebas.
+Con el fin de garantizar una ejecución adecuada de las actividades de prueba, se requiere brindar una sesión de inducción técnica al sistema Babybuddy a los miembros del equipo encargados de realizar las pruebas. Esta capacitación inicial tiene como finalidad proporcionar un entendimiento general del sistema, sus funcionalidades clave, flujos operativos y criterios de aceptación.
+La capacitación será de carácter obligatorio para los integrantes que participen directamente en la ejecución de pruebas 
 
 ---
 
