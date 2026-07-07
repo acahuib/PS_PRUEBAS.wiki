@@ -174,14 +174,12 @@ Se estima el uso de pruebas de caja negra aplicadas de manera práctica:
 ### 5.4. Criterio de Finalización de Prueba
 La finalización de las pruebas de integración del sistema Babybuddy se determinará cuando se cumplan los siguientes criterios, alineados con los objetivos de calidad establecidos y los documentos generados durante el proceso de pruebas:
 
-* **Ejecución completa de casos de prueba.
+* Ejecución completa de casos de prueba.
 
    - Todas las pruebas de integración hayan sido ejecutadas exitosamente, verificando la correcta interacción entre los componentes del sistema.
 
 ### 5.5. Métricas
-* ** Durante el proceso de pruebas se recopilarán métricas clave que permitirán evaluar el avance, la calidad del sistema y la efectividad del proceso de validación. Estas métricas también servirán de base para el informe final y para tomar decisiones sobre la liberación del sistema.
-
-Las métricas a considerar son:
+* Durante el proceso de pruebas se recopilarán métricas clave que permitirán evaluar el avance, la calidad del sistema y la efectividad del proceso de validación. Estas métricas también servirán de base para el informe final y para tomar decisiones sobre la liberación del sistema. Las métricas a considerar son:
 
    - Número total de casos de prueba definidos: 169
    - Casos de prueba ejecutados vs. no ejecutados
