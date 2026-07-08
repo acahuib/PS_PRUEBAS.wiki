@@ -98,7 +98,6 @@ En esta fase probamos las conexiones lógicas entre las piezas clave de la aplic
   - Pruebas de sistema.
   - Pruebas de aceptación.
   - Pruebas de rendimiento.
-  - Pruebas de seguridad.
 
 ### 2.4. Suposiciones y Restricciones
 
@@ -144,10 +143,9 @@ El impacto (I) y la probabilidad (P) se determinan entre 1 y 5, donde la severid
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | Retrasos en la implementación de pruebas integrales. | 2 | 5 | 10 | Evaluar el avance del desarrollo de las pruebas y re-planificar acorde al avance de ser necesario. |
 | 2 | Retrasos en la elaboración del informe de pruebas integrales. | 3 | 5 | 15 | Evaluar el progreso del informe y re-planificar acorde al avance de las ejecuciones. |
-| 3 | Problemas con el despliegue local de cada miembro del equipo. | 2 | 4 | 8 | Brindar asesoría personal a cada miembro del equipo y estandarizar el archivo docker-compose. |
-| 4 | Errores en la configuración de las herramientas de automatización de pruebas. | 3 | 4 | 12 | Dedicar tiempo de entrenamiento individual y grupal en el uso del framework Django Test. |
-| 5 | Retrasos en la corrección de defectos debido a la disponibilidad del equipo. | 4 | 4 | 16 | Asignar tiempo específico y diario de los desarrolladores para resolver bloqueos de integración. |
-| 6 | Retraso de algún integrante en sus responsabilidades o tareas. | 4 | 5 | 20 | Realizar revisiones interdiarias. Ofrecer apoyo técnico grupal. De ser necesario y justificado al Test Lead, extender la entrega sin afectar el HITO 2. |
+| 3 | Errores en la configuración de las herramientas de automatización de pruebas. | 3 | 4 | 12 | Dedicar tiempo de entrenamiento individual y grupal en el uso del framework Django Test. |
+| 4 | Retrasos en la corrección de defectos debido a la disponibilidad del equipo. | 4 | 4 | 16 | Asignar tiempo específico y diario de los desarrolladores para resolver bloqueos de integración. |
+| 5 | Retraso de algún integrante en sus responsabilidades o tareas. | 4 | 5 | 20 | Realizar revisiones interdiarias. Ofrecer apoyo técnico grupal. De ser necesario y justificado al Test Lead, extender la entrega sin afectar el HITO 2. |
 
 ---
 
@@ -159,6 +157,7 @@ La estrategia de prueba del sistema Babybuddy se estructura considerando distint
 
 ### 5.2. Entregables de Prueba
 Los entregables del proceso de pruebas para el sistema Babybuddy son documentos clave que garantizan la trazabilidad, calidad y cumplimiento de los objetivos establecidos en el plan de pruebas. A continuación, se detallan los entregables generados.
+
   - Plan de Pruebas de Integración: Documento que establece el enfoque, objetivos, alcance, estrategia y criterios de validación para el proceso de pruebas del sistema Babybuddy. El cual incluye la planificación de pruebas de integración, así como los roles, responsabilidades y cronograma.
   - Propósito del Plan de Pruebas: Proporcionar una guía integral para la ejecución de pruebas, asegurando la alineación con los requisitos del proyecto sin realizar modificaciones al código ni corrección de defectos.
 
@@ -168,7 +167,7 @@ Los entregables del proceso de pruebas para el sistema Babybuddy son documentos 
 
 ### 5.3. Técnicas de diseño de Pruebas
 Se estima el uso de pruebas de caja negra aplicadas de manera práctica:
-  - Casos de uso: Se construyen escenarios completos de interacción del usuario, validando el comportamiento extremo a extremo del sistema.
+  - Casos de uso: Se construyen escenarios completos de interacción del usuario, validando el comportamiento del sistema.
   - Validación de entradas: Comprueba que los formularios y campos acepten únicamente datos válidos y que se gestionen correctamente los errores de formato o datos obligatorios.
 
 ### 5.4. Criterio de Finalización de Prueba
@@ -192,11 +191,19 @@ La finalización de las pruebas de integración del sistema Babybuddy se determi
 
 ### 5.6. Requisitos del entorno de Prueba
 
-**5.6.1. Ambiente de pruebas**
+**5.6.2. Sistema bajo prueba**
+* **Tipo de despliegue:** web services
+* **URL del sistema::** https://ps-pruebas.onrender.com/login/?next=/
+* **Plataforma:** Render
+* **Base de datos:** SQlite local
+* **Almacenamiento:** Se utiliza root y un sistema de almacenamiento local
+* **Autenticación:** para Djagno se usa cookie mas csrf
+
+**5.6.2. Ambiente de pruebas**
 * **Navegadores:** Google Chrome o Brave.
 * **Sistemas Operativos:** Windows 11 Home o Windows 10 Pro.
 
-**5.6.2. Herramientas de pruebas**
+**5.6.3. Herramientas de pruebas**
 * **Playwrith**: Permite probar, desarrollar, documentar y automatizar solicitudes a APIs.
 
 ### 5.7. Re-testing y regresión de pruebas
@@ -211,7 +218,7 @@ La ejecución de las pruebas será suspendida temporalmente si ocurre alguna de 
   - Si no se dispone de datos de prueba adecuados o estos presentan inconsistencias que afecten la ejecución de los casos definidos.
   - Cuando miembros esenciales del equipo de pruebas (Test Lead) no estén disponibles y su ausencia comprometa la continuidad y supervisión adecuada del proceso.
 
-Durante la suspensión, el equipo documentará la situación en ClickUp y notificará al Test Lead para la coordinación con el equipo de desarrollo.
+Durante la suspensión, el equipo documentará la situación en GIthub Projects y notificará al Test Lead para la coordinación con el equipo de desarrollo.
 
 #### 5.8.2. Criterios de reanudación
 Las pruebas podrán reanudarse únicamente si se cumplen todas las siguientes condiciones:
@@ -237,7 +244,7 @@ La estructura de pruebas para el sistema Babybuddy se basa en tres ciclos de val
 Las actividades están alineadas con la estrategia definida y buscan validar tanto la funcionalidad como la estabilidad del sistema, siguiendo principios de mejora continua y trazabilidad completa.
 
 ### 6.2. Especificación Detallada de Casos de Prueba
-Se elaboró 61 pruebas de integración, diseñados a partir del análisis de los requisitos funcionales del sistema Bbaybuddy. Estos casos se desarrollaron considerando escenarios reales del entorno natal, patrones de uso típicos de padres, madres y niñeras, asegurando su relevancia práctica y alineación con las funcionalidades del sistema.
+Se elaboró 61 pruebas de integración, diseñados a partir del análisis de los requisitos funcionales del sistema Babybuddy. Estos casos se desarrollaron considerando escenarios reales del entorno natal, patrones de uso típicos de padres, madres y niñeras, asegurando su relevancia práctica y alineación con las funcionalidades del sistema.
 
 ### 6.3. Preparación del entorno
 Desplegar Docker localmente, inicializar datos de prueba falsos y comprobar que las interfaces de la API y vistas locales estén listas para recibir peticiones.
