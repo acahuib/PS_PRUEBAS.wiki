@@ -56,6 +56,7 @@ El propósito de este plan es organizar y definir cómo vamos a revisar que las 
 * Documentación oficial de BABYBUDDY
 * [Plan-de-Pruebas-Unitarias.md](file:///C:/Users/sailax/Documents/PS-Proyecto/PS_PRUEBAS.wiki/Plan-de-Pruebas-Unitarias.md)
 * Catalogo de Requisitos Funcionales y No funcionales de BABYBUDDY
+* Informe de pruebas de integración
 
 ### 1.3. Glosario
 * **Integration Testing (Pruebas de Integración):** Tipo de prueba enfocado en verificar el correcto ensamblaje y la comunicación entre múltiples componentes o módulos de software.
