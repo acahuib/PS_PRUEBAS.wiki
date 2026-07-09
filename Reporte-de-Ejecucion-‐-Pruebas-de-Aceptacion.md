@@ -1,7 +1,7 @@
 # Informe de Ejecución de Pruebas de Aceptación
 
 **Proyecto:** BabyBuddy  
-**Responsable de Pruebas:** El Usuario  
+**Responsable de Pruebas:** Anthony L. Chaisa
 **Tipo de Pruebas:** Pruebas de Aceptación (End-to-End)
 
 ---
