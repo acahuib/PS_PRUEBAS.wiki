@@ -1,4 +1,4 @@
-***BABYBUDDY - PLAN DE PRUEBAS DE ACEPTACIÓN**
+**BABYBUDDY - PLAN DE PRUEBAS DE ACEPTACIÓN**
 ---
 
 ## Índice
@@ -8,7 +8,7 @@
    - 1.3. [Glosario](#13-glosario)
 2. [Contexto de las Pruebas](#2-contexto-de-las-pruebas)
    - 2.1. [Proyecto / Subprocesos de Prueba](#21-proyecto--subprocesos-de-prueba)
-   - 2.2. [Elementos de Prueba (Escenarios de Aceptación)](#22-elementos-de-prueba-escenarios-de-aceptación)
+   - 2.2. [Elementos de Prueba](#22-elementos-de-prueba)
    - 2.3. [Alcance de la Prueba](#23-alcance-de-la-prueba)
    - 2.4. [Suposiciones y Restricciones](#24-suposiciones-y-restricciones)
    - 2.5. [Partes Interesadas](#25-partes-interesadas)
@@ -18,15 +18,20 @@
 5. [Estrategia de Prueba](#5-estrategia-de-prueba)
    - 5.1. [Subproceso de Prueba](#51-subproceso-de-prueba)
    - 5.2. [Entregables de Prueba](#52-entregables-de-prueba)
-   - 5.3. [Técnicas de diseño de Pruebas](#53-técnicas-de-diseño-de-pruebas)
+   - 5.3. [Técnicas de diseños de Pruebas](#53-técnicas-de-diseños-de-pruebas)
    - 5.4. [Criterio de Finalización de Prueba](#54-criterio-de-finalización-de-prueba)
-   - 5.5. [Métricas](#55-métricas)
+   - 5.5. [Metricas](#55-metricas)
    - 5.6. [Requisitos del entorno de Prueba](#56-requisitos-del-entorno-de-prueba)
+   - 5.7. [Re-Testing y regresión de las Pruebas](#57-re-testing-y-regresión-de-las-pruebas)
+   - 5.8. [Criterios de Suspensión y Reanudación](#58-criterios-de-suspensión-y-reanudación)
 6. [Actividades y Estimados de Prueba](#6-actividades-y-estimados-de-prueba)
    - 6.1. [Definición de la Estructura General de Pruebas](#61-definición-de-la-estructura-general-de-pruebas)
    - 6.2. [Diseño de los casos de prueba](#62-diseño-de-los-casos-de-prueba)
    - 6.3. [Preparación del entorno](#63-preparación-del-entorno)
-   - 6.4. [Ciclo de ejecución de pruebas](#67-informe-de-reporte-de-estados-y-finalización)
+   - 6.4. [Primer ciclo de ejecución de pruebas](#64-primer-ciclo-de-ejecución-de-pruebas)
+   - 6.5. [Segundo ciclo de ejecución de pruebas](#65-segundo-ciclo-de-ejecución-de-pruebas)
+   - 6.6. [Tercer ciclo de ejecución de pruebas](#66-tercer-ciclo-de-ejecución-de-pruebas)
+   - 6.7. [Informe de Reporte de Estados y Finalización](#67-informe-de-reporte-de-estados-y-finalización)
 7. [Personal](#7-personal)
    - 7.1. [Roles, Actividades y Responsabilidades](#71-roles-actividades-y-responsabilidades)
    - 7.2. [Necesidades de Contratación](#72-necesidades-de-contratación)
@@ -40,172 +45,211 @@
 | Versión | Autor(es) | Descripción | Fecha |
 | :--- | :--- | :--- | :--- |
 | 1.0 | Manuel M. Champi Sanchez | Versión inicial del documento para Pruebas de Aceptación | 21/06/2026 |
-
+| 2.0 | Anthony L. Chaisa Fernandez | Version Corregida | 01/07/2026 |
 
 ---
 
 ## 1. Introducción
 
 ### 1.1. Alcance
-El propósito de este plan es detallar la estrategia y los procedimientos para realizar las Pruebas de Aceptación (UAT - User Acceptance Testing) de BabyBuddy. El objetivo primordial no es buscar fallos en el código, sino validar desde la perspectiva del usuario final (los padres de familia y los pediatras) y del cliente académico (el Docente) si el sistema es intuitivo, resuelve los problemas de la rutina del bebé en el día a día y cumple con todos los criterios de aceptación del negocio para ser considerado "apto para producción".
+El propósito de este documento es proporcionar la información y el marco requerido para planificar y desarrollar las actividades del proceso de pruebas de aceptación (End-to-End) del sistema “BabyBuddy”.
 
 ### 1.2. Referencias
 * ISO/IEC/IEEE 29119
 * Documentación oficial de BABYBUDDY
-* Plan de pruebas unitarios
-* Plan de pruebas integrales
-* Plan de pruebas de sistema
-* Informe de pruebas de aceptacion
+* Requisitos Funcionales del Sistema (Catálogo RF version 1.1)
 
 ### 1.3. Glosario
-* **User Acceptance Testing (UAT):** Pruebas de aceptación del usuario. Validación que determina si el producto es satisfactorio para quienes lo usarán habitualmente.
-* **Usabilidad:** Medida de la facilidad con la que un usuario puede utilizar la interfaz web para lograr sus objetivos sin cometer errores o frustrarse.
-* **UAT:** Descripciones cortas y simples de una funcionalidad de software contadas desde la perspectiva de la persona que la requiere.
-
----
+En este documento se utilizan los siguientes términos abreviados:
+* **E2E:** End-to-End (Pruebas de extremo a extremo que simulan el comportamiento real del usuario desde el navegador).
+* **Playwright:** Framework de automatización para pruebas web.
+* **Codegen:** Herramienta de Playwright para grabar interacciones del usuario en el navegador en tiempo real.
+* **CPA:** Caso de Prueba de Aceptación.
+* **BDD:** Behavior-Driven Development (Desarrollo guiado por comportamiento).
+* **Gherkin:** Lenguaje estructurado (Dado, Cuando, Entonces) usado para describir escenarios de prueba desde la perspectiva del usuario.
 
 ## 2. Contexto de las Pruebas
 
 ### 2.1. Proyecto / Subprocesos de Prueba
-El sistema BabyBuddy está diseñado para simplificar la vida de padres y cuidadores en un entorno que a menudo es estresante o cansado. En las pruebas de aceptación, nos aseguraremos de que las tareas habituales de BabyBuddy se puedan completar rápidamente, sin fricción ni confusión, simulando escenarios reales que viviría una familia.
+El Sistema BabyBuddy consta de los siguientes módulos evaluados desde la perspectiva del usuario final:
+* Autenticación
+* Gestión de Perfiles de Bebés
+* Registro de Actividades 
+* Configuración y Preferencias del Usuario
+* Visualización de Reportes y Dashboard
 
-### 2.2. Elementos de Prueba (Escenarios de Aceptación)
-Evaluaremos la aplicación bajo 3 grandes escenarios de la vida cotidiana:
+A continuación se asume que estos módulos interactúan a través de la interfaz web desplegada.
 
-* Escenarios basados en historias de usuario
+### 2.2. Elementos de Prueba
+Se realizarán pruebas de aceptación a la Interfaz Gráfica de Usuario (Frontend) conectada directamente al Backend y Base de Datos del entorno desplegado.
 
 ### 2.3. Alcance de la Prueba
-* **Incluido:** Pruebas de usabilidad general, pruebas de flujos de negocios (Happy Path), verificación del cumplimiento de los criterios de aceptación de las historias de usuario y evaluación de la legibilidad de la información.
-* **Excluido:** Pruebas técnicas a nivel de bases de datos, APIs o archivos de código fuente (ya validados en las etapas previas de testing).
+El sistema está compuesto por los módulos mencionados en el acápite 2.1. Las pruebas se limitan exclusivamente a los flujos funcionales del sistema simulando a un usuario real interactuando con el navegador web. Los factores de la calidad no funcionales como el rendimiento, la seguridad informática y la usabilidad no se probarán para este plan.
 
 ### 2.4. Suposiciones y Restricciones
 
 **2.4.1. Suposiciones**
-* El sistema ya ha superado con éxito las pruebas de sistema y no posee errores críticos ni pantallas rotas.
-* Los testers y usuarios simulados tienen conocimientos básicos sobre navegación web de nivel usuario común.
+El ambiente de pruebas es un clon del repositorio original desplegado en la plataforma Render:
+https://ps-pruebas.onrender.com/ 
+Se asume que el sistema cuenta con una base de datos estable y un usuario de prueba configurado previo a la ejecución.
 
 **2.4.2. Restricciones**
-* Las entregas de retroalimentación de aceptación se estructurarán y evaluarán antes del término del Hito final, con reuniones de alineación los jueves de 12:20 a 12:40 pm.
+El equipo de pruebas consta de un único integrante (El Autor), por lo que todo el diseño, ejecución, automatización y documentación recae bajo la responsabilidad de una sola persona, limitando la capacidad de ejecución paralela manual.
 
 ### 2.5. Partes Interesadas
 
-| Rol | Responsabilidades en Pruebas de Aceptación |
+| Parte Interesada | Responsabilidad |
 | :--- | :--- |
-| Docente / Cliente | Aprobación definitiva del sistema. Firma de conformidad que valida que la aplicación cumple con las expectativas y los objetivos del proyecto académico. |
-| Usuarios Finales (Simulados) | Ejecutar los escenarios cotidianos y proporcionar feedback sincero sobre la facilidad de uso. |
+| Docente | - Revisión del Plan de Pruebas de Aceptación<br>- Aprobación del Plan de Pruebas de Aceptación<br>- Revision del Cronograma<br>- Aprobación de Cronograma |
 
 ---
 
-## 3. Communication of the Tests
+## 3. Comunicación de las Pruebas
 
-| Punto de Comunicación | Propósito | Frecuencia | Medios | Responsable | Audiencia |
+| Punto de Comunicación | Proposito | Frecuencia | Medios | Responsable | Audiencia |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Reunión de Preparación UAT | Explicar a los testers los escenarios cotidianos y cómo registrar la retroalimentación de usabilidad. | Una vez | Reunión | Test Lead | Testers / Usuarios |
-| Sesión de Feedback | Consolidar los comentarios de usabilidad e identificar áreas confusas de la interfaz. | Al finalizar cada ciclo | Reunión | Test Analyst | Equipo |
-| Firma de Aceptación | Presentar los resultados de satisfacción al docente para su revisión y visto bueno de entrega. | Al final de la etapa | GitHub / Reunión | Test Lead | Docente |
-| Chat de Coordinación | Preguntas rápidas de navegación o dudas funcionales. | Constante | WhatsApp | Todo el equipo | Todo el equipo |
+| Reporte de Avance | Estado de la automatización E2E | Cada 3 dias | Reunion | Test Lead | Equipo |
+| Reporte de Hitos | Alcance logrado | En la fecha indicada | GitHub | Test Lead | Equipo |
 
 ---
 
 ## 4. Registro de Riesgos
 
-Definimos la severidad con la fórmula: $P \times I = S$ (Probabilidad $\times$ Impacto = Severidad), en una escala del 1 al 5 para probabilidad e impacto.
+En la siguiente tabla se identifican los riesgos del proyecto, así como se determina la severidad de cada uno de los riesgos.
+El impacto y la probabilidad se determinan entre 1 y 5, donde 1 es el más bajo y 5 el más alto, donde:
+
+| Parámetro | Significado | Rango / Escala |
+| :--- | :--- | :--- |
+| **P** | Probabilidad | 1 - 5 |
+| **I** | Impacto | 1 - 5 |
+| **S** | Severidad | 1 - 25 |
+
+Fórmula de la Severidad
+$P \times I = S$
 
 ### 4.1. Matriz de Riesgos
 
-| N° | Riesgo Detectado | P | I | S | Plan de Mitigación |
+| N° | Riesgos | P | I | S | Plan de Mitigacion |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | Subjetividad excesiva en los comentarios de usabilidad (diferentes opiniones sobre colores o botones). | 4 | 2 | 8 | Establecer listas de verificación claras basadas únicamente en si el usuario puede o no completar la tarea en menos de 3 pasos. |
-| 2 | El usuario de prueba no comprende los términos del negocio de BabyBuddy (ej. "tummy time"). | 3 | 3 | 9 | Traducir previamente la interfaz y proveer una pequeña ayuda visual explicativa dentro de la aplicación. |
-| 3 | El docente (cliente principal) no aprueba el diseño visual actual, solicitando cambios de último minuto. | 2 | 5 | 10 | Realizar demostraciones cortas de avance visual periódicas en las reuniones de los jueves para validar el diseño a tiempo. |
-| 4 | Ausencia de datos históricos suficientes para convencer al pediatra en la simulación del escenario 2. | 3 | 4 | 12 | Poblar previamente la base de datos con un historial de al menos 15 días consecutivos usando generadores de datos ficticios. |
-| 5 | Desinterés o poco tiempo disponible de los usuarios de prueba para completar los escenarios E2E cotidianos. | 3 | 4 | 12 | Diseñar escenarios de prueba extremadamente cortos y ágiles que no tomen más de 10 minutos en completarse por persona. |
+| 1 | Caída o borrado de datos en el servidor de la nube (Render) | 4 | 5 | 20 | Configurar el sistema para usar una base de datos persistente o contar con un entorno local de respaldo. |
+| 2 | Retrasos en la ejecución por contar con un solo integrante | 2 | 4 | 8 | Priorizar y documentar los casos de prueba más críticos primero, avanzando de manera modular. |
 
 ---
 
 ## 5. Estrategia de Prueba
 
 ### 5.1. Subproceso de Prueba
-* **User Acceptance Testing (UAT):** Pruebas de aceptación enfocadas en escenarios reales, experiencia del usuario y conformidad del cliente.
+Las pruebas para el Sistema “BabyBuddy” incluyen los siguientes subprocesos de prueba:
+* Pruebas de Aceptación (Automatizadas E2E)
 
 ### 5.2. Entregables de Prueba
-* Guía de escenarios UAT y retroalimentación recolectada de los usuarios.
-* Lista de verificación de criterios de aceptación de historias de usuario completados.
-* Documento de firma de conformidad de aceptación de entrega.
+Para cada subproceso de prueba se debe entregar la siguiente información/documentación:
+* Matriz de Diseño de Pruebas de Aceptación.
+* Scripts automatizados en Python.
+* Progreso en integración continua o terminal de Gulp.
 
-### 5.3. Técnicas de diseño de Pruebas
-* Casos de Uso o Historias de Usuario: (HU)
-* Partición de Equivalencia (PE)
-* Análisis de Valores Límite (AVL)
-* Tablas de Decisión (TD)
-* Transición de Estados (TE)
-
+### 5.3. Técnicas de diseños de Pruebas
+Se aplicará el enfoque BDD (Behavior-Driven Development). Cada escenario estará fundamentado en:
+* Historia de Usuario
+* Gherkin (Dado, Cuando, Entonces).
+* Pruebas de caja negra (Visual/DOM)
 
 ### 5.4. Criterio de Finalización de Prueba
-La fase de aceptación se considerará exitosa si el **100% de los escenarios de aceptación clave** se completan con éxito y el cliente (representado por el Docente) da su visto bueno a las demostraciones funcionales.
+Las pruebas deben alcanzar una cobertura total de los 20 escenarios definidos (100% de la planificación) y todos los procedimientos automatizados deben ejecutarse exitosamente en el flujo esperado sin fallas.
 
-### 5.5. Métricas
-* **Tasa de Éxito de Tareas (Task Success Rate):** (Tareas completadas correctamente sin ayuda / Total de tareas del escenario) * 100%.
-* **Índice de Satisfacción del Usuario (CSAT simplificado):** Escala de valoración del 1 al 5 ("¿Qué tan fácil te resultó usar BabyBuddy hoy?").
-* **Porcentaje de Historias de Usuario Aceptadas:** (Historias validadas con éxito / Total de historias del proyecto) * 100%.
-* **Tasa de Errores por Tarea:** Cantidad de clics erróneos o confusiones que comete el usuario promedio antes de encontrar el botón correcto.
+### 5.5. Metricas
+Las siguientes métricas se recogen durante el transcurso de la ejecución de las pruebas:
+* Número de casos de prueba ejecutados.
+* Número de incidentes o defectos detectados en la interfaz.
+* Tasa de éxito de pruebas (Casos de prueba exitosos / Total de casos ejecutados * 100%)
 
 ### 5.6. Requisitos del entorno de Prueba
 
 **5.6.1. Ambiente de pruebas**
-* **Navegadores:** Google Chrome y Brave.
-* **Entorno de Despliegue:** Clon en la nube o local estable levantado con Docker Compose, listo y configurado con datos iniciales del bebé.
+
+| Requisito | Descripción |
+| :--- | :--- |
+| **Navegadores** | Chromium |
+| **Sistemas Operativos** | Debian 13 Trixie |
 
 **5.6.2. Herramientas de pruebas**
-* **Cuestionario Google Forms o similar:** Para recolectar las respuestas y opiniones de usabilidad de los testers al finalizar las pruebas de los escenarios.
+
+| Herramienta | Funcion |
+| :--- | :--- |
+| Pytest | Motor que ejecuta la suite de aserciones. |
+| Gulp | Automatizador de tareas, prepara el entorno. |
+| Playwright | Framework que interactúa con el navegador simulando clics y escritura. |
+
+### 5.7. Re-Testing y regresión de las Pruebas
+Se ejecutarán las pruebas de confirmación automatizadas necesarias para asegurar que las incidencias reportadas como los fallos de selectores o las caídas del servidor fueron resueltas. El proceso se centrará en correr la suite completa mediante Gulp de forma desatendida.
+
+### 5.8. Criterios de Suspensión y Reanudación
+
+**5.8.1. Criterios de suspensión**
+* Caída total del servidor en la nube u obtención constante de errores.
+* Cambios drásticos en el código fuente.
+
+Durante la suspensión, el equipo documentará la situación por Whatsapp y notificará al Test Lead para la coordinación con el equipo de desarrollo.
+
+**5.8.2. Criterio de reanudación**
+* El servidor remoto esté funcional y respondiendo correctamente.
+* El Test Lead adapte los scripts de prueba a la nueva interfaz gráfica.
 
 ---
 
 ## 6. Actividades y Estimados de Prueba
 
 ### 6.1. Definición de la Estructura General de Pruebas
-Identificar a los usuarios y estructurar las historias de usuario.
+Definir qué flujos de la aplicación se van a probar priorizando las rutas críticas.
 
 ### 6.2. Diseño de los casos de prueba
-Crear las hojas de ruta y listas de verificación sencillas de usabilidad para los testers y usuarios.
+Crear en base al catálogo de requisitos funcionales una matriz detallada con los 20 escenarios que se van a probar.
 
 ### 6.3. Preparación del entorno
-Levantar Docker Compose con la versión final del sistema, precargar datos de simulación realistas del bebé para los gráficos.
+Instalar y configurar de forma local las herramientas necesarias Playwright, Pytest y configurar la tarea correspondiente en el archivo gulpfile.js.
 
-### 6.4. Ciclo de ejecución de pruebas
-Invitar a los miembros del equipo y usuarios simulados a correr los escenarios cotidianos y documentar su feedback y nivel de satisfacción.
+### 6.4. Primer ciclo de ejecución de pruebas
+Ejecutar el proceso de grabación manual de flujos utilizando la herramienta playwright codegen simulando el uso humano.
+
+### 6.5. Segundo ciclo de ejecución de pruebas
+Limpiar, refactorizar y agrupar el código crudo generado por Codegen hacia módulos de prueba formales (Pytest), asegurando el uso correcto de aserciones.
+
+### 6.6. Tercer ciclo de ejecución de pruebas
+Ejecutar la suite completa de automatización para asegurar que los scripts funcionan consistentemente y sin falsos positivos.
+
+### 6.7. Informe de Reporte de Estados y Finalización
+Generar reportes de resultados, documentando el alcance exitoso de las pruebas de aceptación y presentarlo al docente.
 
 ---
 
 ## 7. Personal
 
 ### 7.1. Roles, Actividades y Responsabilidades
-Utilizamos la matriz RACI (Responsable, Apoyo, Consultado, Informado) mapeada a las actividades de aceptación de la Sección 6:
+Se utiliza la matriz RACI (Responsable, Apoyo, Consultado e Informado) donde:
+* **R – Responsable:** Las personas que ejecutan la tarea o actividad, es decir, son quienes hacen el trabajo.
+* **A – Aprobador / Responsable final (Accountable):** La persona que tiene la autoridad final sobre la actividad y se asegura de que se complete correctamente. Solo puede haber un “A” por actividad el cual es el TEST LEAD.
+* **C – Consultado:** Personas que deben ser consultadas antes o durante la ejecución de la actividad. Son expertos o partes clave que brindan asesoría o información.
+* **I – Informado:** Personas que deben ser notificadas del avance o resultados de la actividad. No participan directamente, pero necesitan estar al tanto.
 
-* **Actividad 1:** Definición de la Estructura General de Aceptación
-* **Actividad 2:** Diseño de los escenarios UAT
-* **Actividad 3:** Preparación del entorno con datos reales
-* **Actividad 4:** Ciclo de ejecución 
+Debido a la conformación de un equipo de 1 sola persona, el estudiante (El Autor) asume el liderazgo y la responsabilidad total técnica de los roles de Test Lead, Analyst, Design y Architect.
 
-| Rol/Actividad | Act. 1 | Act. 2 | Act. 3 | Act. 4 |
-| :--- | :--- | :--- | :--- | :--- |
-| Instructor | I | I | I | I |
-| Test Lead | A | A | I | A |
-| Test Analyst | C | R | C | R |
-| Test Design | R | C | C | C |
-| Test Architect | C | I | R | I |
+| Rol/Actividad | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Instructor | I | I | I | I | I | I | I |
+| Test Lead | A | A | A | A | A | A | A |
+| Test Analyst | R | R | R | R | R | R | R |
+| Test Design | R | R | R | R | R | R | R |
+| Test Architect | R | R | R | R | R | R | R |
 
 ### 7.2. Necesidades de Contratación
-El equipo de control de calidad asignado cuenta con la disponibilidad técnica y el compromiso académico para ejecutar esta etapa de Pruebas de Aceptación. No se requiere la adición de personal externo al grupo de proyecto.
+Para este proyecto y en base a la situación del equipo, se ha llegado a la conclusión de que un (1) solo miembro asume de forma integral la ejecución técnica de las pruebas de aceptación.
 
 ### 7.3. Necesidades de Entrenamiento
-Para garantizar un excelente resultado en esta etapa, los testers se entrenarán brevemente en:
-* Clasificación de feedback de usuarios (separar lo que es un bug real de usabilidad de lo que es un gusto estético personal).
-* Cómo guiar a un usuario final para que realice pruebas de manera independiente sin interferir en sus decisiones (observar dónde se confunde el usuario de forma natural).
-* Evaluación rápida de los criterios de aceptación en base a la documentación original de requisitos.
+Para garantizar una ejecución de pruebas adecuada, el único responsable OBLIGATORIAMENTE debe dominar y entender la herramienta playwright y su integración local, así como la correcta estructura de aserciones en el ecosistema Pytest.
 
 ---
 
 ## 8. Cronograma
-El cronograma de actividades de aceptación se gestiona mediante la herramienta "GitHub Projects".
+El cronograma de actividades está ubicado dentro de la herramienta “GitHub Projects” del proyecto.
 * **Enlace:** https://github.com/users/acahuib/projects/3
+
