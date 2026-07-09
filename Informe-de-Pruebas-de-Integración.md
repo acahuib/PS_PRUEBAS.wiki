@@ -61,12 +61,42 @@ Se diseñaron suites de prueba (.spec.ts) por cada módulo asignado, cubriendo e
 
 ## 3. Resultados de ejecución
 
+https://docs.google.com/document/d/1D5ewlDtF-PVY-l8C633hxf1j80Qb1BefhhfvNSJ2x-k/edit?usp=sharing
 
+## 4. Resumen de Resultados
 
+### 4.1. Total de casos ejecutados
+| Submódulo | Casos ejecutados | Casos exitosos | Casos fallidos | Porcentaje de éxito |
+|------------|-----------------:|---------------:|----------------:|--------------------:|
+| Medication | 4 | 4 | 0 | 100% |
+| Note | 4 | 4 | 0 | 100% |
+| Profile | 1 | 1 | 0 | 100% |
+| Sleep | 3 | 3 | 0 | 100% |
+| Tags | 5 | 5 | 0 | 100% |
+| Temperature | 4 | 4 | 0 | 100% |
+| Timer | 5 | 5 | 0 | 100% |
+| TummyTime | 3 | 3 | 0 | 100% |
+| Weight | 4 | 4 | 0 | 100% |
+| BMI | 4 | 4 | 0 | 100% |
+| Child | 4 | 4 | 0 | 100% |
+| Pumping | 4 | 4 | 0 | 100% |
+| DiaperChange | 4 | 4 | 0 | 100% |
+| Feeding | 4 | 4 | 0 | 100% |
+| HeadCircumference | 4 | 4 | 0 | 100% |
+| Height | 4 | 4 | 0 | 100% |
+| **Total** | **61** | **61** | **0** | **100%** |
 
+### 4.2. Casos exitosos
+Los 61 casos de prueba de integración automatizados finalizaron con estado pass. Esto indica que los módulos y submodulos evaluados cargaron correctamente, respondieron sin errores del servidor y mostraron el contenido esperado según las validaciones definidas en Playwright.
 
+### 4.3. Casos fallidos
+No se registraron casos fallidos en la ejecución final.
 
+### 4.4. Porcentaje de éxito
+El porcentaje de éxito obtenido fue de 100%, calculado sobre 61 casos aprobados de un total de 26 casos ejecutados.
 
+## 5. Conclusiones
+La ejecución de las 26 pruebas de integración permite concluir que la arquitectura REST de Baby Buddy es funcionalmente estable y consistente en el manejo de operaciones CRUD, con una tasa de éxito del 100% en los casos diseñados. La adopción de Playwright como herramienta de automatización, en reemplazo de la ejecución manual con Postman utilizada en auditorías previas del equipo, permitió estructurar las pruebas como repetibles y versionables, facilitando la trazabilidad de resultados y agilizando la generación de evidencia a través del reporte HTML nativo de Playwright.
 
 
 
