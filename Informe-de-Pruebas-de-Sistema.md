@@ -102,9 +102,47 @@ Las pruebas de sistema fueron ejecutadas de forma automatizada utilizando Playwr
 Durante la ejecución, Playwright realizó las acciones establecidas en cada caso de prueba y verificó los resultados obtenidos mediante las validaciones correspondientes.
 Los resultados de cada caso fueron documentados considerando su estado de ejecución, resultado esperado, resultado obtenido, observaciones, pasos de ejecución y evidencia. Esta estructura corresponde a la utilizada en los casos de prueba del documento.
 
+## 3. Ejecución de pruebas
+
+https://docs.google.com/document/d/1QdE9IZ0V_28lUjMdetf9Q8LxQy6izB9H/edit?usp=sharing&ouid=105715549763699443361&rtpof=true&sd=true
+
+## 4. Resumen de resultados
+### 4.1. Total de casos ejecutados
+| Módulo | Casos ejecutados | Casos exitosos | Casos fallidos | Porcentaje de éxito |
+|---------|-----------------:|---------------:|---------------:|--------------------:|
+| Dashboard | 10 | 10 | 0 | 100% |
+| Reports | 8 | 8 | 0 | 100% |
+| BabyBuddy | 8 | 8 | 0 | 100% |
+| **Total** | **26** | **26** | **0** | **100%** |
+
+### 4.2. Casos exitosos
+Los 26 casos de prueba de sistema automatizados finalizaron con estado pass. Esto indica que los módulos evaluados cargaron correctamente, respondieron sin errores del servidor y mostraron el contenido esperado según las validaciones definidas en Playwright.
+
+### 4.3. Casos fallidos
+No se registraron casos fallidos en la ejecución final.
+
+### 4.4. Porcentaje de éxito
+El porcentaje de éxito obtenido fue de 100%, calculado sobre 26 casos aprobados de un total de 26 casos ejecutados.
+
+## 5. Errores o Bugs Reportados
+Durante la ejecución final de las pruebas automatizadas no se identificaron defectos funcionales bloqueantes ni errores del servidor en los casos evaluados.
+Como observación técnica, algunos reportes pueden mostrar mensajes controlados de datos insuficientes cuando no existe información suficiente para generar determinados gráficos. Este comportamiento no fue considerado bug, ya que el sistema respondió de forma controlada y sin error 500.
+
+| Tipo | Cantidad | Detalle |
+|------|---------:|---------|
+| Errores críticos | 0 | No se registraron errores críticos. |
+| Errores funcionales | 0 | No se registraron fallos funcionales en la ejecución final. |
+| Observaciones | 1 | Algunos reportes dependen de la cantidad de datos registrados para mostrar gráficos completos. |
 
 
+## Conclusiones
 
+  - Se automatizaron y ejecutaron 26 casos de prueba de sistema sobre BabyBuddy utilizando Playwright y Chromium.
+  - La ejecución final obtuvo 26 casos exitosos y 0 casos fallidos, alcanzando un porcentaje de éxito del 100%.
+  - Las pruebas permitieron validar el acceso y carga de los módulos Dashboard, Reports y BabyBuddy desde la interfaz web.
+  - El reporte HTML de Playwright permitió documentar la ejecución técnica de cada caso, incluyendo pasos, tiempos, capturas, trazas y estado final.
+  - El entorno local permitió mantener datos de prueba estables para la ejecución de los escenarios automatizados.
+  - Las evidencias generadas respaldan que los módulos evaluados responden correctamente sin errores del servidor durante la ejecución final.
 
 
 
