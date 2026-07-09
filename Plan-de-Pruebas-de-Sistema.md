@@ -82,8 +82,8 @@ Probaremos los siguientes flujos de negocio completos a nivel de sistema:
 
 ### 2.3. Alcance de la Prueba
 * **Incluido:** 
-  - Pruebas de sistemas entre componentes: Se realizaron utilizando Playwrith para verificar el correcto funcionamiento de los distintos endpoints de la API del sistema y la comunicación entre módulos, incluyendo la validación de roles de usuario y autorización.
-  - Pruebas de API : Cubiertas extensivamente bajo las pruebas de integración y de sistemas utilizando Playwrith, evaluando métodos HTTP, códigos de estado, contenido de respuesta y validaciones.
+  - Pruebas de sistemas entre componentes: Se realizaron utilizando Playwright para verificar el correcto funcionamiento de los distintos endpoints de la API del sistema y la comunicación entre módulos, incluyendo la validación de roles de usuario y autorización.
+  - Pruebas de API : Cubiertas extensivamente bajo las pruebas de integración y de sistemas utilizando Playwright, evaluando métodos HTTP, códigos de estado, contenido de respuesta y validaciones.
 
 * **Excluido:** 
   - Pruebas unitarias de funciones.
@@ -141,10 +141,10 @@ El impacto (I) y la probabilidad (P) se determinan entre 1 y 5, donde la severid
 ---
 
 ## 5. Estrategia de Prueba
-La estrategia de prueba del sistema Babybuddy se estructura considerando distintos niveles y tipos de pruebas, con el objetivo de validar tanto la calidad funcional como la integridad técnica del sistema. Se aplicaron nuevas pruebas específicas de sistemas enfocados la los requisitos especificados  apoyándonos en la herramienta de Playwrith.
+La estrategia de prueba del sistema Babybuddy se estructura considerando distintos niveles y tipos de pruebas, con el objetivo de validar tanto la calidad funcional como la integridad técnica del sistema. Se aplicaron nuevas pruebas específicas de sistemas enfocados la los requisitos especificados  apoyándonos en la herramienta de Playwright.
 
 ### 5.1. Subproceso de Prueba
-* **Pruebas de Sistemas con Playwrith (System Testing):** Se realizarán pruebas de sistemas para verificar la correcta interacción entre los distintos microservicios del sistema. Para ello, se utilizarán colecciones en Playwrith que simulen flujos de usuario que involucren múltiples servicios. Estas pruebas permitirán validar la consistencia de los datos intercambiados, el cumplimiento de los contratos de API y el manejo de errores, así como evaluaran el sistema del software integrado de acuerdo a los requisitos especificados.
+* **Pruebas de Sistemas con Playwright (System Testing):** Se realizarán pruebas de sistemas para verificar la correcta interacción entre los distintos microservicios del sistema. Para ello, se utilizarán colecciones en Playwright que simulen flujos de usuario que involucren múltiples servicios. Estas pruebas permitirán validar la consistencia de los datos intercambiados, el cumplimiento de los contratos de API y el manejo de errores, así como evaluaran el sistema del software integrado de acuerdo a los requisitos especificados.
 
 ### 5.2. Entregables de Prueba
 Los entregables del proceso de pruebas para el sistema Babybuddy son documentos clave que garantizan la trazabilidad, calidad y cumplimiento de los objetivos establecidos en el plan de pruebas. A continuación, se detallan los entregables generados.
@@ -169,7 +169,7 @@ La finalización de las pruebas de sistemas de Babybuddy se determinará cuando 
 
 ### 5.5. Métricas
 * Durante el proceso de pruebas se recopilarán métricas clave que permitirán evaluar el avance, la calidad del sistema y la efectividad del proceso de validación. Estas métricas también servirán de base para el informe final y para tomar decisiones sobre la liberación del sistema. Las métricas a considerar son:
-  - Número total de casos de prueba definidos: 169
+  - Número total de casos de prueba definidos: 26
   - Casos de prueba ejecutados vs. no ejecutados
   - Porcentaje de ejecución de pruebas:
 (Casos ejecutados / Total de casos definidos) × 100
@@ -194,8 +194,10 @@ La finalización de las pruebas de sistemas de Babybuddy se determinará cuando 
 * **Sistemas Operativos:** Windows 11 Home o Windows 10 Pro.
 
 **5.6.3. Herramientas de pruebas**
-* **Playwrith:** Permite probar, desarrollar, documentar y automatizar solicitudes a APIs.
-* **Chromium:** Es ideal para la versión pura del proyecto, verificando el motor de renderizado y realizar pruebas de código fuente. 
+* **Playwright:** Permite probar, desarrollar, documentar y automatizar solicitudes a APIs.
+* **Chromium:** Navegador utilizado para la ejecución de los casos de prueba automatizados mediante Playwright.
+* **Node.js y npm:** Utilizados como entorno de ejecución y para la gestión de las dependencias necesarias para el funcionamiento de Playwright.
+* **Visual Studio Code:** Utilizado para la edición, desarrollo y organización del código correspondiente a las pruebas automatizadas.
 
 ### 5.7. Re-testing y regresión de pruebas
 Dado que no se contemplan modificaciones ni ajustes en el sistema durante el presente ciclo de pruebas, no se realizarán actividades de re-testing ni pruebas de regresión. Las pruebas se centrarán exclusivamente en la validación funcional del sistema en su estado actual, utilizando los casos de prueba previamente definidos.
@@ -234,17 +236,17 @@ La estructura de pruebas para el sistema Babybuddy se basa en tres ciclos de val
 Las actividades están alineadas con la estrategia definida y buscan validar tanto la funcionalidad como la estabilidad del sistema, siguiendo principios de mejora continua y trazabilidad completa.
 
 ### 6.2. Especificación Detallada de Casos de Prueba
-Se elaboró  pruebas de integración, diseñados a partir del análisis de los requisitos funcionales del sistema Babybuddy. Estos casos se desarrollaron considerando escenarios reales del entorno natal, patrones de uso típicos de padres, madres y niñeras, asegurando su relevancia práctica y alineación con las funcionalidades del sistema.
+Se elaboró  pruebas de sistemas, diseñados a partir del análisis de los requisitos funcionales del sistema Babybuddy y los pruebas de ssitemas. Estos casos se desarrollaron considerando escenarios reales del entorno natal, patrones de uso típicos de padres, madres y niñeras, asegurando su relevancia práctica y alineación con las funcionalidades del sistema.
 
 ### 6.3. Preparación del entorno
 Desplegar Docker localmente, inicializar datos de prueba falsos y comprobar que las interfaces de la API y vistas locales estén listas para recibir peticiones.
 
 ### 6.4. Ciclo de ejecución de pruebas
 ** Duración **: Del 11 de junio al 1 de julio de 2026
-** Objetivo **: Ejecutar pruebas Integrales con CI/CD automatizados y documentar resultados finales.
+** Objetivo **: Ejecutar pruebas de sistemas con CI/CD automatizados y documentar resultados finales.
 ** Actividades Realizadas ** 
-  - Pruebas de integración sobre API REST (Playwrith).
-  - Elaboración de informe de pruebas de integración
+  - Pruebas de sistemas sobre API REST (Playwright).
+  - Elaboración de informe de pruebas de sistemas.
 ** Resultado **: Evaluación del sistema incluyendo métricas, defectos críticos y calidad global del producto.
 
 ---
