@@ -1,10 +1,11 @@
-# BABYBUDDY - INFORME DE CASOS DE PRUEBAS DE INTEGRACION V1.0
+# BABYBUDDY - INFORME DE CASOS DE PRUEBAS DE INTEGRACION V2.0
 
 ## Control de Versiones
 
 | Versión | Autor(es) | Descripción | Fecha |
 |---|---|---|---|
 | 1.0 | Manuel M. Champi Sanchez | Documentación de informe de pruebas de integración | 02/07/2026 |
+| 2.0 | Manuel M. Champi Sanchez <br> Luis A. Chahua Charca <br> Anthony R. Cahui Benegas | Documentación completa de informe de pruebas de integración | 06/07/2026 |
 
 
 ## 1. Introducción
@@ -66,6 +67,8 @@ https://docs.google.com/document/d/1D5ewlDtF-PVY-l8C633hxf1j80Qb1BefhhfvNSJ2x-k/
 ## 4. Resumen de Resultados
 
 ### 4.1. Total de casos ejecutados
+Se diseñaron y ejecutaron un total de 61 casos de prueba sobre 16 submódulos de la API REST de Baby Buddy, distribuidos para ser ejecutados y probados por las herramientas anteriormente establecidas. Del total de casos (100%) finalizaron en estado "Pass", cubriendo las operaciones de los metodos GET, POST, PATCH y DELETE sobre los siguientes submódulos: BMI, Child, Pumping, DiaperChange, Feeding, HeadCircumference, Height, Medication, Note, Sleep, Tags, Temperature, Timer, TummyTime, Weight y Profile.
+
 | Submódulo | Casos ejecutados | Casos exitosos | Casos fallidos | Porcentaje de éxito |
 |------------|-----------------:|---------------:|----------------:|--------------------:|
 | Medication | 4 | 4 | 0 | 100% |
