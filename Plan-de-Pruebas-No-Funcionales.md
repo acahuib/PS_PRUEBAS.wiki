@@ -44,13 +44,13 @@
 | Versión | Autor(es) | Descripción | Fecha |
 | :--- | :--- | :--- | :--- |
 | 1.0 | Anthony L. Chaisa Fernandez | Versión inicial del documento para Pruebas No Funcionales | 04/07/2026 |
-
+| 2.0 | Anthony L. Chaisa Fernandez | Version Corregida | 20/07/2026 |
 ---
 
 ## 1. Introducción
 
 ### 1.1. Alcance
-El propósito de este documento es proporcionar la información y el marco requerido para planificar y desarrollar las actividades del proceso de pruebas no funcionales del sistema “BabyBuddy”.
+El propósito de este documento es proporcionar el marco normativo y operativo requerido para planificar y ejecutar las **Pruebas No Funcionales** del sistema "BabyBuddy", enfocándose estrictamente en dos atributos críticos de calidad: **Rendimiento** y **Seguridad**
 
 ### 1.2. Referencias
 * ISO/IEC/IEEE 29119-3
@@ -59,53 +59,54 @@ El propósito de este documento es proporcionar la información y el marco reque
 
 ### 1.3. Glosario
 En este documento se utilizan los siguientes términos abreviados:
-* **PNF:** Pruebas No Funcionales.
-* **VU:** Virtual User (Usuario Virtual simulado en JMeter).
-* **ZAP:** Zed Attack Proxy (Herramienta para pruebas de seguridad).
+- **PNF:** Pruebas No Funcionales.
+- **k6:** Herramienta moderna de código abierto para pruebas de carga escrita en Go y JavaScript.
+- **Spike Testing:** Prueba de estrés extremo y repentino (Pico) para evaluar la resiliencia del sistema.
+- **Load Testing:** Prueba de carga constante para evaluar latencia y Throughput.
+- **Fuzzing:** Técnica de pruebas de software que implica inyectar datos inválidos o maliciosos para encontrar fallos.
+- **Rate Limiting:** Estrategia de red para limitar la cantidad de peticiones que un usuario puede hacer en un tiempo determinado.
+- **CSRF:** Falsificación de petición en sitios cruzados.
 
 ## 2. Contexto de las Pruebas
 
 ### 2.1. Proyecto / Subprocesos de Prueba
 El Sistema BabyBuddy consta de módulos interactivos que se someterán a las siguientes categorías de pruebas no funcionales:
-* Carga
 * Rendimiento
 * Seguridad
-* Recuperación
-* Usabilidad
-* Compatibilidad
-* Mantenibilidad
 
 ### 2.2. Elementos de Prueba
-* Frontend 
-* Backend
-* Base de Datos
-* Cookies de sesión
+Se probarán los siguientes puntos de la arquitectura:
+- Mecanismos de Autenticación (`/login/`).
+- Enrutamiento general y páginas de error.
+- Tolerancia a carga del servidor WSGI de Django.
 
 ### 2.3. Alcance de la Prueba
-Las pruebas se limitan exclusivamente a los factores de calidad no funcionales: Rendimiento, Seguridad, Usabilidad, Compatibilidad y Mantenibilidad. Las pruebas unitarias o de lógica funcional no forman parte de este plan.
+Las pruebas se limitan exclusivamente a los factores de calidad no funcionales: Rendimiento y Seguridad. Las pruebas unitarias o de lógica funcional no forman parte de este plan.
 
 ### 2.4. Suposiciones y Restricciones
 
 **2.4.1. Suposiciones**
-Las pruebas ligeras se ejecutarán en el entorno desplegado en la nube (Render). Sin embargo, las pruebas masivas de estrés, volumen y recuperación se ejecutarán en un entorno local. Esto para evitar que el proveedor de la nube bloquee nuestra cuenta por sospecha de ataques (DDoS) o para evitar el colapso del servidor gratuito.
+- El entorno de pruebas para Rendimiento es un entorno accesible públicamente que imita al de producción.
+- Las herramientas automatizadas (k6 y Python) están debidamente instaladas en las máquinas de los analistas
 
 **2.4.2. Restricciones**
-El equipo de pruebas consta de un único integrante (El Autor), por lo que las actividades de ejecución y automatización se realizarán de manera secuencial y no en paralelo.
+- No se realizarán pruebas de Inyección SQL/XSS profundas ni destructivas que borren la base de datos de producción, solo validaciones de neutralización de payloads en la capa del ORM.
+- El servidor gratuito (Render) limitará naturalmente el rendimiento máximo absoluto.
 
 ### 2.5. Partes Interesadas
 
 | Parte Interesada | Responsabilidad |
 | :--- | :--- |
 | Docente | - Revisión del Plan de Pruebas No Funcionales<br>- Aprobación del Plan de Pruebas<br>- Revisión de los resultados finales |
-
+| Equipo QA | Ejecutar, analizar y reportar los hallazgos de seguridad y rendimiento. |
 ---
 
 ## 3. Comunicación de las Pruebas
 
 | Punto de Comunicación | Propósito | Frecuencia | Medios | Responsable | Audiencia |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Reporte de Ejecución | Estado de avance de los scripts | Al finalizar cada grupo de pruebas | GitHub | Test Lead | Docente |
-
+| Reuniones Internas | Estado del proyecto de PNF | Semanal | Reunión | Test Lead | Equipo |
+| Presentación Final | Demostración de vulnerabilidades y resiliencia | Una vez | Presencial | Equipo | Docente |
 ---
 
 ## 4. Registro de Riesgos
@@ -126,9 +127,10 @@ $P \times I = S$
 
 | N° | Riesgos | P | I | S | Plan de Mitigación |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | Bloqueo por la Nube durante las pruebas de Estrés | 4 | 5 | 20 | Ejecutar las pruebas masivas de estrés y volumen únicamente de manera local. |
-| 2 | Bloqueo de cuentas en pruebas repetitivas de rendimiento. | 5 | 4 | 20 | Si hay bloqueo, limpiar los registros de forma local mediante reinicio. |
-| 3 | Corrupción de Base de Datos por inyección masiva de registros. | 3 | 4 | 12 | Realizar las pruebas de forma local |
+| 1 | Bloqueo persistente de IP durante Fuzzing. | 3 | 4 | 12 | Implementar pausas entre peticiones en Python para evitar bloqueos del proveedor de nube. |
+| 2 | Caída total del servidor por k6. | 2 | 5 | 10 | Definir un límite máximo seguro (100 VUs) y vigilar los logs de render durante la prueba. |
+| 3 | Incompatibilidad del script k6 en el entorno local. | 2 | 3 | 6 | Documentar y proporcionar los comandos exactos de instalación de GPG y repositorios. |
+
 
 ---
 
@@ -140,46 +142,39 @@ Las pruebas para el Sistema “BabyBuddy” incluyen los siguientes subprocesos 
 
 ### 5.2. Entregables de Prueba
 Para cada subproceso de prueba se debe entregar la siguiente información/documentación:
-* Directorio con los scripts.
-* Reportes generados.
-* Catálogo de resultados de las Pruebas No Funcionales.
+- Plan de Pruebas No Funcionales.
+- Informe de Pruebas No funcionales.
+- Scripts.
 
 ### 5.3. Técnicas de diseño de Pruebas
-Se aplicarán los siguientes enfoques de pruebas:
-* Pruebas de Caja Negra 
-* Pruebas de Caja Blanca
+- **Fuzzing de API:** Inyección de datos maliciosos (SQLi, XSS) mediante peticiones POST.
+- **Ramp-Up / Ramp-Down:** Escalado progresivo de usuarios virtuales en k6 para modelado matemático de tráfico real.
+- **Fuerza Bruta Dirigida:** Simulador de ataque de diccionario con evasión básica de CSRF.
 
 ### 5.4. Criterio de Finalización de Prueba
-Las pruebas deben alcanzar la ejecución de al menos el 85% de los casos detallados en el catálogo y todos los reportes correspondientes deben generarse de manera exitosa.
+- Se habrán ejecutado los 5 escenarios sin fallos fatales de infraestructura de pruebas.
+- En rendimiento, se haya medido con éxito el percentil 95 (p95) de latencia bajo cargas de 100 y 200 usuarios.
 
 ### 5.5. Métricas
-Las siguientes métricas se recogen durante el transcurso de la ejecución de las pruebas:
-* Tiempo de respuesta promedio en milisegundos (Esperado: menor a 2000ms).
-* Tasa de éxito de las peticiones bajo estrés.
-* Puntuación de Accesibilidad y Usabilidad (Del 0 al 100).
-* Cantidad de infracciones o malas prácticas de código reportadas.
+- **Seguridad:** Tasa de neutralización de inyecciones (Target = 100%).
+- **Rendimiento:** Throughput (Req/s), Tasa de Fallos (Target < 5%), y P95 Latency.
 
 ### 5.6. Requisitos del entorno de Prueba
 
 **5.6.1. Ambiente de pruebas**
-
-| Entorno | Pruebas | Justificación |
-| :--- | :--- | :--- |
-| **Cloud (Render)** | PNF-001, PNF-004, PNF-006, PNF-007 | Permite evaluar la infraestructura real, el tiempo de latencia de la red y la seguridad con carga baja a moderada. |
-| **Local** | PNF-002, PNF-003, PNF-005, PNF-008 | Evita los límites gratuitos de la nube, previene baneos y facilita la recuperación de los datos al usar nuestro propio equipo. |
+El ambiente es el despliegue realizado en:
+https://ps-pruebas.onrender.com/
 
 **5.6.2. Herramientas de pruebas**
 
 | Herramienta | Función |
 | :--- | :--- |
-| Apache JMeter | Generación de usuarios concurrentes para medir rendimiento y estrés. |
-| OWASP ZAP | Escáner automatizado para buscar vulnerabilidades en seguridad. |
-| Google Lighthouse | Analizador para medir la usabilidad y accesibilidad web. |
-| Playwright | Simulación de la aplicación en formato móvil y responsivo. |
-| Flake8 | Herramienta para revisar y validar las buenas prácticas en el código. |
+| **Python 3 (`requests`)** | Simulación de atacantes HTTP de bajo nivel para seguridad. |
+| **k6** | Motor escrito en Go para inyectar miles de peticiones de carga web en paralelo. |
+| **Gulp** | Orquestador de la suite de pruebas automatizadas. |
 
 ### 5.7. Re-Testing y regresión de las Pruebas
-Los problemas identificados como tiempos de carga demasiado largos, deberán optimizarse en el código fuente. Una vez hecho esto, se tendrán que volver a correr los scripts de pruebas automatizadas para asegurar que el problema se solucionó.
+Los problemas identificados como tiempos de carga demasiado largos, deberán reportarse en el informe de pruebas no funcionales.
 
 ### 5.8. Criterios de Suspensión y Reanudación
 
@@ -193,23 +188,11 @@ Los problemas identificados como tiempos de carga demasiado largos, deberán opt
 
 ## 6. Actividades y Estimados de Prueba
 
-### 6.1. Definición de la Estructura General de Pruebas
-Definir los escenarios y creación del catálogo de Pruebas No Funcionales.
-
-### 6.2. Diseño de los casos de prueba
-Documentación detallada de los pasos a seguir para las métricas de rendimiento, seguridad y usabilidad.
-
-### 6.3. Preparación del entorno
-Generación y configuración de todos los scripts automatizados que se usarán para las pruebas.
-
-### 6.4. Ciclo de ejecución local
-Ejecutar en nuestra propia computadora las pruebas pesadas, incluyendo las de estrés, volumen y recuperación.
-
-### 6.5. Ciclo de ejecución en la nube
-Ejecutar en la plataforma Render las pruebas más ligeras de usabilidad, seguridad y tiempos de respuesta normales.
-
-### 6.6. Informe de Reporte de Estados y Finalización
-Actualizar los resultados en el catálogo y presentar los reportes finales generados por las herramientas.
+1. Definición de umbrales y métricas objetivo para Seguridad y Rendimiento.
+2. Construcción de scripts de Python (Fuzzing, Fuerza Bruta, Enrutamiento).
+3. Configuración de perfiles de estrés en k6 (Load y Spike).
+4. Ejecución encadenada en Gulp.
+5. Análisis estadístico de los resultados de latencia y elaboración de conclusiones del proyecto.
 
 ---
 
@@ -233,7 +216,7 @@ Debido a que el equipo consta de 1 sola persona, el estudiante (El Autor) asume 
 Debido a la conformación de este proyecto académico, un (1) solo miembro asume de forma integral la ejecución técnica de estas pruebas, por lo que no se requiere contrataciones.
 
 ### 7.3. Necesidades de Entrenamiento
-El único integrante debe comprender y autogestionar el aprendizaje técnico de las herramientas involucradas (Playwright, JMeter, Flake8).
+El único integrante debe comprender y autogestionar el aprendizaje técnico de las herramientas involucradas.
 
 ---
 
